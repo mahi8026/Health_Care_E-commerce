@@ -889,7 +889,9 @@ export default function OrdersManagement() {
                       {order.items?.length || 0}
                     </td>
                     <td className="px-3 py-3 text-xs font-semibold font-[family-name:var(--font-plus-jakarta)] text-brand-navy whitespace-nowrap">
-                      ৳{(order.totalAmount || order.total || 0).toLocaleString()}
+                      <span title={order.invoiceSummary ? 'Revised invoice total (order record is unchanged)' : 'Order total'}>
+                        ৳{Number(order.invoiceSummary?.totalAmount ?? order.totalAmount ?? order.total ?? 0).toLocaleString()}
+                      </span>
                     </td>
                     <td className="px-3 py-3 whitespace-nowrap">
                       <span className={`text-xs px-2 py-1 rounded font-medium inline-block ${getPaymentColor(order.paymentStatus)}`}>
@@ -1015,8 +1017,11 @@ export default function OrdersManagement() {
                     </div>
                   </div>
                   <div className="text-right flex-shrink-0">
-                    <div className="text-base font-semibold text-brand-navy font-[family-name:var(--font-plus-jakarta)]">
-                      ৳{(order.totalAmount || order.total || 0).toLocaleString()}
+                    <div
+                      className="text-base font-semibold text-brand-navy font-[family-name:var(--font-plus-jakarta)]"
+                      title={order.invoiceSummary ? 'Revised invoice total (order record is unchanged)' : 'Order total'}
+                    >
+                      ৳{Number(order.invoiceSummary?.totalAmount ?? order.totalAmount ?? order.total ?? 0).toLocaleString()}
                     </div>
                     <div className="text-xs text-[var(--color-text-secondary)]">
                       {order.items?.length || 0} items
