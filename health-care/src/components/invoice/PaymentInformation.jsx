@@ -16,8 +16,21 @@ const PAYMENT_STATUS_TONE = {
  * PaymentInformation Component
  * Displays payment information section
  */
-export default function PaymentInformation({ paymentInfo }) {
-  const { accountName, paymentMethod, paymentStatus, bankInfo, transactionRef } = paymentInfo;
+export default function PaymentInformation({ paymentInfo = {} }) {
+  const {
+    accountName,
+    paymentMethod,
+    paymentStatus,
+    bankInfo,
+    transactionRef,
+    instructions,
+  } = paymentInfo;
+
+  const instructionLines = String(instructions || '')
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .slice(0, 6);
 
   const statusLabel = String(paymentStatus || '—')
     .replace(/_/g, ' ')
@@ -57,12 +70,25 @@ export default function PaymentInformation({ paymentInfo }) {
           </span>
         </div>
 
-        <div className="flex items-start">
-          <span className="w-32 font-medium text-gray-600">Bank Information</span>
-          <span className="flex-1 text-gray-900">
-            : {bankInfo || 'BRAC Bank PLC · MAHI M RAHMAN · A/C 1081267690001'}
-          </span>
-        </div>
+        {instructionLines.length > 0 ? (
+          <div className="flex items-start">
+            <span className="w-32 flex-shrink-0 font-medium text-gray-600">
+              Instructions
+            </span>
+            <div className="flex-1 space-y-0.5 whitespace-pre-line text-gray-900">
+              {instructionLines.map((line, index) => (
+                <div key={index}>{line}</div>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <div className="flex items-start">
+            <span className="w-32 font-medium text-gray-600">Bank Information</span>
+            <span className="flex-1 text-gray-900">
+              : {bankInfo || 'BRAC Bank PLC · MAHI M RAHMAN · A/C 1081267690001'}
+            </span>
+          </div>
+        )}
 
         <div className="flex items-start">
           <span className="w-32 font-medium text-gray-600">Transaction Ref</span>

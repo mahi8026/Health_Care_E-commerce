@@ -9,6 +9,7 @@
 jest.mock('../../models/Order');
 jest.mock('../../models/Product');
 jest.mock('../../models/User');
+jest.mock('../../models/Invoice');
 jest.mock('../../services/cacheService', () => jest.fn().mockImplementation(() => ({ invalidateAnalytics: jest.fn() })));
 jest.mock('../../utils/logger', () => ({ error: jest.fn(), info: jest.fn(), warn: jest.fn() }));
 jest.mock('../../utils/activityLogger', () => ({
@@ -46,6 +47,7 @@ const {
 const Order = require('../../models/Order');
 const Product = require('../../models/Product');
 const User = require('../../models/User');
+const Invoice = require('../../models/Invoice');
 
 const mockRes = () => {
   const res = {};
@@ -131,6 +133,43 @@ describe('getOrders', () => {
     await getOrders(req, res);
 
     expect(Order.find).toHaveBeenCalledWith({});
+  });
+
+  it('attaches the edited invoice summary for admin orders', async () => {
+    const mockChain = {
+      populate: jest.fn().mockReturnThis(),
+      sort: jest.fn().mockReturnThis(),
+      skip: jest.fn().mockReturnThis(),
+      limit: jest.fn().mockReturnThis(),
+      lean: jest.fn().mockResolvedValue([{ _id: 'order1', orderNumber: 'MC-1' }]),
+    };
+    Order.find.mockReturnValue(mockChain);
+    Order.countDocuments.mockResolvedValue(1);
+
+    Invoice.find.mockReturnValue({
+      select: jest.fn().mockReturnThis(),
+      lean: jest.fn().mockResolvedValue([
+        {
+          order: 'order1',
+          invoiceNumber: 'MPBD-INV-2627-00023',
+          revision: 2,
+          lastEditedAt: new Date(2026, 11, 5, 10),
+          items: [{ name: 'Item', qty: 1, price: 100, discount: 0 }],
+          charges: { b2bDiscount: 0, couponDiscount: 0, vatAmount: 0, deliveryFee: 0 },
+        },
+      ]),
+    });
+
+    const req = mockReq({ user: { id: 'admin1', role: 'admin' }, query: {} });
+    const res = mockRes();
+    await getOrders(req, res);
+
+    const payload = res.json.mock.calls[0][0];
+    expect(payload.orders[0].invoiceSummary).toMatchObject({
+      invoiceNumber: 'MPBD-INV-2627-00023',
+      revision: 2,
+      totalAmount: 100,
+    });
   });
 
   it('clamps page to minimum 1', async () => {

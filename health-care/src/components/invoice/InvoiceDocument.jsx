@@ -83,6 +83,11 @@ export default function InvoiceDocument({ invoiceData }) {
 
         {/* Totals */}
         <InvoiceTotals totals={totals} />
+
+        {/* Payment — renders the admin-edited method/status/reference/instructions */}
+        <div className="mt-3 print:mt-1.5">
+          <PaymentInformation paymentInfo={paymentInfo} />
+        </div>
       </div>
 
       {/* Footer */}

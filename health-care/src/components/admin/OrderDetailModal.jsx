@@ -51,6 +51,7 @@ export default function OrderDetailModal({ orderId, onClose }) {
   const [steadfastBalance, setSteadfastBalance] = useState(null);
   const [shipping, setShipping] = useState(null);
   const [shippingViaSteadfast, setShippingViaSteadfast] = useState(false);
+  const [invoiceSummary, setInvoiceSummary] = useState(null);
 
   useEffect(() => {
     const fetchBalance = async () => {
@@ -147,6 +148,38 @@ export default function OrderDetailModal({ orderId, onClose }) {
     };
 
     if (orderId) fetchOrder();
+  }, [orderId]);
+
+  // Read-only invoice overlay: the latest admin-edited revision, if any. The
+  // order document and its totals are never modified by invoice edits.
+  useEffect(() => {
+    let cancelled = false;
+
+    const fetchInvoiceSummary = async () => {
+      if (!orderId) return;
+      try {
+        const token = localStorage.getItem('Mediport_token');
+        const res = await fetch(`${API}/invoices/order/${orderId}`, {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (cancelled || !data?.invoice?.isEdited) return;
+        setInvoiceSummary({
+          invoiceNumber: data.order?.invoiceNumber || '',
+          revision: data.invoice.revision || 0,
+          totalAmount: Number(data.order?.totalAmount || 0),
+          lastEditedAt: data.invoice.lastEditedAt || null,
+        });
+      } catch {
+        // Best-effort overlay — the order detail still renders without it.
+      }
+    };
+
+    fetchInvoiceSummary();
+    return () => {
+      cancelled = true;
+    };
   }, [orderId]);
 
   const handleStatusUpdate = (updatedOrder) => {
@@ -337,6 +370,31 @@ export default function OrderDetailModal({ orderId, onClose }) {
                   </div>
                 </div>
               </div>
+
+              {/* Invoice overlay */}
+              {invoiceSummary && (
+                <div className="rounded-lg border border-amber-200 bg-amber-50 p-4">
+                  <div className="mb-2 flex items-center justify-between gap-3">
+                    <h3 className="text-sm font-semibold font-[family-name:var(--font-plus-jakarta)]">
+                      Invoice (revised)
+                    </h3>
+                    <span className="rounded-full bg-amber-200 px-2 py-0.5 text-xs font-semibold text-amber-900">
+                      Rev {invoiceSummary.revision}
+                    </span>
+                  </div>
+                  <div className="flex justify-between text-xs">
+                    <span className="text-[var(--color-text-secondary)]">
+                      {invoiceSummary.invoiceNumber}
+                    </span>
+                    <span className="font-semibold">
+                      ৳{invoiceSummary.totalAmount.toLocaleString()}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-[11px] text-[var(--color-text-secondary)]">
+                    Invoice edits are stored separately; the order totals above are unchanged.
+                  </p>
+                </div>
+              )}
 
               {/* Payment Info */}
               {order.paymentMethod && (

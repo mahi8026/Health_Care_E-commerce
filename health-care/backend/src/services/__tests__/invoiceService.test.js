@@ -12,6 +12,7 @@ const {
   buildDefaultInvoice,
   sanitizeInvoicePayload,
   composeInvoice,
+  summarizeInvoiceDoc,
 } = require('../invoiceService');
 
 const order = {
@@ -172,6 +173,55 @@ describe('invoiceService', () => {
       expect(view.invoiceTerms).toEqual(['Custom term']);
       expect(view.invoiceRevision).toBe(2);
       expect(meta).toMatchObject({ isEdited: true, revision: 2 });
+    });
+
+    it('lets an edited invoice clear customer/address fields and terms', () => {
+      const doc = {
+        invoiceNumber: 'MPBD-INV-CLEARED-1',
+        issueDate: new Date(2026, 7, 31, 12),
+        customer: { name: 'Walk-in Customer', companyName: '', email: '', phone: '' },
+        deliveryAddress: { name: 'Walk-in Customer', phone: '', street: '', thana: '', district: '', postcode: '' },
+        items: [{ name: 'Item', qty: 1, price: 100, discount: 0 }],
+        charges: { b2bDiscount: 0, couponDiscount: 0, vatAmount: 0, deliveryFee: 0 },
+        payment: { method: 'cash', status: 'paid', reference: 'CASH-1', instructions: '' },
+        terms: [],
+        revision: 1,
+      };
+
+      const { order: view } = composeInvoice(order, user, doc);
+
+      expect(view.customer.email).toBe('');
+      expect(view.customer.phone).toBe('');
+      expect(view.deliveryAddress.street).toBe('');
+      expect(view.deliveryAddress.district).toBe('');
+      expect(view.invoiceTerms).toEqual([]);
+    });
+  });
+
+  describe('summarizeInvoiceDoc', () => {
+    it('returns null when the order has no admin revision', () => {
+      expect(summarizeInvoiceDoc(null)).toBeNull();
+    });
+
+    it('summarizes the latest revision for the admin order list overlay', () => {
+      const summary = summarizeInvoiceDoc({
+        invoiceNumber: 'MPBD-INV-2627-00023',
+        revision: 2,
+        lastEditedAt: new Date(2026, 11, 5, 10),
+        items: [
+          { name: 'Hematology Analyzer', qty: 1, price: 250000, discount: 10 },
+          { name: 'Reagent Kit', qty: 2, price: 500, discount: 0 },
+        ],
+        charges: { b2bDiscount: 5000, couponDiscount: 0, vatAmount: 0, deliveryFee: 0 },
+      });
+
+      expect(summary).toMatchObject({
+        invoiceNumber: 'MPBD-INV-2627-00023',
+        revision: 2,
+        itemCount: 2,
+        totalAmount: 221000,
+      });
+      expect(summary.lastEditedAt).toEqual(new Date(2026, 11, 5, 10));
     });
   });
 });

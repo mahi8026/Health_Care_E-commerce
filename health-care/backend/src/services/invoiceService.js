@@ -305,21 +305,37 @@ function composeInvoice(order, user, invoiceDoc) {
   const totals = doc ? computeTotals(items, doc.charges || {}) : orderTotals(order);
 
   const addressDefaults = deliveryDefaults(order, user);
+  // An edited invoice is authoritative: a field the admin cleared (stored as an
+  // empty string) must stay cleared instead of silently reappearing from the
+  // order/profile. Missing keys (legacy partial docs) still fall back.
+  const present = (value) => value !== undefined && value !== null;
+  const docAddress = (doc && doc.deliveryAddress) || {};
+  const docCustomer = (doc && doc.customer) || {};
+
   const address = doc
     ? {
-        ...addressDefaults,
-        ...Object.fromEntries(
-          Object.entries(doc.deliveryAddress || {}).filter(([, value]) => value)
-        ),
+        name: present(docAddress.name) ? docAddress.name : addressDefaults.name,
+        phone: present(docAddress.phone) ? docAddress.phone : addressDefaults.phone,
+        street: present(docAddress.street) ? docAddress.street : addressDefaults.street,
+        thana: present(docAddress.thana) ? docAddress.thana : addressDefaults.thana,
+        district: present(docAddress.district) ? docAddress.district : addressDefaults.district,
+        postcode: present(docAddress.postcode) ? docAddress.postcode : addressDefaults.postcode,
       }
     : addressDefaults;
 
-  const customer = {
-    name: (doc && doc.customer && doc.customer.name) || addressDefaults.name,
-    companyName: (doc && doc.customer && doc.customer.companyName) || (user && (user.companyName || user.company)) || '',
-    email: (doc && doc.customer && doc.customer.email) || (user && user.email) || '',
-    phone: (doc && doc.customer && doc.customer.phone) || addressDefaults.phone,
-  };
+  const customer = doc
+    ? {
+        name: present(docCustomer.name) ? docCustomer.name : addressDefaults.name,
+        companyName: present(docCustomer.companyName) ? docCustomer.companyName : '',
+        email: present(docCustomer.email) ? docCustomer.email : '',
+        phone: present(docCustomer.phone) ? docCustomer.phone : '',
+      }
+    : {
+        name: addressDefaults.name,
+        companyName: (user && (user.companyName || user.company)) || '',
+        email: (user && user.email) || '',
+        phone: addressDefaults.phone,
+      };
 
   const customerUser = {
     ...(user || {}),
@@ -346,15 +362,20 @@ function composeInvoice(order, user, invoiceDoc) {
     totalAmount: totals.totalAmount,
     paymentMethod: (doc && doc.payment && doc.payment.method) || order.paymentMethod,
     paymentStatus: (doc && doc.payment && doc.payment.status) || order.paymentStatus,
-    paymentReference:
-      (doc && doc.payment && doc.payment.reference) || order.transactionId || '',
+    // An edited invoice can deliberately clear the reference; only an untouched
+    // invoice falls back to the order's transaction id.
+    paymentReference: doc
+      ? (doc.payment && doc.payment.reference !== undefined ? doc.payment.reference : '')
+      : (order.transactionId || ''),
     paymentInstructions: (doc && doc.payment && doc.payment.instructions) || '',
     warrantyMonths: doc && doc.warranty && doc.warranty.months !== undefined
       ? doc.warranty.months
       : null,
     warrantyNote: (doc && doc.warranty && doc.warranty.note) || '',
     invoiceNotes: (doc && doc.notes) || '',
-    invoiceTerms: doc && Array.isArray(doc.terms) && doc.terms.length ? doc.terms : null,
+    // `[]` is a deliberate "no terms" edit; only a missing/legacy value falls
+    // back to the printed defaults.
+    invoiceTerms: doc ? (Array.isArray(doc.terms) ? doc.terms : null) : null,
     invoiceRevision: doc ? doc.revision : 0,
     invoiceEditedAt: doc ? doc.lastEditedAt || doc.updatedAt : null,
   };
@@ -367,6 +388,29 @@ function composeInvoice(order, user, invoiceDoc) {
   };
 
   return { order: view, customer: customerUser, totals, meta };
+}
+
+/**
+ * Compact invoice overlay for admin order lists/detail views.
+ *
+ * The Order stays the operational record; this summary only exposes the latest
+ * admin-edited invoice revision so the admin UI can show it without mutating the
+ * order (payments, loyalty and courier COD keep using the order values).
+ */
+function summarizeInvoiceDoc(invoiceDoc) {
+  if (!invoiceDoc) {
+    return null;
+  }
+
+  const totals = computeTotals(invoiceDoc.items || [], invoiceDoc.charges || {});
+
+  return {
+    invoiceNumber: invoiceDoc.invoiceNumber || '',
+    revision: toNumber(invoiceDoc.revision, 0),
+    lastEditedAt: invoiceDoc.lastEditedAt || invoiceDoc.updatedAt || null,
+    totalAmount: totals.totalAmount,
+    itemCount: Array.isArray(invoiceDoc.items) ? invoiceDoc.items.length : 0,
+  };
 }
 
 /**
@@ -400,5 +444,6 @@ module.exports = {
   buildDefaultInvoice,
   sanitizeInvoicePayload,
   composeInvoice,
+  summarizeInvoiceDoc,
   isInvoiceNumberTaken,
 };

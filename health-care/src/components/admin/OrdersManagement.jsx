@@ -251,6 +251,34 @@ function OrderDetailModal({ order, onClose, onUpdate }) {
             </div>
           </div>
 
+          {/* Invoice overlay — the edited invoice revision, without touching the order */}
+          {order.invoiceSummary && (
+            <div style={{ background: 'var(--color-status-warning-tint)', border: '0.5px solid #FDE68A',
+              borderRadius: 8, padding: '12px', marginBottom: 16 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+                marginBottom: 6 }}>
+                <div style={{ fontSize: 'var(--text-xs)', color: 'var(--color-status-warning)',
+                  fontWeight: 600, textTransform: 'uppercase' }}>Invoice (revised)</div>
+                <span style={{ fontSize: 'var(--text-xs)', padding: '2px 8px', borderRadius: 20,
+                  background: '#FDE68A', color: '#92400E', fontWeight: 600 }}>
+                  Rev {order.invoiceSummary.revision}
+                </span>
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'space-between',
+                fontSize: 'var(--text-xs)' }}>
+                <span style={{ color: 'var(--color-text-secondary)' }}>
+                  {order.invoiceSummary.invoiceNumber}
+                </span>
+                <span style={{ fontWeight: 600 }}>
+                  ৳{Number(order.invoiceSummary.totalAmount || 0).toLocaleString()}
+                </span>
+              </div>
+              <div style={{ fontSize: '11px', color: 'var(--color-text-tertiary)', marginTop: 4 }}>
+                Invoice edits are stored separately; the order record above is unchanged.
+              </div>
+            </div>
+          )}
+
           {/* Payment info */}
           <div style={{ background: 'var(--color-background-secondary)', borderRadius: 8, padding: '12px',
             marginBottom: 16 }}>
@@ -896,7 +924,23 @@ export default function OrdersManagement() {
                       </div>
                     </td>
                     <td className="px-3 py-3 whitespace-nowrap">
-                      <div className="flex items-center gap-1.5">
+                      <div
+                        className="max-w-[150px] truncate text-xs font-medium text-brand-navy"
+                        title={order.invoiceSummary?.invoiceNumber || order.invoiceNumber || order.orderNumber}
+                      >
+                        {order.invoiceSummary?.invoiceNumber || order.invoiceNumber || order.orderNumber || '—'}
+                      </div>
+                      {order.invoiceSummary && (
+                        <div className="mt-0.5 flex flex-wrap items-center gap-1 text-[11px] text-[var(--color-text-secondary)]">
+                          <span className="rounded bg-amber-100 px-1 py-0.5 font-semibold text-amber-800">
+                            Rev {order.invoiceSummary.revision}
+                          </span>
+                          <span>
+                            ৳{Number(order.invoiceSummary.totalAmount || 0).toLocaleString()}
+                          </span>
+                        </div>
+                      )}
+                      <div className="mt-1 flex items-center gap-1.5">
                         <button
                           onClick={(e) => { e.stopPropagation(); handleDownloadInvoice(order._id); }}
                           disabled={actionLoading[`invoice-${order._id}`]}
@@ -1024,6 +1068,28 @@ export default function OrdersManagement() {
                     </select>
                   </div>
                 </div>
+
+                {/* Invoice overlay */}
+                {(order.invoiceSummary || order.invoiceNumber) && (
+                  <div className="bg-white rounded-lg p-3 border border-[var(--color-border-tertiary)]">
+                    <div className="text-xs text-[var(--color-text-secondary)] uppercase tracking-wide font-semibold mb-1">
+                      Invoice
+                    </div>
+                    <div className="text-xs font-medium">
+                      {order.invoiceSummary?.invoiceNumber || order.invoiceNumber || order.orderNumber}
+                    </div>
+                    {order.invoiceSummary && (
+                      <div className="mt-1 flex items-center gap-2 text-xs text-[var(--color-text-secondary)]">
+                        <span className="rounded bg-amber-100 px-1.5 py-0.5 font-semibold text-amber-800">
+                          Rev {order.invoiceSummary.revision}
+                        </span>
+                        <span>
+                          ৳{Number(order.invoiceSummary.totalAmount || 0).toLocaleString()}
+                        </span>
+                      </div>
+                    )}
+                  </div>
+                )}
 
                 {/* Actions */}
                 <div className="flex flex-col gap-2 pt-2 border-t border-[var(--color-border-tertiary)]">

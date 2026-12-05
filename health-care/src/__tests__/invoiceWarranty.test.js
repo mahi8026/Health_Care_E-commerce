@@ -341,5 +341,61 @@ describe('edited invoice rendering', () => {
     render(<InvoiceDocument invoiceData={invoiceData} />);
     expect(screen.queryByText('Revised')).not.toBeInTheDocument();
   });
+
+  it('prints the admin-edited customer and payment blocks', () => {
+    const invoiceData = {
+      invoiceNumber: 'MPBD-INV-2627-00023',
+      orderNumber: 'MC-261205-ABC123',
+      invoiceDate: new Date(2026, 11, 5, 12),
+      dueDate: null,
+      billingInfo: {
+        name: 'Tareque Rahman',
+        companyName: 'City Hospital',
+        email: 'tareque@example.com',
+        phone: '01713248867',
+        address: {},
+      },
+      shippingInfo: {
+        name: 'Tareque Rahman',
+        address: { street: '12 Lab Road', district: 'Dhaka' },
+      },
+      items: [{ name: 'Rapid Test', qty: 1, price: 200 }],
+      totals: { subtotal: 200, b2bDiscount: 0, couponDiscount: 0, vat: 0, shipping: 70, grandTotal: 270 },
+      paymentInfo: {
+        paymentMethod: 'bank_transfer',
+        paymentStatus: 'paid',
+        transactionRef: 'TRX-9',
+        instructions: 'BRAC A/C 123\nUse the invoice reference',
+      },
+      warranty: resolveInvoiceWarranty({ createdAt: new Date(2026, 11, 5, 12) }),
+      notes: '',
+      terms: [],
+      invoiceMeta: { isEdited: true, revision: 2, lastEditedAt: new Date(2026, 11, 5, 10) },
+    };
+
+    render(<InvoiceDocument invoiceData={invoiceData} />);
+
+    expect(screen.getByText('Customer')).toBeInTheDocument();
+    expect(screen.getAllByText('Tareque Rahman').length).toBeGreaterThan(0);
+    expect(screen.getByText('City Hospital')).toBeInTheDocument();
+    expect(screen.getByText('tareque@example.com')).toBeInTheDocument();
+    expect(screen.getByText('01713248867')).toBeInTheDocument();
+    expect(screen.getByText('Payment Information')).toBeInTheDocument();
+    expect(screen.getByText('BRAC A/C 123')).toBeInTheDocument();
+    expect(screen.getByText('Use the invoice reference')).toBeInTheDocument();
+    expect(screen.getByText(/TRX-9/)).toBeInTheDocument();
+  });
+
+  it('prints no default terms when an edited invoice has an empty terms list', () => {
+    render(<TermsAndConditions terms={[]} />);
+
+    expect(screen.queryByText('Products are subject to availability.')).not.toBeInTheDocument();
+  });
+
+  it('still prints the default terms when terms are not supplied', () => {
+    render(<TermsAndConditions terms={null} />);
+
+    expect(screen.getByText('Products are subject to availability.')).toBeInTheDocument();
+  });
 });
 

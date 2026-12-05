@@ -14,7 +14,9 @@ export default function TermsAndConditions({ terms, notes }) {
     'Please verify the products upon delivery.',
     'Payment terms are as agreed between MediportBD and the customer.',
   ];
-  const list = Array.isArray(terms) && terms.length ? terms : defaultTerms;
+  // An edited invoice can deliberately carry no terms (empty array); only a
+  // missing value falls back to the defaults.
+  const list = Array.isArray(terms) ? terms : defaultTerms;
   const noteText = typeof notes === 'string' ? notes.trim() : '';
 
   return (
@@ -34,14 +36,16 @@ export default function TermsAndConditions({ terms, notes }) {
         </p>
       )}
 
-      <ul className="space-y-0.5 text-xs text-gray-700 print:space-y-0 print:text-[7pt] print:leading-tight">
-        {list.map((term, index) => (
-          <li key={index} className="flex items-start gap-1.5 print:gap-1">
-            <span className="text-brand-teal print:text-[6pt]">•</span>
-            <span>{term}</span>
-          </li>
-        ))}
-      </ul>
+      {list.length > 0 && (
+        <ul className="space-y-0.5 text-xs text-gray-700 print:space-y-0 print:text-[7pt] print:leading-tight">
+          {list.map((term, index) => (
+            <li key={index} className="flex items-start gap-1.5 print:gap-1">
+              <span className="text-brand-teal print:text-[6pt]">•</span>
+              <span>{term}</span>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }

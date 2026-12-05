@@ -1,6 +1,7 @@
 const Order = require('../models/Order');
 const Product = require('../models/Product');
 const User = require('../models/User');
+const Invoice = require('../models/Invoice');
 const CacheService = require('../services/cacheService');
 const logger = require('../utils/logger');
 const { logActivityAsync, ACTIONS } = require('../utils/activityLogger');
@@ -14,6 +15,7 @@ const { ORDER_STATUSES, ORDER_STATUS_TRANSITIONS } = require('../constants/order
 // P4-1 — single source of truth for order-number generation now lives in
 // orderService; the local copy below was deleted to prevent format drift.
 const { generateOrderNumber, generateInvoiceNumber } = require('../services/orderService');
+const { summarizeInvoiceDoc } = require('../services/invoiceService');
 const { resolveProductWarranty } = require('../utils/warranty');
 
 const cacheService = new CacheService();
@@ -912,7 +914,28 @@ exports.getOrders = async (req, res) => {
       }
       if (search) {
         const rx = new RegExp(String(search).trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
-        query.$or = [{ orderNumber: rx }, { 'deliveryAddress.email': rx }, { 'deliveryAddress.phone': rx }];
+
+        // Admin invoice edits live in their own collection, so matching orders
+        // must be resolved through Invoice before the order query runs.
+        const invoiceMatches = await Invoice.find({
+          $or: [
+            { invoiceNumber: rx },
+            { 'customer.name': rx },
+            { 'customer.email': rx },
+            { 'customer.phone': rx },
+          ],
+        })
+          .select('order')
+          .lean();
+        const invoiceOrderIds = invoiceMatches.map((doc) => doc.order).filter(Boolean);
+
+        query.$or = [
+          { orderNumber: rx },
+          { invoiceNumber: rx },
+          { 'deliveryAddress.email': rx },
+          { 'deliveryAddress.phone': rx },
+          ...(invoiceOrderIds.length ? [{ _id: { $in: invoiceOrderIds } }] : []),
+        ];
       }
     }
 
@@ -927,13 +950,28 @@ exports.getOrders = async (req, res) => {
       Order.countDocuments(query)
     ]);
 
+    // Admin-only overlay: latest edited invoice revision per listed order. The
+    // Order document is never modified — this is read-only presentation data.
+    let ordersWithInvoice = orders;
+    if (req.user.role === 'admin' && orders.length) {
+      const invoiceDocs = await Invoice.find({ order: { $in: orders.map((order) => order._id) } })
+        .select('order invoiceNumber revision lastEditedAt updatedAt items charges')
+        .lean();
+      const byOrder = new Map(invoiceDocs.map((doc) => [String(doc.order), doc]));
+
+      ordersWithInvoice = orders.map((order) => ({
+        ...order,
+        invoiceSummary: summarizeInvoiceDoc(byOrder.get(String(order._id))),
+      }));
+    }
+
     res.status(200).json({
       success: true,
-      count: orders.length,
+      count: ordersWithInvoice.length,
       total,
       page,
       pages: Math.ceil(total / limit),
-      orders
+      orders: ordersWithInvoice
     });
   } catch (error) {
     logger.error(`[getOrders] ${error.message}`);

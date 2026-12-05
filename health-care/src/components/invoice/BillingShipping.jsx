@@ -5,39 +5,38 @@ import { formatAddress } from '@/utils/invoiceHelpers';
 
 /**
  * BillingShipping Component
- * Displays billing and shipping information
+ * Displays the customer (billing) and delivery blocks printed on the invoice.
  */
-export default function BillingShipping({ billingInfo, shippingInfo }) {
+export default function BillingShipping({ billingInfo = {}, shippingInfo }) {
   const shippingAddress = formatAddress(shippingInfo.address);
+  const customerDetails = [
+    billingInfo.companyName,
+    billingInfo.email,
+    billingInfo.phone,
+  ].filter(Boolean);
 
   return (
     <div className="billing-shipping mt-2 grid grid-cols-1 gap-2 md:grid-cols-2 print:mt-1 print:gap-1.5">
-      {/* LEFT SIDE - Company Info (moved from footer) */}
+      {/* LEFT SIDE - Customer block (admin invoice edits) */}
       <div className="rounded-lg bg-gray-50 p-2 print:p-1.5">
         <div className="mb-1 flex items-center gap-2 border-b-2 border-brand-teal pb-0.5 print:mb-0.5 print:pb-0">
           <div className="flex h-5 w-5 items-center justify-center rounded-full bg-brand-navy text-white print:h-4 print:w-4">
             <FaUser className="h-2.5 w-2.5 print:h-2 print:w-2" />
           </div>
           <h3 className="text-xs font-bold uppercase tracking-wider text-brand-navy print:text-[8pt]">
-            Company Information
+            Customer
           </h3>
         </div>
-        
+
         <div className="space-y-0.5 text-xs print:space-y-0 print:text-[7pt] print:leading-tight">
-          <div className="font-bold text-brand-navy">MediportBD</div>
-          <div className="text-gray-700">Medical Equipment & Healthcare Solutions</div>
-          <div className="flex items-start gap-1 text-gray-700">
-            <span>📞</span>
-            <span>+8801646886795</span>
+          <div className="font-bold text-brand-navy">
+            {billingInfo.name || 'Customer'}
           </div>
-          <div className="flex items-start gap-1 text-gray-700">
-            <span>✉️</span>
-            <span>mediportbdofficial@gmail.com</span>
-          </div>
-          <div className="flex items-start gap-1 text-gray-700">
-            <span>🌐</span>
-            <span>www.mediportbd.com</span>
-          </div>
+          {customerDetails.map((detail) => (
+            <div key={detail} className="text-gray-700">
+              {detail}
+            </div>
+          ))}
         </div>
       </div>
 

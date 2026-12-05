@@ -28,6 +28,9 @@ export default function InvoiceHeader({ invoiceNumber, orderNumber, invoiceDate,
         <p className="text-xs text-gray-600 print:text-[7pt] print:leading-tight">
           Medical Equipment & Healthcare Solutions
         </p>
+        <p className="mt-0.5 text-[10px] text-gray-500 print:text-[6.5pt] print:leading-tight">
+          +880 1646-886795 · mediportbdofficial@gmail.com · www.mediportbd.com
+        </p>
       </div>
 
       {/* RIGHT SIDE - Invoice Title and Details */}

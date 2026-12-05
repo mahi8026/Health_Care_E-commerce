@@ -59,11 +59,23 @@ export default function InvoicePage({ order, user, invoice = null, canEdit = fal
   // Admin edits take precedence over the stored profile.
   const customer = order.customer || {};
 
-  // Billing Info
+  // Billing Info. A composed invoice always carries a `customer` object, so a
+  // defined-but-empty value is a deliberate admin edit and must not fall back
+  // to the profile again. The fallbacks only apply to raw-order responses.
   const billingInfo = {
     name: customer.name || userInfo?.name || order.deliveryAddress?.name || 'Customer',
-    email: customer.email || userInfo?.email || order.deliveryAddress?.email || '',
-    phone: customer.phone || userInfo?.phone || order.deliveryAddress?.phone || '',
+    companyName:
+      customer.companyName !== undefined
+        ? customer.companyName
+        : userInfo?.companyName || userInfo?.company || '',
+    email:
+      customer.email !== undefined
+        ? customer.email
+        : userInfo?.email || order.deliveryAddress?.email || '',
+    phone:
+      customer.phone !== undefined
+        ? customer.phone
+        : userInfo?.phone || order.deliveryAddress?.phone || '',
     address: userInfo?.addresses?.[0] || order.deliveryAddress || {},
   };
 
@@ -71,8 +83,8 @@ export default function InvoicePage({ order, user, invoice = null, canEdit = fal
   const deliveryAddress = order.deliveryAddress || {};
   const shippingInfo = {
     name: deliveryAddress.name || billingInfo.name,
-    phone: deliveryAddress.phone || billingInfo.phone,
-    email: deliveryAddress.email || billingInfo.email,
+    phone: deliveryAddress.phone !== undefined ? deliveryAddress.phone : billingInfo.phone,
+    email: deliveryAddress.email !== undefined ? deliveryAddress.email : billingInfo.email,
     address: deliveryAddress,
   };
 
@@ -89,7 +101,11 @@ export default function InvoicePage({ order, user, invoice = null, canEdit = fal
     paymentMethod: order.paymentMethod,
     paymentStatus: order.paymentStatus || order.status || '—',
     bankInfo: 'BRAC Bank PLC · MAHI M RAHMAN · A/C 1081267690001',
-    transactionRef: order.paymentReference || order.transactionId || '—',
+    transactionRef:
+      order.paymentReference !== undefined
+        ? order.paymentReference
+        : order.transactionId || '—',
+    instructions: order.paymentInstructions || '',
   };
 
   // Prepare invoice data
