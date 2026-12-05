@@ -8,7 +8,9 @@
  * and the caller must show a retryable error.
  */
 
-const TRANSIENT_STATUSES = [502, 503, 504];
+// 500 is included because backends commonly return it while restarting
+// (Render deploy/cold start), not only for genuine application errors.
+const TRANSIENT_STATUSES = [500, 502, 503, 504];
 const RETRY_DELAYS_MS = [1200, 3500];
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));

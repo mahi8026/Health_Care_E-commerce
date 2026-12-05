@@ -41,6 +41,19 @@ test('retries a transient 503 and succeeds on the second attempt', async () => {
   expect(sleepFn).toHaveBeenCalledTimes(1);
 });
 
+test('retries a transient 500 startup error before succeeding', async () => {
+  global.fetch = jest
+    .fn()
+    .mockResolvedValueOnce({ ok: false, status: 500 })
+    .mockResolvedValueOnce(okResponse());
+
+  const response = await fetchInvoiceWithRetry(API, ORDER_ID, HEADERS, { sleepFn });
+
+  expect(response.ok).toBe(true);
+  expect(global.fetch).toHaveBeenCalledTimes(2);
+  expect(sleepFn).toHaveBeenCalledTimes(1);
+});
+
 test('does not retry a non-transient 401 response', async () => {
   global.fetch = jest.fn().mockResolvedValue({ ok: false, status: 401 });
 
