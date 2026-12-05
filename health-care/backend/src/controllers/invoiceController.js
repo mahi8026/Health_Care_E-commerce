@@ -57,17 +57,17 @@ exports.generateInvoicePDF = async (req, res) => {
     const { orderId } = req.body;
 
     if (!orderId) {
-      return errorResponse(res, 'Order ID is required', 400);
+      return errorResponse(res, 'Order ID is required', null, 400);
     }
 
     const context = await loadInvoiceContext(orderId);
     if (!context) {
-      return errorResponse(res, 'Order not found', 404);
+      return errorResponse(res, 'Order not found', null, 404);
     }
 
     const { order, invoice } = context;
     if (!canAccessInvoice(req.user, order)) {
-      return errorResponse(res, 'Unauthorized to access this invoice', 403);
+      return errorResponse(res, 'Unauthorized to access this invoice', null, 403);
     }
 
     // Admin edits (if any) are merged into the order-shaped view the PDF renders.
@@ -84,7 +84,7 @@ exports.generateInvoicePDF = async (req, res) => {
     logger.info(`Invoice PDF generated for order ${order.orderNumber}`);
   } catch (error) {
     logger.error('Error generating invoice PDF:', error);
-    return errorResponse(res, 'Failed to generate invoice PDF', 500);
+    return errorResponse(res, 'Failed to generate invoice PDF', null, 500);
   }
 };
 
@@ -94,16 +94,16 @@ exports.generateInvoicePDF = async (req, res) => {
  */
 exports.getInvoiceData = async (req, res) => {
   try {
-    const { orderId } = req.params;
+    const orderId = req.params.id || req.params.orderId;
 
     const context = await loadInvoiceContext(orderId, { populateProducts: true });
     if (!context) {
-      return errorResponse(res, 'Order not found', 404);
+      return errorResponse(res, 'Order not found', null, 404);
     }
 
     const { order, invoice } = context;
     if (!canAccessInvoice(req.user, order)) {
-      return errorResponse(res, 'Unauthorized to access this invoice', 403);
+      return errorResponse(res, 'Unauthorized to access this invoice', null, 403);
     }
 
     // Return the merged invoice (order defaults + admin edits) for rendering.
@@ -119,7 +119,7 @@ exports.getInvoiceData = async (req, res) => {
     logger.info(`Invoice data retrieved for order ${order.orderNumber}`);
   } catch (error) {
     logger.error('Error fetching invoice data:', error);
-    return errorResponse(res, 'Failed to fetch invoice data', 500);
+    return errorResponse(res, 'Failed to fetch invoice data', null, 500);
   }
 };
 
@@ -131,7 +131,7 @@ exports.getAdminInvoice = async (req, res) => {
   try {
     const context = await loadInvoiceContext(req.params.orderId, { populateProducts: true });
     if (!context) {
-      return errorResponse(res, 'Order not found', 404);
+      return errorResponse(res, 'Order not found', null, 404);
     }
 
     const { order, invoice } = context;
@@ -145,7 +145,7 @@ exports.getAdminInvoice = async (req, res) => {
     });
   } catch (error) {
     logger.error('Error loading editable invoice:', error);
-    return errorResponse(res, 'Failed to load invoice', 500);
+    return errorResponse(res, 'Failed to load invoice', null, 500);
   }
 };
 
@@ -157,7 +157,7 @@ exports.updateAdminInvoice = async (req, res) => {
   try {
     const context = await loadInvoiceContext(req.params.orderId);
     if (!context) {
-      return errorResponse(res, 'Order not found', 404);
+      return errorResponse(res, 'Order not found', null, 404);
     }
 
     const { order, invoice: existing } = context;
@@ -231,7 +231,7 @@ exports.updateAdminInvoice = async (req, res) => {
       );
     }
     logger.error('Error updating invoice:', error);
-    return errorResponse(res, 'Failed to save invoice', 500);
+    return errorResponse(res, 'Failed to save invoice', null, 500);
   }
 };
 
@@ -243,7 +243,7 @@ exports.resetAdminInvoice = async (req, res) => {
   try {
     const context = await loadInvoiceContext(req.params.orderId);
     if (!context) {
-      return errorResponse(res, 'Order not found', 404);
+      return errorResponse(res, 'Order not found', null, 404);
     }
 
     const { order } = context;
@@ -272,6 +272,6 @@ exports.resetAdminInvoice = async (req, res) => {
     });
   } catch (error) {
     logger.error('Error resetting invoice:', error);
-    return errorResponse(res, 'Failed to reset invoice', 500);
+    return errorResponse(res, 'Failed to reset invoice', null, 500);
   }
 };
