@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import InvoicePage from '@/components/invoice/InvoicePage';
+import { fetchInvoiceWithRetry } from '@/utils/invoiceApi';
 import '@/components/invoice/invoice-print.css';
 
 /**
@@ -22,6 +23,8 @@ export default function Invoice() {
   const [error, setError] = useState(null);
 
   useEffect(() => {
+    let cancelled = false;
+
     async function fetchOrder() {
       try {
         const token = localStorage.getItem('Mediport_token');
@@ -36,47 +39,17 @@ export default function Invoice() {
           'Content-Type': 'application/json',
         };
 
-        // Prefer the dedicated invoice endpoint — it populates the user profile
-        // (addresses, accountType, b2bAccount, paymentTerms) and product brands.
-        // Fall back to the regular order endpoint for compatibility.
-        // Cache-busted + no-store so an admin edit is visible immediately (the
-        // PWA service worker used to serve the previous invoice for 5 minutes).
+        // The dedicated invoice endpoint is the ONLY source for this page: it
+        // merges any admin-edited revision with the order defaults. Never fall
+        // back to the raw order endpoint — that would print stale prices and
+        // delivery charges after an edit. Transient backend failures are retried.
         const freshHeaders = { ...headers, 'Cache-Control': 'no-cache', Pragma: 'no-cache' };
-        let response = await fetch(`${apiUrl}/orders/${orderId}/invoice?v=${Date.now()}`, {
-          headers: freshHeaders,
-          cache: 'no-store',
-        });
-        if (!response.ok) {
-          response = await fetch(`${apiUrl}/orders/${orderId}`, {
-            headers: freshHeaders,
-            cache: 'no-store',
-          });
-        }
-        if (!response.ok) {
-          throw new Error('Failed to fetch order');
-        }
-
+        const response = await fetchInvoiceWithRetry(apiUrl, orderId, freshHeaders);
         const data = await response.json();
 
-        // Handle multiple response formats
-        let orderData;
-        if (data.data && data.data.order) {
-          // Nested format: { success: true, data: { order: {...} } }
-          orderData = data.data.order;
-        } else if (data.order) {
-          // Direct format: { success: true, order: {...} }
-          orderData = data.order;
-        } else if (data.orders && Array.isArray(data.orders)) {
-          // Orders list response: { success: true, orders: [{...}] }
-          orderData = data.orders.find(o => o._id === orderId || o.orderNumber === orderId);
-          if (!orderData) {
-            throw new Error('Order not found in response');
-          }
-        } else if (data._id) {
-          // Direct order object response
-          orderData = data;
-        } else {
-          throw new Error('Invalid response format');
+        const orderData = data.order || data.data?.order || (data._id ? data : null);
+        if (!orderData) {
+          throw new Error('Invoice data could not be read from the server response.');
         }
 
         // Ensure legacy field mapping
@@ -129,20 +102,38 @@ export default function Invoice() {
           }
         }
 
+        if (cancelled) return;
         setOrder(orderData);
         setUser(userData || {});
         setInvoice(data.invoice || null);
         setCanEdit(Boolean(data.canEdit));
       } catch (err) {
-        setError(err.message || 'Failed to load invoice');
+        if (cancelled) return;
+        setError(err.message || 'The invoice could not be loaded. Please retry.');
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     }
 
+    // Deferred to a task so the effect body itself never triggers a state
+    // update (React Compiler lint: set-state-in-effect).
+    let timer;
     if (orderId) {
-      fetchOrder();
+      timer = setTimeout(() => {
+        if (cancelled) return;
+        setOrder(null);
+        setInvoice(null);
+        setCanEdit(false);
+        setError(null);
+        setLoading(true);
+        fetchOrder();
+      }, 0);
     }
+
+    return () => {
+      cancelled = true;
+      if (timer) clearTimeout(timer);
+    };
   }, [orderId, router]);
 
   if (loading) {
@@ -161,16 +152,24 @@ export default function Invoice() {
       <div className="flex min-h-screen items-center justify-center bg-gray-100">
         <div className="max-w-md rounded-lg bg-white p-8 text-center shadow-lg">
           <div className="mb-4 text-6xl">📄</div>
-          <h1 className="mb-2 text-2xl font-bold text-gray-900">Invoice Not Found</h1>
+          <h1 className="mb-2 text-2xl font-bold text-gray-900">Invoice could not be loaded</h1>
           <p className="mb-6 text-gray-600">
-            {error || 'The invoice you are looking for does not exist or you do not have permission to view it.'}
+            {error || 'The invoice could not be loaded. Please retry.'}
           </p>
-          <button
-            onClick={() => router.push('/orders')}
-            className="rounded-lg bg-brand-navy px-6 py-3 font-semibold text-white transition-colors hover:bg-brand-navy-deep"
-          >
-            Go to Orders
-          </button>
+          <div className="flex justify-center gap-3">
+            <button
+              onClick={() => window.location.reload()}
+              className="rounded-lg bg-brand-teal px-6 py-3 font-semibold text-white transition-colors hover:bg-[var(--color-brand-teal-hover)]"
+            >
+              Retry
+            </button>
+            <button
+              onClick={() => router.push('/orders')}
+              className="rounded-lg bg-brand-navy px-6 py-3 font-semibold text-white transition-colors hover:bg-brand-navy-deep"
+            >
+              Go to Orders
+            </button>
+          </div>
         </div>
       </div>
     );
