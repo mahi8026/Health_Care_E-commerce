@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback, useMemo } from 'react';
+import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useCart } from '@/context/CartContext';
@@ -90,12 +90,15 @@ export default function CheckoutPage({ onBackToCart }) {
     }
   }, [user]);
 
+  // Fire begin_checkout once, after the persisted cart has hydrated. The
+  // previous mount-only effect ran while the cart was still empty, so checkout
+  // starts were never recorded even when the page was reached with items.
+  const beginCheckoutTrackedRef = useRef(false);
   useEffect(() => {
-    if (cart.length > 0) {
-      GA4Tracker.trackBeginCheckout(cart, getCartTotal());
-    }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+    if (beginCheckoutTrackedRef.current || cart.length === 0) return;
+    beginCheckoutTrackedRef.current = true;
+    GA4Tracker.trackBeginCheckout(cart, getCartTotal());
+  }, [cart, getCartTotal]);
 
   const deliveryFee = useMemo(
     () => getDeliveryFee(deliveryAddress?.district || ''),
@@ -496,7 +499,11 @@ export default function CheckoutPage({ onBackToCart }) {
                 selected={selectedPayment}
                 onSelect={(method) => {
                   setSelectedPayment(method);
-                  GA4Tracker.trackPaymentMethodSelected(method);
+                  GA4Tracker.trackPaymentMethodSelected(method, {
+                    value: orderTotal,
+                    items: cart,
+                    shippingTier: selectedDelivery,
+                  });
                   setCurrentStep(3);
                 }}
                 orderTotal={orderTotal}
