@@ -6,6 +6,7 @@ import Input from '@/components/ui/Input';
 import Button from '@/components/ui/Button';
 import GoogleLoginButton from '@/components/auth/GoogleLoginButton';
 import { FaArrowLeft } from 'react-icons/fa';
+import { isGuestCartEnabled } from '@/utils/guestCart';
 
 export default function CheckoutAuthGate({ onSuccess, onBack, onGuest }) {
   const [mode, setMode] = useState('login'); // 'login' | 'register'
@@ -125,17 +126,21 @@ export default function CheckoutAuthGate({ onSuccess, onBack, onGuest }) {
 
         <div className="bg-white rounded-2xl border border-[var(--color-border-primary)] p-6 shadow-sm">
 
-          {/* WAVE-GUEST: guests can place the order without an account */}
-          <button
-            type="button"
-            onClick={onGuest}
-            className="w-full mb-5 py-2.5 rounded-xl border-[0.5px] border-brand-teal/40 bg-brand-teal-tint text-sm font-semibold text-brand-teal hover:border-brand-teal transition-colors"
-          >
-            Continue as guest
-          </button>
+          {/* P3: guest add-to-cart does not authorise guest checkout. When the
+              guest-cart flag is on this bypass is hidden; with the flag off
+              (production default) the legacy option remains unchanged. */}
+          {!isGuestCartEnabled() && (
+            <button
+              type="button"
+              onClick={onGuest}
+              className="w-full mb-5 py-2.5 rounded-xl border-[0.5px] border-brand-teal/40 bg-brand-teal-tint text-sm font-semibold text-brand-teal hover:border-brand-teal transition-colors"
+            >
+              Continue as guest
+            </button>
+          )}
 
-          {/* Google login — always visible */}
-          <GoogleLoginButton fullWidth className="mb-5" />
+          {/* Google login �?" always visible */}
+          <GoogleLoginButton fullWidth className="mb-5" redirectTo="/checkout" />
 
           <div className="relative mb-5">
             <div className="absolute inset-0 flex items-center">
