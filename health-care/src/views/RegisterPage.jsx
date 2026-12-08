@@ -8,6 +8,7 @@ import { useAuth } from '@/context/AuthContext';
 import GoogleLoginButton from '@/components/auth/GoogleLoginButton';
 import { ButtonLoader, LoadingOverlay } from '@/components/ui/Spinner';
 import { useRecaptcha } from '@/hooks/useRecaptcha';
+import { buildAuthPath, safeRedirectPath } from '@/utils/safeRedirect';
 
 export default function RegisterPage({ onSwitchToLogin, onSuccess }) {
   const [formData, setFormData] = useState({
@@ -25,7 +26,9 @@ export default function RegisterPage({ onSwitchToLogin, onSuccess }) {
   const { register, loading } = useAuth();
   const router = useRouter();
   const searchParams = useSearchParams();
-  
+  const redirectTo = safeRedirectPath(searchParams?.get('redirect'), '/');
+  const checkoutReason = searchParams?.get('reason') === 'checkout';
+
   // Initialize reCAPTCHA
   const recaptchaSiteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
   const { executeRecaptcha } = useRecaptcha(recaptchaSiteKey);
@@ -123,14 +126,20 @@ export default function RegisterPage({ onSwitchToLogin, onSuccess }) {
     } else if (onSuccess) {
       onSuccess();
     } else {
-      const redirect = searchParams?.get('redirect');
-      router.push(redirect || '/');
+      router.push(redirectTo);
     }
   };
 
   const handleSwitchToLogin = () => {
     if (onSwitchToLogin) onSwitchToLogin();
-    else router.push('/login');
+    else {
+      router.push(
+        buildAuthPath('/login', {
+          redirect: redirectTo,
+          reason: checkoutReason ? 'checkout' : undefined,
+        })
+      );
+    }
   };
 
   // Password strength
@@ -188,6 +197,15 @@ export default function RegisterPage({ onSwitchToLogin, onSuccess }) {
           </div>
 
           {/* Error — aria-live ensures screen readers announce submit failures */}
+          {checkoutReason && (
+            <div
+              role="status"
+              className="mb-4 px-3 py-2.5 bg-brand-teal-tint border border-brand-teal/30 rounded-xl text-xs text-[var(--color-brand-teal)] font-medium"
+            >
+              Create an account to complete your order. Your cart is saved on this device.
+            </div>
+          )}
+
           <div role="alert" aria-live="polite" aria-atomic="true">
             {errors.submit && (
               <div className="mb-4 flex items-start gap-2 p-3 bg-red-50 border border-red-200 rounded-xl text-red-700 text-sm">
@@ -470,7 +488,7 @@ export default function RegisterPage({ onSwitchToLogin, onSuccess }) {
             </div>
           </div>
 
-          <GoogleLoginButton fullWidth />
+          <GoogleLoginButton fullWidth redirectTo={redirectTo} />
 
           {/* reCAPTCHA Notice */}
           {recaptchaSiteKey && (
