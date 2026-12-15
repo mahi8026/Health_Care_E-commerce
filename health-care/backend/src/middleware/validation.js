@@ -25,6 +25,10 @@ const validateProduct = [
     .isLength({ min: 3, max: 200 }).withMessage('Product name must be 3-200 characters'),
   body('description').trim().notEmpty().withMessage('Description is required')
     .isLength({ min: 10, max: 5000 }).withMessage('Description must be 10-5000 characters'),
+  body('seoTitle').optional({ checkFalsy: true }).trim()
+    .isLength({ max: 70 }).withMessage('SEO title must be at most 70 characters'),
+  body('metaDescription').optional({ checkFalsy: true }).trim()
+    .isLength({ max: 160 }).withMessage('Meta description must be at most 160 characters'),
   body('price').isFloat({ min: 0 }).withMessage('Price must be a positive number'),
   body('stock').isInt({ min: 0 }).withMessage('Stock must be a non-negative integer'),
   body('sku').trim().notEmpty().withMessage('SKU is required')
@@ -250,6 +254,10 @@ const validateProductUpdate = [
     .isLength({ min: 3, max: 200 }).withMessage('Product name must be 3-200 characters'),
   body('description').optional().trim().notEmpty().withMessage('Description cannot be empty')
     .isLength({ min: 10, max: 5000 }).withMessage('Description must be 10-5000 characters'),
+  body('seoTitle').optional({ checkFalsy: true }).trim()
+    .isLength({ max: 70 }).withMessage('SEO title must be at most 70 characters'),
+  body('metaDescription').optional({ checkFalsy: true }).trim()
+    .isLength({ max: 160 }).withMessage('Meta description must be at most 160 characters'),
   body('price').optional().isFloat({ min: 0 }).withMessage('Price must be a positive number'),
   body('stock').optional().isInt({ min: 0 }).withMessage('Stock must be a non-negative integer'),
   body('sku').optional().trim().notEmpty().withMessage('SKU cannot be empty')

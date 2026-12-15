@@ -1,46 +1,41 @@
+#!/usr/bin/env node
+/**
+ * Clear product-related Redis cache entries (product detail/list, home, categories).
+ * Uses the shared redisCache service (SCAN + DEL, non-blocking).
+ *
+ * Usage: node clear-product-cache.js
+ */
 require('dotenv').config();
-const redisClient = require('./src/services/redisCache');
+const rc = require('./src/services/redisCache');
 
-async function clearCache() {
-  console.log('\n🗑️  Clearing product cache...\n');
-  
-  try {
-    // Clear all product-related cache keys
-    const patterns = [
-      'products:*',
-      'product:*',
-      'categories:*',
-      'brands:*',
-      'manufacturers:*'
-    ];
+async function main() {
+  const client = rc.initRedis();
 
-    let totalCleared = 0;
-
-    for (const pattern of patterns) {
-      try {
-        const keys = await redisClient.keys(pattern);
-        if (keys.length > 0) {
-          await redisClient.del(...keys);
-          console.log(`✅ Cleared ${keys.length} keys matching: ${pattern}`);
-          totalCleared += keys.length;
-        } else {
-          console.log(`ℹ️  No keys found for: ${pattern}`);
-        }
-      } catch (err) {
-        console.log(`⚠️  Could not clear ${pattern}: ${err.message}`);
-      }
-    }
-
-    console.log(`\n✅ Total cache entries cleared: ${totalCleared}\n`);
-    console.log('💡 Now refresh your frontend to see the new images!\n');
-    
-    process.exit(0);
-  } catch (error) {
-    console.error('❌ Error:', error.message);
-    console.log('\n💡 Cache might not be running, but that\'s okay!');
-    console.log('   Just refresh your browser to see the new images.\n');
-    process.exit(0);
+  if (!rc.isRedisConnected()) {
+    await new Promise((resolve, reject) => {
+      const timeout = setTimeout(() => reject(new Error('Redis connection timeout')), 8000);
+      const done = () => { clearTimeout(timeout); resolve(); };
+      if (rc.isRedisConnected()) return done();
+      client.once('ready', done);
+      client.once('error', () => {});
+    });
   }
+
+  const patterns = ['products:detail*', 'products:list*', 'homepage*', 'categories*'];
+  let total = 0;
+  for (const pattern of patterns) {
+    const deleted = await rc.delPattern(pattern);
+    const count = typeof deleted === 'number' ? deleted : 0;
+    total += count;
+    console.log(`Cleared ${count} keys matching: ${pattern}`);
+  }
+  console.log(`Total cache entries cleared: ${total}`);
+
+  try { await rc.close(); } catch {}
+  process.exit(0);
 }
 
-clearCache();
+main().catch((err) => {
+  console.error('Cache clear failed:', err.message);
+  process.exit(1);
+});

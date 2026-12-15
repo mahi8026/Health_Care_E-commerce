@@ -790,7 +790,7 @@ return errorResponse(res, 'Invalid stock value', null, 400);
       req.body.stock = stock;
     }
 
-    const allowedFields = ['name', 'slug', 'description', 'brand', 'category', 'price', 'oldPrice', 'stock', 'lowStockThreshold', 'minOrderQty', 'sku', 'images', 'specifications', 'variants', 'tags', 'badge', 'isActive', 'isFeatured', 'rating', 'reviewCount', 'certifications', 'hasAMC', 'storageTemp', 'hazardClass', 'lotNumber', 'expiryDate', 'tests', 'b2bPrice', 'discountPct', 'soldCount', 'viewCount'];
+    const allowedFields = ['name', 'slug', 'description', 'seoTitle', 'metaDescription', 'brand', 'category', 'price', 'oldPrice', 'stock', 'lowStockThreshold', 'minOrderQty', 'sku', 'images', 'specifications', 'variants', 'tags', 'badge', 'isActive', 'isFeatured', 'rating', 'reviewCount', 'certifications', 'hasAMC', 'storageTemp', 'hazardClass', 'lotNumber', 'expiryDate', 'tests', 'b2bPrice', 'discountPct', 'soldCount', 'viewCount'];
     const productData = Object.fromEntries(allowedFields.filter(f => req.body[f] !== undefined).map(f => [f, req.body[f]]));
     const product = await Product.create(productData);
 
@@ -893,7 +893,7 @@ return errorResponse(res, 'Invalid stock value', null, 400);
       return errorResponse(res, 'Product not found', null, 404);
     }
 
-    const allowedFields = ['name', 'slug', 'description', 'brand', 'category', 'price', 'oldPrice', 'stock', 'lowStockThreshold', 'minOrderQty', 'images', 'specifications', 'variants', 'tags', 'badge', 'isActive', 'isFeatured', 'featuredOrder', 'rating', 'reviewCount', 'certifications', 'hasAMC', 'storageTemp', 'hazardClass', 'lotNumber', 'expiryDate', 'tests', 'b2bPrice', 'discountPct'];
+    const allowedFields = ['name', 'slug', 'description', 'seoTitle', 'metaDescription', 'brand', 'category', 'price', 'oldPrice', 'stock', 'lowStockThreshold', 'minOrderQty', 'images', 'specifications', 'variants', 'tags', 'badge', 'isActive', 'isFeatured', 'featuredOrder', 'rating', 'reviewCount', 'certifications', 'hasAMC', 'storageTemp', 'hazardClass', 'lotNumber', 'expiryDate', 'tests', 'b2bPrice', 'discountPct'];
     const updateData = Object.fromEntries(allowedFields.filter(f => req.body[f] !== undefined).map(f => [f, req.body[f]]));
     const product = await Product.findByIdAndUpdate(req.params.id, updateData, { new: true, runValidators: true });
     

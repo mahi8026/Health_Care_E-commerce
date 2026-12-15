@@ -5,6 +5,10 @@ const productSchema = new mongoose.Schema({
   name: { type: String, required: [true, 'Please provide a product name'], trim: true },
   slug: { type: String },
   description: { type: String, required: [true, 'Please provide a description'] },
+  // Optional SEO overrides — when empty the frontend falls back to the
+  // auto-generated title (name + brand) and description snippet.
+  seoTitle: { type: String, trim: true, maxlength: 70, default: '' },
+  metaDescription: { type: String, trim: true, maxlength: 160, default: '' },
   brand: {
     type: mongoose.Schema.Types.ObjectId,
     ref: 'Manufacturer',
