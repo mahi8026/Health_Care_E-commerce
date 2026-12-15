@@ -215,4 +215,75 @@ describe('Product Metadata Generation', () => {
       expect(metadata.description).toContain('Price: Contact for Price.');
     });
   });
+
+  describe('SEO overrides (seoTitle & metaDescription)', () => {
+    it('uses a custom seoTitle that already ends with the site suffix verbatim', async () => {
+      const customTitle = 'Romsons Epidural Catheter Kit (EPI Kit) | MediportBD';
+      seedFetch({
+        name: 'Romsons Epidural Catheter Kit (EPI KIT) GS-2026',
+        price: 1450,
+        brand: 'Romsons',
+        slug: 'romsons-epidural-kit',
+        seoTitle: customTitle,
+        metaDescription: 'Custom meta description for the epidural kit.',
+      });
+
+      const metadata = await generateMetadata({ params: Promise.resolve({ id: 'romsons-epidural-kit' }) });
+
+      expect(metadata.title).toEqual({ absolute: customTitle });
+      expect(metadata.openGraph.title).toBe(customTitle);
+      expect(metadata.twitter.title).toBe(customTitle);
+      expect(metadata.description).toBe('Custom meta description for the epidural kit.');
+    });
+
+    it('lets the layout append the suffix for a short custom seoTitle without one', async () => {
+      seedFetch({
+        name: 'JMS Infusion Set',
+        price: 180,
+        brand: 'JMS',
+        slug: 'jms-infusion-set',
+        seoTitle: 'JMS Infusion Set – IV Set Price in BD',
+        metaDescription: '  Custom   meta   with extra whitespace.  ',
+      });
+
+      const metadata = await generateMetadata({ params: Promise.resolve({ id: 'jms-infusion-set' }) });
+
+      expect(metadata.title).toBe('JMS Infusion Set – IV Set Price in BD');
+      expect(metadata.openGraph.title).toBe('JMS Infusion Set – IV Set Price in BD');
+      expect(metadata.description).toBe('Custom meta with extra whitespace.');
+    });
+
+    it('uses an absolute title for a long custom seoTitle without suffix', async () => {
+      const longTitle = 'A Very Long Custom Product SEO Title That Exceeds Sixty Characters Easily';
+      seedFetch({
+        name: 'Some Product',
+        price: 100,
+        brand: 'SomeBrand',
+        slug: 'some-product',
+        seoTitle: longTitle,
+      });
+
+      const metadata = await generateMetadata({ params: Promise.resolve({ id: 'some-product' }) });
+
+      expect(metadata.title).toEqual({ absolute: longTitle });
+      expect(metadata.openGraph.title).toBe(longTitle);
+    });
+
+    it('falls back to auto-generated title and description when overrides are blank', async () => {
+      seedFetch({
+        name: 'Siemens ECG Machine',
+        price: 150000,
+        brand: 'Siemens',
+        category: 'Diagnostic Equipment',
+        slug: 'siemens-ecg-machine',
+        seoTitle: '   ',
+        metaDescription: '',
+      });
+
+      const metadata = await generateMetadata({ params: Promise.resolve({ id: 'siemens-ecg-machine' }) });
+
+      expect(metadata.title).toBe('Siemens ECG Machine');
+      expect(metadata.description).toContain('150,000');
+    });
+  });
 });

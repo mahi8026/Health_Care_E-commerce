@@ -3,13 +3,13 @@ import StructuredData, {
   generateBreadcrumbSchema,
 } from '@/utils/structuredData';
 import FAQSchema, { generateProductFAQs } from '@/components/seo/FAQSchema';
-import { notFound, permanentRedirect, unstable_noStore as noStore } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { SITE_CONFIG } from '@/config/seo';
 import ProductDetailPage from '@/views/ProductDetailPage';
 // import TrustBand from '@/components/seo/TrustBand'; // Removed - not needed on product pages
 import { API as API_BASE } from '@/constants/api';
 import { CATEGORY_NAME_TO_SLUG } from '@/constants/categories';
-import { productTitle, productTitleText } from '@/utils/metadata';
+import { productTitle, productTitleText, SITE_TITLE_SUFFIX } from '@/utils/metadata';
 
 // ---------------------------------------------------------------------------
 // Data fetching helper
@@ -21,11 +21,18 @@ import { productTitle, productTitleText } from '@/utils/metadata';
 //               fall back to the noindex page so real products are never lost
 async function fetchProduct(slug) {
   try {
+    // Server-side fetches must use an absolute backend URL. In local dev
+    // NEXT_PUBLIC_API_URL is the relative "/api" proxy path, and fetching that
+    // from inside a server component/route hangs waiting on the dev proxy.
+    const backendOrigin = (process.env.BACKEND_URL || '').trim().replace(/\/+$/, '');
+    const serverApiBase = backendOrigin
+      ? (backendOrigin.endsWith('/api') ? backendOrigin : `${backendOrigin}/api`)
+      : API_BASE;
     // If the slug contains a slash (legacy slug with / in it), pass it as a
     // query param — Express won't decode %2F in path segments by default.
     const url = slug.includes('/')
-      ? `${API_BASE}/products?slug=${encodeURIComponent(slug)}`
-      : `${API_BASE}/products/${slug}`;
+      ? `${serverApiBase}/products?slug=${encodeURIComponent(slug)}`
+      : `${serverApiBase}/products/${slug}`;
     const res = await fetch(url, {
       // 10 min — flash-deal prices must appear on the page soon after a deal
       // starts; cart/checkout still re-prices server-side, so this only bounds
@@ -150,9 +157,25 @@ export async function generateMetadata({ params }) {
   // in the meta description and the Offer/Product JSON-LD instead. productTitle()
   // appends the site suffix only when the whole line fits the display budget and
   // never truncates the product name.
-  const title = productTitle(name, brandName);
+  // Optional admin-provided SEO overrides. Titles without the site suffix are
+  // handled like productTitle(): let the root layout append the suffix only
+  // when the whole line fits the 60-char budget, otherwise use { absolute }
+  // so the layout does not add a duplicate suffix.
+  const customSeoTitle = typeof product.seoTitle === 'string' ? product.seoTitle.trim() : '';
+  let title;
+  if (customSeoTitle) {
+    const hasSiteSuffix = customSeoTitle.toLowerCase().endsWith('| mediportbd');
+    title = hasSiteSuffix || customSeoTitle.length + SITE_TITLE_SUFFIX.length > 60
+      ? { absolute: customSeoTitle }
+      : customSeoTitle;
+  } else {
+    title = productTitle(name, brandName);
+  }
   const titleText = productTitleText(title);
-  const description = buildDescription(name, brandName, catName, product.price, product.description);
+  const customMetaDescription = typeof product.metaDescription === 'string'
+    ? product.metaDescription.replace(/\s+/g, ' ').trim()
+    : '';
+  const description = customMetaDescription || buildDescription(name, brandName, catName, product.price, product.description);
   const keywords    = buildKeywords(name, brandName, catName, product.sku);
 
   const primaryImg = product.images?.find(i => i?.isPrimary) || product.images?.[0];
@@ -212,7 +235,10 @@ export default async function ProductPage({ params }) {
   if (!product && status === 'error') {
     // Opt out of ISR caching for this render so Next.js doesn't lock in a
     // blank page — the next request will re-fetch from the backend fresh.
-    noStore();
+    // Next.js 16 exposes unstable_noStore from next/cache (not next/navigation);
+    // imported lazily so test environments don't load server-only internals.
+    const { unstable_noStore } = await import('next/cache');
+    unstable_noStore();
   }
 
   // ── Canonical redirect ────────────────────────────────────────────────────

@@ -47,6 +47,8 @@ const EMPTY_CREATE_FORM = {
   sku: '',
   name: '',
   description: '',
+  seoTitle: '',
+  metaDescription: '',
   brand: '', // Will store ObjectId when selected from dropdown
   category: '', // Will store ObjectId when selected from dropdown
   subcategory: '',
@@ -410,6 +412,8 @@ export default function ProductsManagement({ openCreateRef }) {
         category:          categoryId || '',
         subcategory:       product.subcategory || '',
         description:       product.description || '',
+        seoTitle:          product.seoTitle || '',
+        metaDescription:   product.metaDescription || '',
         price:             product.price?.toString() || '',
         b2bPrice:          product.b2bPrice?.toString() || '',
         oldPrice:          product.oldPrice?.toString() || '',
@@ -1050,6 +1054,34 @@ export default function ProductsManagement({ openCreateRef }) {
                   onChange={e => setCreateForm(f => ({ ...f, description: e.target.value }))}
                   className="w-full px-3 py-2 border-[0.5px] border-[var(--color-border-secondary)] rounded-lg text-sm focus:outline-none focus:border-brand-teal resize-none"
                 />
+              </div>
+
+              <div className="rounded-lg border-[0.5px] border-[var(--color-border-tertiary)] p-3 space-y-3 bg-[var(--color-background-secondary)]">
+                <p className="text-xs font-semibold text-[var(--color-text-secondary)] uppercase tracking-wide">SEO (optional — leave empty to auto-generate)</p>
+                <div>
+                  <label className="block text-sm text-[var(--color-text-secondary)] mb-1">SEO Title</label>
+                  <input
+                    type="text"
+                    maxLength={70}
+                    placeholder="Overrides the auto-generated product title (60 chars recommended)"
+                    value={createForm.seoTitle || ''}
+                    onChange={e => setCreateForm(f => ({ ...f, seoTitle: e.target.value }))}
+                    className="w-full px-3 py-2 border-[0.5px] border-[var(--color-border-secondary)] rounded-lg text-sm focus:outline-none focus:border-brand-teal"
+                  />
+                  <p className="text-xs text-[var(--color-text-tertiary)] mt-1">{(createForm.seoTitle || '').length}/70 characters</p>
+                </div>
+                <div>
+                  <label className="block text-sm text-[var(--color-text-secondary)] mb-1">Meta Description</label>
+                  <textarea
+                    rows={2}
+                    maxLength={160}
+                    placeholder="Overrides the auto-generated meta description (155 chars recommended)"
+                    value={createForm.metaDescription || ''}
+                    onChange={e => setCreateForm(f => ({ ...f, metaDescription: e.target.value }))}
+                    className="w-full px-3 py-2 border-[0.5px] border-[var(--color-border-secondary)] rounded-lg text-sm focus:outline-none focus:border-brand-teal resize-none"
+                  />
+                  <p className="text-xs text-[var(--color-text-tertiary)] mt-1">{(createForm.metaDescription || '').length}/160 characters</p>
+                </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

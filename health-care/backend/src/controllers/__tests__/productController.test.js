@@ -223,6 +223,35 @@ describe('createProduct', () => {
     expect(res.json.mock.calls[0][0].data.name).toBe('New Product');
   });
 
+  it('persists seoTitle and metaDescription on create', async () => {
+    const fakeProduct = {
+      _id: 'p1',
+      name: 'New Product',
+      price: 5000,
+      sku: 'MC-DX-SIE-0001',
+      slug: 'new-product',
+      seoTitle: 'Custom SEO Title',
+      metaDescription: 'Custom meta description',
+      toObject: () => ({
+        _id: 'p1', name: 'New Product', price: 5000,
+        seoTitle: 'Custom SEO Title', metaDescription: 'Custom meta description',
+      }),
+    };
+    Product.create.mockResolvedValue(fakeProduct);
+    const req = mockReq({
+      body: { name: 'New Product', price: 5000, sku: 'MC-DX-SIE-0001', seoTitle: 'Custom SEO Title', metaDescription: 'Custom meta description' },
+      user: { id: 'admin1', role: 'admin' },
+    });
+    const res = mockRes();
+    await createProduct(req, res);
+    expect(Product.create).toHaveBeenCalledWith(expect.objectContaining({
+      seoTitle: 'Custom SEO Title',
+      metaDescription: 'Custom meta description',
+    }));
+    expect(res.status).toHaveBeenCalledWith(201);
+    expect(res.json.mock.calls[0][0].data.seoTitle).toBe('Custom SEO Title');
+  });
+
   it('returns 500 on database error', async () => {
     Product.create.mockRejectedValue(new Error('DB error'));
     const req = mockReq({ body: { name: 'Product', price: 1000 }, user: { id: 'admin1', role: 'admin' } });
@@ -261,6 +290,29 @@ describe('updateProduct', () => {
     await updateProduct(req, res);
     expect(res.status).toHaveBeenCalledWith(200);
     expect(res.json.mock.calls[0][0].data.name).toBe('Updated');
+  });
+
+  it('persists seoTitle and metaDescription on update', async () => {
+    Product.findById.mockReturnValue({ lean: jest.fn().mockResolvedValue({ _id: 'p1', name: 'Old', price: 1000 }) });
+    const fakeUpdated = {
+      _id: 'p1', name: 'Old', price: 1000, sku: 'MC-DX-SIE-0001',
+      seoTitle: 'New SEO Title', metaDescription: 'New meta description',
+    };
+    Product.findByIdAndUpdate.mockResolvedValue(fakeUpdated);
+    const req = mockReq({
+      body: { seoTitle: 'New SEO Title', metaDescription: 'New meta description' },
+      params: { id: 'p1' },
+      user: { id: 'admin1', role: 'admin' },
+    });
+    const res = mockRes();
+    await updateProduct(req, res);
+    expect(Product.findByIdAndUpdate).toHaveBeenCalledWith(
+      'p1',
+      expect.objectContaining({ seoTitle: 'New SEO Title', metaDescription: 'New meta description' }),
+      expect.objectContaining({ new: true })
+    );
+    expect(res.status).toHaveBeenCalledWith(200);
+    expect(res.json.mock.calls[0][0].data.metaDescription).toBe('New meta description');
   });
 
   it('returns 500 on database error', async () => {
