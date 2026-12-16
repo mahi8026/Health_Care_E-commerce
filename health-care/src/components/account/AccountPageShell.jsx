@@ -15,28 +15,31 @@ export default function AccountPageShell({
   description,
   backHref = '/account',
   backLabel = 'Back to Account',
+  requireAuth = true,
   children,
 }) {
   const router = useRouter();
   const { isAuthenticated, loading } = useAuth();
 
   useEffect(() => {
-    if (!loading && !isAuthenticated()) {
+    if (requireAuth && !loading && !isAuthenticated()) {
       const path = typeof window !== 'undefined' ? window.location.pathname : '/account';
       router.replace(`/login?redirect=${encodeURIComponent(path)}`);
     }
-  }, [loading, isAuthenticated, router]);
+  }, [requireAuth, loading, isAuthenticated, router]);
 
-  if (loading) {
-    return (
-      <div className="min-h-[50vh] flex items-center justify-center">
-        <Spinner />
-      </div>
-    );
-  }
+  if (requireAuth) {
+    if (loading) {
+      return (
+        <div className="min-h-[50vh] flex items-center justify-center">
+          <Spinner />
+        </div>
+      );
+    }
 
-  if (!isAuthenticated()) {
-    return null;
+    if (!isAuthenticated()) {
+      return null;
+    }
   }
 
   return (

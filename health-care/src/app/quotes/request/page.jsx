@@ -1,16 +1,17 @@
 import { Suspense } from 'react';
-import QuoteRequestPage from '@/views/account/QuoteRequestPage';
+import QuoteRequestEntry from '@/views/account/QuoteRequestEntry';
 
 export const metadata = {
   title: 'Request a Quotation',
-  description: 'Request a customized quotation for bulk medical equipment orders',
+  description:
+    'Send your medical equipment, laboratory reagent or clinical consumable requirement for review and a written quotation.',
   robots: { index: false, follow: true },
 };
 
 export default function RequestQuotePage() {
   return (
     <Suspense>
-      <QuoteRequestPage />
+      <QuoteRequestEntry />
     </Suspense>
   );
 }

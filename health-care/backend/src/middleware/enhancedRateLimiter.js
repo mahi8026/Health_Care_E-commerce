@@ -185,6 +185,15 @@ function customRateLimiter(windowMinutes, maxRequests, message) {
   });
 }
 
+/**
+ * Public guest RFQ limiter: 10 submissions per 15 minutes per IP.
+ */
+const publicRfqLimiter = createRateLimiter({
+  windowMs: 15 * 60 * 1000,
+  max: 10,
+  message: 'Too many quotation requests from this IP, please try again later'
+});
+
 module.exports = {
   createRateLimiter,
   authLimiter,
@@ -197,5 +206,6 @@ module.exports = {
   adminApiLimiter,
   uploadLimiter,
   paymentLimiter,
+  publicRfqLimiter,
   customRateLimiter
 };

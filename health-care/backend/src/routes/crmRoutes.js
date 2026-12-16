@@ -2,9 +2,11 @@
 //
 // Phase 4.2 — CRM lead pipeline API.
 //
-// SECURITY: every route below requires an authenticated admin. There is NO
-// public write path: funnel clicks (GA4/MarketingEvent) never mint leads, and
+// SECURITY: every route below requires an authenticated admin. This router
+// has no public path: funnel clicks (GA4/MarketingEvent) never mint leads, and
 // lead records (business contact information) are never exposed anonymously.
+// The separate public guest RFQ route (`/api/rfq`) can only create validated
+// new leads and has no read endpoints.
 
 const express = require('express');
 const router = express.Router();

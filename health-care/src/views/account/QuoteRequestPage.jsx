@@ -4,8 +4,7 @@ import { useState, useEffect, useCallback, useMemo } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import AccountPageShell from '@/components/account/AccountPageShell';
-import Spinner from '@/components/ui/Spinner';
-import { API } from '@/constants/api';
+import { API, CONTACT } from '@/constants/api';
 import { getUtmParams } from '@/utils/attribution';
 import GA4Tracker from '@/services/GA4Tracker';
 import MetaPixelTracker from '@/services/MetaPixelTracker';
@@ -15,7 +14,25 @@ import { FaPlus, FaTrashAlt, FaFileInvoiceDollar, FaSearch, FaArrowLeft } from '
 
 const fmtMoney = (n) => `৳${(Number(n) || 0).toLocaleString('en-BD')}`;
 
-export default function QuoteRequestPage() {
+const DIVISIONS = [
+  'Barishal', 'Chattogram', 'Dhaka', 'Khulna', 'Mymensingh', 'Rajshahi', 'Rangpur', 'Sylhet',
+];
+
+const ORGANIZATION_TYPES = [
+  { value: 'hospital', label: 'Hospital' },
+  { value: 'clinic', label: 'Clinic' },
+  { value: 'diagnostic_centre', label: 'Diagnostic Centre' },
+  { value: 'laboratory', label: 'Laboratory' },
+  { value: 'pharmacy', label: 'Pharmacy' },
+  { value: 'institution', label: 'Institution / Research Institute' },
+  { value: 'healthcare_professional', label: 'Healthcare Professional' },
+  { value: 'other', label: 'Other' },
+];
+
+const PHONE_PATTERN = /^[0-9+\-().\s]{6,20}$/;
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+export default function QuoteRequestPage({ guestMode = false }) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [products, setProducts] = useState([]);
@@ -24,6 +41,16 @@ export default function QuoteRequestPage() {
   const [lines, setLines] = useState([]);
   const [paymentTerms, setPaymentTerms] = useState(30);
   const [notes, setNotes] = useState('');
+  const [guestContact, setGuestContact] = useState({
+    name: '',
+    organization: '',
+    organizationType: '',
+    phone: '',
+    email: '',
+    district: '',
+    division: '',
+  });
+  const [guestReference, setGuestReference] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [message, setMessage] = useState('');
   const [loadingProducts, setLoadingProducts] = useState(true);
@@ -119,49 +146,92 @@ export default function QuoteRequestPage() {
     setTimeout(() => setMessage(''), 4000);
   };
 
+  const validateGuestContact = () => {
+    const errors = [];
+    if (guestContact.name.trim().length < 2) errors.push('Please enter your full name.');
+    if (guestContact.organization.trim().length < 2) errors.push('Please enter your organization or institution name.');
+    if (!guestContact.organizationType) errors.push('Please select your organization type.');
+    if (!PHONE_PATTERN.test(guestContact.phone.trim())) errors.push('Please enter a valid phone number.');
+    if (guestContact.email.trim() && !EMAIL_PATTERN.test(guestContact.email.trim())) errors.push('Please enter a valid email address.');
+    if (guestContact.district.trim().length < 2) errors.push('Please enter your district.');
+    if (!guestContact.division) errors.push('Please select your division.');
+    return errors;
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!lines.length && !notes.trim()) {
       flash('Add at least one product, or describe what you need in the notes below', 'error');
       return;
     }
+    if (guestMode) {
+      const contactErrors = validateGuestContact();
+      if (contactErrors.length) {
+        flash(contactErrors[0], 'error');
+        return;
+      }
+    }
     setSubmitting(true);
     setMessage('');
     try {
       const token = localStorage.getItem('Mediport_token');
       const utm = getUtmParams(); // existing Phase 4.1 helper — 4 allowlisted keys, no PII
-      const r = await fetch(`${API}/quotes`, {
+      const attribution = {
+        utm_source: utm.utm_source || undefined,
+        utm_medium: utm.utm_medium || undefined,
+        utm_campaign: utm.utm_campaign || undefined,
+        utm_content: utm.utm_content || undefined,
+        landing_page: typeof window !== 'undefined' ? window.location.pathname : undefined,
+      };
+      const endpoint = guestMode ? `${API}/rfq` : `${API}/quotes`;
+      const payload = guestMode
+        ? {
+            contact_name: guestContact.name.trim(),
+            organization: guestContact.organization.trim(),
+            organization_type: guestContact.organizationType,
+            phone: guestContact.phone.trim(),
+            email: guestContact.email.trim() || undefined,
+            district: guestContact.district.trim(),
+            division: guestContact.division,
+            items: lines.map(l => ({ product: l.product, qty: l.qty })),
+            paymentTerms,
+            notes: notes.trim() || undefined,
+            attribution,
+          }
+        : {
+            items: lines.map(l => ({ product: l.product, qty: l.qty })),
+            paymentTerms,
+            notes: notes.trim() || undefined,
+            // Phase 4.2-D — approved attribution payload only: the four
+            // allowlisted UTM keys via the existing Phase 4.1 helper (sanitised,
+            // ≤64 chars, session first-touch) + landing_page. Campaign tags only
+            // — no PII (name/email/phone/address/token) is ever sent, and
+            // utm_term / gclid are not part of the contract so they are absent.
+            attribution,
+          };
+      const headers = { 'Content-Type': 'application/json' };
+      if (!guestMode && token) headers.Authorization = `Bearer ${token}`;
+
+      const r = await fetch(endpoint, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-        body: JSON.stringify({
-          items: lines.map(l => ({ product: l.product, qty: l.qty })),
-          paymentTerms,
-          notes: notes.trim() || undefined,
-          // Phase 4.2-D — approved attribution payload only: the four
-          // allowlisted UTM keys via the existing Phase 4.1 helper (sanitised,
-          // ≤64 chars, session first-touch) + landing_page. Campaign tags only
-          // — no PII (name/email/phone/address/token) is ever sent, and
-          // utm_term / gclid are not part of the contract so they are absent.
-          attribution: {
-            utm_source: utm.utm_source || undefined,
-            utm_medium: utm.utm_medium || undefined,
-            utm_campaign: utm.utm_campaign || undefined,
-            utm_content: utm.utm_content || undefined,
-            landing_page: typeof window !== 'undefined' ? window.location.pathname : undefined,
-          },
-        }),
+        headers,
+        body: JSON.stringify(payload),
       });
       const data = await r.json();
       if (!r.ok) throw new Error(data.message || 'Failed to submit quotation request');
 
+      const reference = guestMode
+        ? (data.data?.reference || data.data?.lead_id || '')
+        : (data.data?.quoteNumber || '');
+
       // RFQ is the primary B2B conversion and was previously untracked (audit P-02).
-      // Fires only here - after the server confirmed the quote was created - so it
+      // Fires only here - after the server confirmed the quote/lead was created - so it
       // never fires on load, button click, validation error, API error or cancel.
       // Mirrors the WhatsAppOrderButton convention (GA4 + Meta Pixel + first-party
       // beacon). Non-sensitive parameters only: no name, email, phone or address.
       try {
         const quoteParams = {
-          quote_number: data.data?.quoteNumber || undefined,
+          quote_number: reference || undefined,
           item_count: lines.length,
           payment_terms: paymentTerms,
           source: 'quote_request_form',
@@ -185,17 +255,23 @@ export default function QuoteRequestPage() {
           // requirement RFQs so both conversion paths are measurable.
           hasItems: lines.length > 0,
           segment: 'b2b',
-          quoteNumber: data.data?.quoteNumber || undefined,
+          quoteNumber: reference || undefined,
         });
       } catch (err) {
         // Analytics must never block a successful RFQ submission.
         if (process.env.NODE_ENV !== 'production') console.error('RFQ analytics error:', err);
       }
 
-      flash(`Quotation ${data.data?.quoteNumber || ''} submitted! Our team will contact you within 24 hours.`);
+      if (guestMode) {
+        setGuestReference(reference);
+        return;
+      }
+
+      flash(`Quotation ${reference} submitted! Our team will review your requirement and contact you.`);
       router.push('/account/quotes');
     } catch (err) {
       flash(err.message, 'error');
+    } finally {
       setSubmitting(false);
     }
   };
@@ -203,10 +279,47 @@ export default function QuoteRequestPage() {
   return (
     <AccountPageShell
       title="Request a Quotation"
-      description="Build your bulk order — our team will prepare a customized quotation within 24 hours."
-      backHref="/account/quotes"
-      backLabel="Back to My Quotations"
+      description={guestMode
+        ? 'Share your requirement and contact details. No account is needed; our team will review the request and follow up with a written quotation.'
+        : 'Build your bulk requirement and submit it to our team for review and a written quotation.'}
+      backHref={guestMode ? '/' : '/account/quotes'}
+      backLabel={guestMode ? 'Back to Home' : 'Back to My Quotations'}
+      requireAuth={!guestMode}
     >
+      {guestReference ? (
+        <div className="bg-white rounded-xl border border-[var(--color-border-primary)] p-6 text-center">
+          <div className="w-14 h-14 bg-[var(--color-status-success-tint)] rounded-full flex items-center justify-center mx-auto mb-3">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--color-brand-teal)" strokeWidth="2.5">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+          </div>
+          <h2 className="text-lg font-semibold text-brand-navy mb-2">Request received</h2>
+          <p className="text-sm text-[var(--color-text-secondary)] mb-2">
+            Your reference is <span className="font-semibold text-brand-navy">{guestReference}</span>.
+          </p>
+          <p className="text-sm text-[var(--color-text-secondary)] mb-5">
+            Our team will review your requirement and contact you using the details you provided.
+            This is not a confirmed order or quotation.
+          </p>
+          <div className="flex flex-wrap gap-3 justify-center">
+            <a
+              href={`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(`Hello MediportBD, I submitted RFQ ${guestReference}.`)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-5 py-2.5 rounded-lg bg-brand-teal text-white text-sm font-semibold hover:bg-[var(--color-brand-teal-hover)] transition-colors"
+            >
+              Chat on WhatsApp
+            </a>
+            <Link
+              href="/products"
+              className="px-5 py-2.5 rounded-lg border border-[var(--color-border-primary)] text-sm font-semibold text-[var(--color-text-secondary)] hover:bg-[var(--color-background-tertiary)] transition-colors"
+            >
+              Browse Products
+            </Link>
+          </div>
+        </div>
+      ) : (
+        <>
       {message && (
         <div className={`mb-4 px-4 py-3 rounded-lg text-sm font-medium ${
           message.type === 'success'
@@ -309,6 +422,103 @@ export default function QuoteRequestPage() {
           )}
         </div>
 
+        {/* Guest contact details */}
+        {guestMode && (
+          <div className="bg-white rounded-xl border border-[var(--color-border-primary)] p-4 sm:p-5 mb-4">
+            <div className="flex items-center gap-2 text-sm font-semibold text-brand-navy mb-1">
+              Your contact details
+            </div>
+            <p className="text-xs text-[var(--color-text-tertiary)] mb-4">
+              No account needed. We use these details only to respond to this request.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label htmlFor="rfq-name" className="block text-xs font-semibold text-[var(--color-text-primary)] mb-1">Full name *</label>
+                <input
+                  id="rfq-name"
+                  type="text"
+                  value={guestContact.name}
+                  onChange={e => setGuestContact(c => ({ ...c, name: e.target.value }))}
+                  placeholder="Your full name"
+                  className="w-full px-3 py-2 border-[0.5px] border-[var(--color-border-secondary)] rounded-lg text-sm bg-white focus:outline-none focus:border-brand-teal"
+                />
+              </div>
+              <div>
+                <label htmlFor="rfq-organization" className="block text-xs font-semibold text-[var(--color-text-primary)] mb-1">Organization / institution *</label>
+                <input
+                  id="rfq-organization"
+                  type="text"
+                  value={guestContact.organization}
+                  onChange={e => setGuestContact(c => ({ ...c, organization: e.target.value }))}
+                  placeholder="Hospital, clinic, laboratory or pharmacy name"
+                  className="w-full px-3 py-2 border-[0.5px] border-[var(--color-border-secondary)] rounded-lg text-sm bg-white focus:outline-none focus:border-brand-teal"
+                />
+              </div>
+              <div>
+                <label htmlFor="rfq-org-type" className="block text-xs font-semibold text-[var(--color-text-primary)] mb-1">Organization type *</label>
+                <select
+                  id="rfq-org-type"
+                  value={guestContact.organizationType}
+                  onChange={e => setGuestContact(c => ({ ...c, organizationType: e.target.value }))}
+                  className="w-full px-3 py-2 border-[0.5px] border-[var(--color-border-secondary)] rounded-lg text-sm bg-white focus:outline-none focus:border-brand-teal"
+                >
+                  <option value="">Select type</option>
+                  {ORGANIZATION_TYPES.map(type => (
+                    <option key={type.value} value={type.value}>{type.label}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label htmlFor="rfq-phone" className="block text-xs font-semibold text-[var(--color-text-primary)] mb-1">Phone *</label>
+                <input
+                  id="rfq-phone"
+                  type="tel"
+                  value={guestContact.phone}
+                  onChange={e => setGuestContact(c => ({ ...c, phone: e.target.value }))}
+                  placeholder="01XXXXXXXXX or +880..."
+                  className="w-full px-3 py-2 border-[0.5px] border-[var(--color-border-secondary)] rounded-lg text-sm bg-white focus:outline-none focus:border-brand-teal"
+                />
+              </div>
+              <div>
+                <label htmlFor="rfq-email" className="block text-xs font-semibold text-[var(--color-text-primary)] mb-1">Email (optional)</label>
+                <input
+                  id="rfq-email"
+                  type="email"
+                  value={guestContact.email}
+                  onChange={e => setGuestContact(c => ({ ...c, email: e.target.value }))}
+                  placeholder="name@organization.com"
+                  className="w-full px-3 py-2 border-[0.5px] border-[var(--color-border-secondary)] rounded-lg text-sm bg-white focus:outline-none focus:border-brand-teal"
+                />
+              </div>
+              <div>
+                <label htmlFor="rfq-district" className="block text-xs font-semibold text-[var(--color-text-primary)] mb-1">District *</label>
+                <input
+                  id="rfq-district"
+                  type="text"
+                  value={guestContact.district}
+                  onChange={e => setGuestContact(c => ({ ...c, district: e.target.value }))}
+                  placeholder="e.g. Dhaka"
+                  className="w-full px-3 py-2 border-[0.5px] border-[var(--color-border-secondary)] rounded-lg text-sm bg-white focus:outline-none focus:border-brand-teal"
+                />
+              </div>
+              <div>
+                <label htmlFor="rfq-division" className="block text-xs font-semibold text-[var(--color-text-primary)] mb-1">Division *</label>
+                <select
+                  id="rfq-division"
+                  value={guestContact.division}
+                  onChange={e => setGuestContact(c => ({ ...c, division: e.target.value }))}
+                  className="w-full px-3 py-2 border-[0.5px] border-[var(--color-border-secondary)] rounded-lg text-sm bg-white focus:outline-none focus:border-brand-teal"
+                >
+                  <option value="">Select division</option>
+                  {DIVISIONS.map(division => (
+                    <option key={division} value={division}>{division}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* Options */}
         <div className="bg-white rounded-xl border border-[var(--color-border-primary)] p-4 sm:p-5 mb-4 space-y-4">
           <div>
@@ -356,7 +566,7 @@ export default function QuoteRequestPage() {
         {/* Actions */}
         <div className="flex flex-col sm:flex-row gap-3">
           <Link
-            href="/account/quotes"
+            href={guestMode ? '/' : '/account/quotes'}
             className="flex-1 min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-3 border border-[var(--color-border-primary)] rounded-xl text-sm font-semibold text-[var(--color-text-secondary)] hover:bg-[var(--color-background-tertiary)]"
           >
             <FaArrowLeft /> Cancel
@@ -366,10 +576,12 @@ export default function QuoteRequestPage() {
             disabled={submitting || (!lines.length && !notes.trim())}
             className="flex-1 min-h-[48px] px-4 py-3 bg-brand-navy hover:bg-[var(--color-brand-navy-hover)] text-white rounded-xl text-sm font-semibold transition-colors disabled:opacity-50"
           >
-            {submitting ? 'Submitting…' : 'Submit Quotation Request'}
+            {submitting ? 'Submitting…' : guestMode ? 'Submit Request' : 'Submit Quotation Request'}
           </button>
         </div>
       </form>
+        </>
+      )}
     </AccountPageShell>
   );
 }
