@@ -132,6 +132,14 @@ describe('ProductSeoContent — WS-03 rendering', () => {
     expect(hrefs.filter((h) => /^\/(equipment|topics|guides)\/[a-z0-9-]+$/.test(String(h)))).toEqual([]);
   });
 
+  it('renders quote-only pricing as a quote request instead of a zero price', () => {
+    const { container } = render(<ProductSeoContent product={quoteOnlyProduct} />);
+
+    expect(container.textContent).toMatch(/available to quote on request/i);
+    expect(container.textContent).toMatch(/written quotation/i);
+    expect(container.textContent).not.toMatch(/৳\s*0\b/);
+  });
+
   it('12. the component itself emits no JSON-LD (structured data comes from the route and is unchanged)', () => {
     const { container } = render(<ProductSeoContent product={contecPulseOximeter} />);
     expect(container.querySelectorAll('script[type="application/ld+json"]').length).toBe(0);

@@ -212,7 +212,7 @@ export default function ProductInfoPanelEnhanced({
         
         <div className="flex items-baseline gap-1.5 mb-1">
           <span className="text-2xl font-bold text-[var(--color-text-primary)]">
-            {finalPrice > 0 ? `৳${finalPrice?.toLocaleString()}` : 'Contact for Price'}
+            {finalPrice > 0 ? `৳${finalPrice?.toLocaleString()}` : 'Price on request'}
           </span>
           {hasDiscount && savings > 0 && (
             <span className={`${hasFlashDiscount ? 'text-orange-600' : hasB2BDiscount ? 'text-purple-600' : 'text-[var(--color-status-success)]'} text-sm font-semibold`}>
@@ -247,8 +247,8 @@ export default function ProductInfoPanelEnhanced({
             <FaTruck className="text-[var(--color-status-success)]" size={16} />
           </div>
           <div>
-            <div className="text-xs text-[var(--color-text-secondary)]">Free Delivery</div>
-            <div className="text-xs font-semibold text-[var(--color-text-primary)]">Orders &gt; ৳50k</div>
+            <div className="text-xs text-[var(--color-text-secondary)]">Delivery Options</div>
+            <div className="text-xs font-semibold text-[var(--color-text-primary)]">Confirmed per order</div>
           </div>
         </div>
 
@@ -257,8 +257,8 @@ export default function ProductInfoPanelEnhanced({
             <FaHeadset className="text-blue-600" size={16} />
           </div>
           <div>
-            <div className="text-xs text-[var(--color-text-secondary)]">Support 9am–6pm</div>
-            <div className="text-xs font-semibold text-[var(--color-text-primary)]">Expert Help</div>
+            <div className="text-xs text-[var(--color-text-secondary)]">Support</div>
+            <div className="text-xs font-semibold text-[var(--color-text-primary)]">Ask our team</div>
           </div>
         </div>
 
@@ -339,17 +339,26 @@ export default function ProductInfoPanelEnhanced({
       <div className="space-y-2.5">
         {unpriced ? (
           <>
+            <QuoteCtaLink
+              href={`/quotes/request?source=product&product=${product._id}&qty=${quantity}`}
+              source="product"
+              pageType="product"
+              className="w-full bg-brand-teal hover:bg-[var(--color-brand-teal-hover)] text-white"
+            >
+              <FaFileInvoiceDollar size={18} />
+              <span>Request a Quote</span>
+            </QuoteCtaLink>
             <a
               href={waPriceLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full py-3.5 px-6 bg-gradient-to-r from-[var(--color-status-success)] to-[var(--color-status-success)] hover:from-[var(--color-status-success-tint)] hover:to-[var(--color-status-success)] text-white rounded-xl font-semibold text-base transition-all duration-300 hover:shadow-xl flex items-center justify-center gap-2.5"
+              className="w-full min-h-[44px] py-2.5 px-5 bg-white border-2 border-[var(--color-status-success)] hover:bg-[var(--color-status-success-tint)] text-[var(--color-status-success)] rounded-xl font-semibold text-sm transition-colors flex items-center justify-center gap-2.5"
             >
-              <FaWhatsapp size={20} />
-              <span>Ask Price on WhatsApp</span>
+              <FaWhatsapp size={18} />
+              <span>Ask on WhatsApp</span>
             </a>
             <p className="text-xs text-[var(--color-text-secondary)] text-center">
-              Get the best price — we usually reply within minutes (Mon–Sat, 9am–9pm)
+              Chat with our team about pricing, pack size and availability, or request a quote in writing.
             </p>
           </>
         ) : inStock ? (
@@ -455,8 +464,11 @@ export default function ProductInfoPanelEnhanced({
       <div className="pt-3 border-t border-[var(--color-border-primary)]">
         <button
           onClick={() => {
+            const priceLine = Number(product.price) > 0
+              ? `\nPrice: ৳${Number(product.price).toLocaleString()}`
+              : '\nPrice: on request';
             const message = encodeURIComponent(
-              `Hi! I have a question about:\n\n${product.name}\n\nPrice: ৳${product.price?.toLocaleString()}\n\nQuestion: `
+              `Hi! I have a question about:\n\n${product.name}${priceLine}\n\nQuestion: `
             );
             window.open(`https://wa.me/${CONTACT.whatsapp}?text=${message}`, '_blank');
           }}
@@ -466,21 +478,24 @@ export default function ProductInfoPanelEnhanced({
           <span>Ask a Question on WhatsApp</span>
         </button>
         <p className="text-xs text-[var(--color-text-secondary)] text-center mt-1.5">
-          Get instant answers about specifications, pricing, and availability
+          Ask about specifications, pricing, availability or documentation.
         </p>
       </div>
 
       {/* Request a quotation — single control; replaces the former button so the
-          href is server-rendered and crawlable. No price is passed through. */}
-      <QuoteCtaLink
-        href={`/quotes/request?source=product&product=${product._id}&qty=${quantity}`}
-        source="product"
-        pageType="product"
-        className="w-full border-2 border-dashed border-brand-teal/40 hover:border-brand-teal text-brand-teal duration-300"
-      >
-        <FaFileInvoiceDollar size={16} />
-        <span>Request a quotation</span>
-      </QuoteCtaLink>
+          href is server-rendered and crawlable. No price is passed through.
+          Quote-only products already show this as their primary CTA above. */}
+      {!unpriced && (
+        <QuoteCtaLink
+          href={`/quotes/request?source=product&product=${product._id}&qty=${quantity}`}
+          source="product"
+          pageType="product"
+          className="w-full border-2 border-dashed border-brand-teal/40 hover:border-brand-teal text-brand-teal duration-300"
+        >
+          <FaFileInvoiceDollar size={16} />
+          <span>Request a quotation</span>
+        </QuoteCtaLink>
+      )}
 
       {/* Warranty Badge */}
       {product.warranty && (

@@ -31,7 +31,7 @@ exports.googleProductsFeed = async (req, res) => {
       'https://www.mediportbd.com'
     ).replace(/\/+$/, '');
 
-    const products = await Product.find({ isActive: true })
+    const products = await Product.find({ isActive: true, price: { $gt: 0 } })
       .populate({ path: 'brand', select: 'name' })
       .populate({ path: 'category', select: 'name' })
       .limit(FEED_LIMIT)

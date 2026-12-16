@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useCallback, useMemo } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import AccountPageShell from '@/components/account/AccountPageShell';
@@ -35,7 +35,6 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 export default function QuoteRequestPage({ guestMode = false }) {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const [products, setProducts] = useState([]);
   const [search, setSearch] = useState('');
   const [searchResults, setSearchResults] = useState([]);
   const [lines, setLines] = useState([]);
@@ -53,40 +52,40 @@ export default function QuoteRequestPage({ guestMode = false }) {
   const [guestReference, setGuestReference] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [message, setMessage] = useState('');
-  const [loadingProducts, setLoadingProducts] = useState(true);
+  const [loadingProducts, setLoadingProducts] = useState(false);
 
   const prefillProduct = searchParams.get('product');
   const prefillQty = parseInt(searchParams.get('qty') || '1', 10);
 
-  // Load product catalog for search
+  // Prefill the product line from a product-detail "Request a Quote" link.
+  // Fetch the exact product by id/slug so links work for the whole catalogue,
+  // not only the first page of listings.
   useEffect(() => {
-    fetch(`${API}/products?limit=50&page=1`)
+    if (!prefillProduct) return undefined;
+    let cancelled = false;
+    fetch(`${API}/products/${encodeURIComponent(prefillProduct)}`)
       .then(r => r.ok ? r.json() : null)
       .then(data => {
-        const list = (data?.data || data?.products || []);
-        const items = Array.isArray(list) ? list : [];
-        setProducts(items);
-
-        // Prefill line from product detail link (?product=ID&qty=N)
-        if (prefillProduct) {
-          const match = items.find(p => String(p._id) === prefillProduct);
-          if (match) {
-            setLines(prev => {
-              if (prev.some(l => l.product === String(match._id))) return prev;
-              return [...prev, {
-                product: String(match._id),
-                name: match.name,
-                sku: match.sku || '',
-                brand: typeof match.brand === 'object' ? match.brand?.name : match.brand || '',
-                qty: Math.max(1, prefillQty),
-                estPrice: Number(match.price) || 0,
-              }];
-            });
-          }
-        }
+        if (cancelled) return;
+        const payload = data?.data ?? data?.product ?? null;
+        const match = Array.isArray(payload)
+          ? (payload.find(p => String(p?._id || p?.id) === String(prefillProduct)) || payload[0])
+          : payload;
+        if (!match || !match._id) return;
+        setLines(prev => {
+          if (prev.some(l => l.product === String(match._id))) return prev;
+          return [...prev, {
+            product: String(match._id),
+            name: match.name,
+            sku: match.sku || '',
+            brand: typeof match.brand === 'object' ? match.brand?.name : match.brand || '',
+            qty: Math.max(1, prefillQty || 1),
+            estPrice: Number(match.price) || 0,
+          }];
+        });
       })
-      .catch(() => {})
-      .finally(() => setLoadingProducts(false));
+      .catch(() => {});
+    return () => { cancelled = true; };
   }, [prefillProduct, prefillQty]);
 
   // Phase 4.1 — RFQ funnel: fires once when the quotation form is opened.
@@ -95,19 +94,25 @@ export default function QuoteRequestPage({ guestMode = false }) {
     trackRfqStart({ entryPoint: deriveRfqEntryPoint() });
   }, []);
 
-  const searchCatalog = useCallback((term) => {
-    if (!term.trim()) { setSearchResults([]); return; }
-    const q = term.toLowerCase();
-    const results = products
-      .filter(p => (p.name || '').toLowerCase().includes(q) || (p.sku || '').toLowerCase().includes(q))
-      .slice(0, 10);
-    setSearchResults(results);
-  }, [products]);
-
+  // Server-side catalogue search (debounced) so all active products are findable.
   useEffect(() => {
-    const t = setTimeout(() => searchCatalog(search), 250);
-    return () => clearTimeout(t);
-  }, [search, searchCatalog]);
+    const term = search.trim();
+    if (!term) return undefined;
+    let cancelled = false;
+    const timer = setTimeout(() => {
+      setLoadingProducts(true);
+      fetch(`${API}/products?search=${encodeURIComponent(term)}&limit=10&page=1`)
+        .then(r => r.ok ? r.json() : null)
+        .then(data => {
+          if (cancelled) return;
+          const list = data?.data || data?.products || [];
+          setSearchResults(Array.isArray(list) ? list.slice(0, 10) : []);
+        })
+        .catch(() => { if (!cancelled) setSearchResults([]); })
+        .finally(() => { if (!cancelled) setLoadingProducts(false); });
+    }, 250);
+    return () => { cancelled = true; clearTimeout(timer); };
+  }, [search]);
 
   const addLine = (product) => {
     setLines(prev => {
@@ -126,6 +131,7 @@ export default function QuoteRequestPage({ guestMode = false }) {
     });
     setSearch('');
     setSearchResults([]);
+    setLoadingProducts(false);
   };
 
   const updateLine = (idx, patch) => {
@@ -137,8 +143,13 @@ export default function QuoteRequestPage({ guestMode = false }) {
   };
 
   const totals = useMemo(() => {
-    const estimatedSubtotal = lines.reduce((sum, l) => sum + (l.estPrice * l.qty), 0);
-    return { estimatedSubtotal };
+    const pricedLines = lines.filter(l => Number(l.estPrice) > 0);
+    const estimatedSubtotal = pricedLines.reduce((sum, l) => sum + (Number(l.estPrice) * l.qty), 0);
+    return {
+      estimatedSubtotal,
+      hasPricedLines: pricedLines.length > 0,
+      hasQuoteOnlyLines: pricedLines.length < lines.length,
+    };
   }, [lines]);
 
   const flash = (text, type = 'success') => {
@@ -340,7 +351,12 @@ export default function QuoteRequestPage({ guestMode = false }) {
           <div className="relative">
             <input
               value={search}
-              onChange={e => setSearch(e.target.value)}
+              onChange={e => {
+                const value = e.target.value;
+                setSearch(value);
+                setSearchResults([]);
+                setLoadingProducts(value.trim().length > 0);
+              }}
               placeholder="Search by product name or SKU…"
               className="w-full px-4 py-3 pl-10 border-[0.5px] border-[var(--color-border-secondary)] rounded-xl text-sm bg-white focus:outline-none focus:border-brand-teal"
             />
@@ -361,7 +377,9 @@ export default function QuoteRequestPage({ guestMode = false }) {
                     <div className="text-xs text-[var(--color-text-tertiary)]">{p.sku || ''}</div>
                   </div>
                   <div className="flex items-center gap-2 flex-shrink-0">
-                    <span className="text-xs font-semibold text-brand-navy">{fmtMoney(p.price)}</span>
+                    <span className="text-xs font-semibold text-brand-navy">
+                      {Number(p.price) > 0 ? fmtMoney(p.price) : 'Price on request'}
+                    </span>
                     <span className="inline-flex items-center gap-1 text-xs text-brand-teal font-semibold">
                       <FaPlus /> Add
                     </span>
@@ -393,7 +411,9 @@ export default function QuoteRequestPage({ guestMode = false }) {
                   <div className="flex-1 min-w-[160px]">
                     <div className="text-sm font-medium text-[var(--color-text-primary)]">{line.name}</div>
                     <div className="text-xs text-[var(--color-text-tertiary)]">{line.sku || ''}{line.brand ? ` · ${line.brand}` : ''}</div>
-                    <div className="text-xs text-[var(--color-text-secondary)] mt-0.5">Est. {fmtMoney(line.estPrice)} / unit</div>
+                    <div className="text-xs text-[var(--color-text-secondary)] mt-0.5">
+                      {Number(line.estPrice) > 0 ? `Est. ${fmtMoney(line.estPrice)} / unit` : 'Price on request'}
+                    </div>
                   </div>
                   <label className="flex items-center gap-2 text-xs text-[var(--color-text-secondary)]">
                     Qty
@@ -406,7 +426,7 @@ export default function QuoteRequestPage({ guestMode = false }) {
                     />
                   </label>
                   <div className="text-sm font-semibold text-brand-navy w-24 text-right">
-                    {fmtMoney(line.estPrice * line.qty)}
+                    {Number(line.estPrice) > 0 ? fmtMoney(line.estPrice * line.qty) : 'On request'}
                   </div>
                   <button
                     type="button"
@@ -556,10 +576,17 @@ export default function QuoteRequestPage({ guestMode = false }) {
         <div className="bg-white rounded-xl border border-[var(--color-border-primary)] p-4 sm:p-5 mb-4">
           <div className="flex justify-between text-sm">
             <span className="text-[var(--color-text-secondary)]">Estimated subtotal</span>
-            <span className="font-semibold text-brand-navy">{fmtMoney(totals.estimatedSubtotal)}</span>
+            <span className="font-semibold text-brand-navy">
+              {!lines.length
+                ? fmtMoney(0)
+                : !totals.hasPricedLines
+                  ? 'Price on request'
+                  : `${fmtMoney(totals.estimatedSubtotal)}${totals.hasQuoteOnlyLines ? ' + quote-only items' : ''}`}
+            </span>
           </div>
           <p className="text-xs text-[var(--color-text-tertiary)] mt-2">
-            Final pricing, discounts and payment terms will be confirmed in your quotation. Prices shown are estimates based on current list price.
+            Final pricing, discounts and payment terms will be confirmed in your quotation.
+            {totals.hasPricedLines ? ' Estimates use current list prices for priced items only.' : ''}
           </p>
         </div>
 

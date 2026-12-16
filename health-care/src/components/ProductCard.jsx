@@ -84,6 +84,13 @@ const ProductCard = React.memo(function ProductCard({ product, onProductClick, s
     }
   }, [toggleCompare, product]);
 
+  // Handle navigate to quote request (quote-only products)
+  const handleRequestQuote = useCallback((e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    router.push(`/quotes/request?source=product&product=${product._id || product.id}&qty=1`);
+  }, [product, router]);
+
   // Handle view details — always navigate to slug for canonical SEO URLs
   const handleViewDetails = useCallback((e) => {
     e.stopPropagation();
@@ -283,28 +290,39 @@ const ProductCard = React.memo(function ProductCard({ product, onProductClick, s
         
         {/* Action Buttons - Extra Compact on mobile */}
         <div className="grid grid-cols-2 gap-1 sm:gap-1.5">
-          <button 
-            onClick={handleAddToCart}
-            disabled={addingToCart}
-            className="relative overflow-hidden bg-brand-teal text-white border-none px-2 sm:px-3 py-2 sm:py-2.5 rounded text-[11px] sm:text-xs font-medium cursor-pointer hover:bg-[var(--color-brand-teal-hover)] active:scale-95 transition-all duration-150 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-1"
-          >
-            {addingToCart ? (
-              <svg className="animate-spin w-3 h-3" fill="none" viewBox="0 0 24 24">
-                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/>
-                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/>
-              </svg>
-            ) : (
-              <>
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0">
-                  <circle cx="9" cy="21" r="1"/>
-                  <circle cx="20" cy="21" r="1"/>
-                  <path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/>
+          {price <= 0 ? (
+            <button
+              type="button"
+              onClick={handleRequestQuote}
+              className="bg-brand-teal text-white border-none px-2 sm:px-3 py-2 sm:py-2.5 rounded text-[11px] sm:text-xs font-medium cursor-pointer hover:bg-[var(--color-brand-teal-hover)] active:scale-95 transition-all duration-150 flex items-center justify-center gap-1"
+            >
+              <span className="hidden sm:inline">Request Quote</span>
+              <span className="sm:hidden">Quote</span>
+            </button>
+          ) : (
+            <button
+              onClick={handleAddToCart}
+              disabled={addingToCart}
+              className="relative overflow-hidden bg-brand-teal text-white border-none px-2 sm:px-3 py-2 sm:py-2.5 rounded text-[11px] sm:text-xs font-medium cursor-pointer hover:bg-[var(--color-brand-teal-hover)] active:scale-95 transition-all duration-150 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-1"
+            >
+              {addingToCart ? (
+                <svg className="animate-spin w-3 h-3" fill="none" viewBox="0 0 24 24">
+                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/>
+                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/>
                 </svg>
-                <span className="hidden sm:inline">{t('products.addToCart')}</span>
-                <span className="sm:hidden truncate">Add</span>
-              </>
-            )}
-          </button>
+              ) : (
+                <>
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0">
+                    <circle cx="9" cy="21" r="1"/>
+                    <circle cx="20" cy="21" r="1"/>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/>
+                  </svg>
+                  <span className="hidden sm:inline">{t('products.addToCart')}</span>
+                  <span className="sm:hidden truncate">Add</span>
+                </>
+              )}
+            </button>
+          )}
           <button 
             onClick={handleViewDetails}
             className="bg-transparent text-brand-navy border border-brand-navy px-2 sm:px-3 py-2 sm:py-2.5 rounded text-[11px] sm:text-xs font-medium cursor-pointer hover:bg-[var(--color-background-secondary)] active:scale-95 transition-all duration-150"

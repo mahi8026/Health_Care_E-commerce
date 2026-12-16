@@ -149,6 +149,37 @@ describe('guest RFQ form (no login wall)', () => {
     expect(mockPush).not.toHaveBeenCalled();
   });
 
+  it('prefills any quote-only product from the product query and never shows a 0 price', async () => {
+    const quoteOnly = {
+      _id: '507f1f77bcf86cd799439099',
+      name: 'Quote Only Analyzer',
+      sku: 'QO-001',
+      price: 0,
+      brand: 'Mindray',
+    };
+    mockSearchGet.mockImplementation((key) =>
+      key === 'product' ? quoteOnly._id : key === 'qty' ? '5' : null
+    );
+    fetchMock.mockImplementation((url) => {
+      const u = String(url);
+      if (u.includes(`/products/${quoteOnly._id}`)) {
+        return Promise.resolve({ ok: true, json: () => Promise.resolve({ success: true, data: quoteOnly }) });
+      }
+      if (u.includes('/products?')) {
+        return Promise.resolve({ ok: true, json: () => Promise.resolve({ data: [] }) });
+      }
+      return Promise.resolve({ ok: false, json: () => Promise.resolve({ message: 'unexpected call' }) });
+    });
+
+    render(<QuoteRequestPage guestMode />);
+
+    expect(await screen.findByText('Quote Only Analyzer')).toBeInTheDocument();
+    expect(screen.getByText(/QO-001/)).toBeInTheDocument();
+    expect(screen.getByDisplayValue('5')).toBeInTheDocument();
+    expect(screen.getAllByText('Price on request').length).toBeGreaterThan(0);
+    expect(document.body.textContent).not.toMatch(/৳\s*0\b/);
+  });
+
   it('shows a validation message and does not call the API when contact details are missing', async () => {
     render(<QuoteRequestPage guestMode />);
     fireEvent.change(screen.getByPlaceholderText(/Delivery location/i), {

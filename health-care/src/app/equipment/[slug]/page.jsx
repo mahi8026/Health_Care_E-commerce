@@ -10,6 +10,7 @@ import { getClustersForLandingPage } from '@/config/topicalClusters';
 import ProductCard from '@/components/ProductCard';
 import EmptyState from '@/components/ui/EmptyState';
 import StructuredData, { generateBreadcrumbSchema } from '@/utils/structuredData';
+import { buildEquipmentItemList } from '@/utils/equipmentSchema';
 import FAQSchema from '@/components/seo/FAQSchema';
 
 export const revalidate = 3600;
@@ -121,22 +122,7 @@ export default async function EquipmentLandingPage({ params }) {
     { name: page.title, url: canonicalUrl },
   ];
 
-  const itemList = products.slice(0, 20).map((p, i) => ({
-    '@type': 'ListItem',
-    position: i + 1,
-    item: {
-      '@type': 'Product',
-      name: p.name,
-      image: (Array.isArray(p.images) && p.images[0]) || p.image,
-      url: `${SITE_CONFIG.url}/products/${p.slug || p._id}`,
-      offers: {
-        '@type': 'Offer',
-        price: p.price,
-        priceCurrency: 'BDT',
-        availability: p.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
-      },
-    },
-  }));
+  const itemList = buildEquipmentItemList(products, SITE_CONFIG.url);
 
   return (
     <div className="min-h-screen bg-page">

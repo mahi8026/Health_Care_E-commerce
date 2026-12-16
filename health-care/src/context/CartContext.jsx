@@ -193,6 +193,12 @@ export function CartProvider({ children }) {
   }, [cart]);
 
   const addToCart = useCallback((product, quantity = 1, options = {}) => {
+    // Quote-only products (price 0 / missing) must never enter the cart at ৳0.
+    if (!(Number(product?.price) > 0)) {
+      showToast.info('This product is available by quotation. Please request a quote.');
+      return;
+    }
+
     // ── Auth gate: guests must log in before adding to cart ──────────────────
     const token = typeof window !== 'undefined' ? localStorage.getItem('Mediport_token') : null;
     if (!token) {

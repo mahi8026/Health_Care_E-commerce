@@ -31,8 +31,8 @@ import { useRecentlyViewed } from '@/hooks/useRecentlyViewed';
 import RecentlyViewed from '@/components/product/RecentlyViewed';
 import ProductVideo from '@/components/product/ProductVideo';
 import { getRecommendations } from '@/utils/recommendations';
-import { API, CONTACT } from '@/constants/api';
-import { FaWhatsapp } from 'react-icons/fa';
+import { API } from '@/constants/api';
+import QuoteCtaLink from '@/components/conversion/QuoteCtaLink';
 
 export default function ProductDetailPage({ productId, initialProduct = null, heroPriority = false }) {
   const router = useRouter();
@@ -224,6 +224,7 @@ export default function ProductDetailPage({ productId, initialProduct = null, he
       ? product.activeFlashDeal.finalPrice
       : null;
   const productForCart = flashDealPrice ? { ...product, price: flashDealPrice } : product;
+  const hasDisplayPrice = Number(product.price) > 0 || Boolean(flashDealPrice);
 
   return (
     <div 
@@ -427,11 +428,11 @@ export default function ProductDetailPage({ productId, initialProduct = null, he
             </div>
           ) : (
             <div className="text-lg font-semibold text-brand-navy leading-tight">
-              {product.price > 0 ? `৳${product.price?.toLocaleString()}` : 'Contact for Price'}
+              {product.price > 0 ? `৳${product.price?.toLocaleString()}` : 'Price on request'}
             </div>
           )}
         </div>
-        {product.price > 0 ? (
+        {hasDisplayPrice ? (
         <button
           onClick={() => {
             // Validate size selection if product has sizes
@@ -457,17 +458,14 @@ export default function ProductDetailPage({ productId, initialProduct = null, he
           ) : '🛒 Add to Cart'}
         </button>
         ) : (
-          <a
-            href={`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(
-              `Hi MediportBD, I'd like to know the price of ${product.name}${product.sku ? ` (SKU: ${product.sku})` : ''}.`
-            )}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-[var(--color-status-success)] text-white rounded-xl px-5 py-2.5 text-sm font-semibold transition-colors flex items-center gap-2 min-w-[130px] justify-center"
+          <QuoteCtaLink
+            href={`/quotes/request?source=product&product=${product._id || product.id}&qty=${quantity}`}
+            source="product"
+            pageType="product"
+            className="bg-brand-teal hover:bg-[var(--color-brand-teal-hover)] text-white rounded-xl px-5 whitespace-nowrap flex-shrink-0"
           >
-            <FaWhatsapp size={16} />
-            Ask Price
-          </a>
+            Request a Quote
+          </QuoteCtaLink>
         )}
       </div>
     </div>

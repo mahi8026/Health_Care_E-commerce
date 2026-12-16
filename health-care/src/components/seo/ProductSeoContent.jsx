@@ -35,11 +35,15 @@ export default function ProductSeoContent({ product }) {
 
   const compatibleWith = Array.isArray(product.compatibleWith) ? product.compatibleWith.slice(0, 8) : [];
 
-  const priceStr = product.price && product.price > 0 ? `৳${Number(product.price).toLocaleString()}` : 'Contact for Price';
+  const hasPublicPrice = Number(product.price) > 0;
+  const priceStr = hasPublicPrice ? `৳${Number(product.price).toLocaleString()}` : null;
   const isLaboratoryReagent = categoryName === 'Laboratory Reagents';
   const b2bPricingAnswer = isLaboratoryReagent
     ? 'Selected reagent brands and products may have 8–22% discounts where eligible. Check the current product listing or ask us to confirm the offer for this SKU. Other B2B pricing is confirmed per order.'
     : 'Institutional or volume pricing may be available for this product. Share the SKU and quantity to ask for current pricing; final terms are confirmed in writing.';
+  const priceAnswer = hasPublicPrice
+    ? `The listed price of ${product.name} in Bangladesh is ${priceStr}. ${b2bPricingAnswer}`
+    : `${product.name} is available to quote on request. Send us the SKU and quantity for a written quotation. ${b2bPricingAnswer}`;
 
   const faqs = [
     {
@@ -52,7 +56,7 @@ export default function ProductSeoContent({ product }) {
     },
     {
       q: `How much does ${product.name} cost in Bangladesh?`,
-      a: `The listed price of ${product.name} in Bangladesh is ${priceStr}. ${b2bPricingAnswer}`,
+      a: priceAnswer,
     },
     {
       q: `Do you provide installation and training?`,
