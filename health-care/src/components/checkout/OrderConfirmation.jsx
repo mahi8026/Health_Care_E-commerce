@@ -347,17 +347,6 @@ export default function OrderConfirmation({ orderId, mongoId, estimatedDelivery,
           </div>
         </div>
 
-        <div className="flex items-start gap-3 text-left bg-brand-teal-tint rounded-lg p-3">
-          <span className="text-base">❄️</span>
-          <div className="flex-1">
-            <div className="text-xs font-medium text-[var(--color-status-success)] mb-1">
-              Cold chain delivery
-            </div>
-            <div className="text-xs text-[var(--color-status-success)]">
-              Temperature-sensitive items will be delivered in insulated packaging.
-            </div>
-          </div>
-        </div>
       </div>
 
       {/* WAVE-CLAIM — guest account conversion prompt (renders only for guests) */}

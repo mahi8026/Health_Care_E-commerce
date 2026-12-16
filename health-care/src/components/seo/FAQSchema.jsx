@@ -87,15 +87,15 @@ export const CATEGORY_FAQS = {
   'laboratory-reagents': [
     {
       question: 'Do you offer cold chain delivery for reagents?',
-      answer: 'We use temperature-controlled packaging and refrigerated vehicles for all reagent deliveries. Temperature monitoring is done throughout transit to maintain 2-8°C.'
+      answer: 'Cold-chain delivery is not currently offered by MediportBD. Check the storage and transport requirements for the specific product and contact us before ordering temperature-sensitive items.'
     },
     {
       question: 'What is the shelf life of the reagents?',
-      answer: 'Most reagents have 12-24 months shelf life from manufacturing date. We only supply reagents with minimum 6 months validity remaining.'
+      answer: 'Shelf life varies by product and lot. Check the product details and ask us to confirm the lot expiry before ordering if you have a minimum remaining shelf-life requirement.'
     },
     {
-      question: 'Do you supply reagents for all analyzer brands?',
-      answer: 'Yes, we supply reagents for all major analyzer brands including Roche, Abbott, Siemens, Beckman Coulter, and Mindray. Both original and compatible reagents available.'
+      question: 'Can you confirm reagent compatibility with my analyzer?',
+      answer: 'Compatibility varies by reagent, assay and analyzer model. Share the exact product code and analyzer details so compatibility can be checked for that specific item before ordering.'
     }
   ],
   'surgical-instruments': [

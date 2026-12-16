@@ -15,33 +15,33 @@ const ISO_CERT = process.env.NEXT_PUBLIC_ISO_CERT_NUMBER || '';
 export const metadata = {
   title: 'Certifications & Regulatory Registration',
   description:
-    'MediportBD certifications: DGDA-registered medical equipment supplier in Dhaka, products sourced from manufacturers certified to ISO 13485, with trade license and BIN/VAT registration. Verification documents available on request.',
+    'Learn what product-specific registration, certification and business documents may be available from MediportBD. Details vary by item and supplier.',
   keywords: 'MediportBD certifications, DGDA registration Bangladesh, ISO 13485 Bangladesh, medical equipment supplier license BD, BIN number Dhaka',
   alternates: { canonical: `${SITE_CONFIG.url}/certifications` },
   openGraph: {
     title: 'Certifications & Regulatory Registration',
     description:
-      'Verify MediportBD\u2019s regulatory registrations: DGDA supplier registration, ISO 13485-certified manufacturers, trade license and BIN — certificates available on request for institutional buyers.',
+      'Ask about registration and certification information for a specific product, along with business documents available for institutional procurement.',
     url: `${SITE_CONFIG.url}/certifications`,
     images: [{ url: `https://www.mediportbd.com/og-default.png`, width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Certifications & Regulatory Registration',
-    description: 'DGDA-registered medical equipment supplier in Dhaka, Bangladesh, distributing products from ISO 13485-certified manufacturers.',
+    description: 'Product registration and certification details vary by item. Contact MediportBD with a product SKU to ask what documents are available.',
   },
 };
 
 const CREDENTIALS = [
   {
-    title: 'DGDA Registered',
+    title: 'DGDA product registration information',
     detail: REGISTRATION_NUMBER || 'Available on request',
-    note: 'Directorate General of Drug Administration, Bangladesh — all regulated products we sell carry valid DGDA registration.',
+    note: 'Some regulated products have DGDA registration details. Registration status and document availability are product-specific.',
   },
   {
-    title: 'ISO 13485 (Manufacturer Certifications)',
+    title: 'Manufacturer certifications',
     detail: ISO_CERT || 'Available on request',
-    note: 'We source from manufacturers certified to ISO 13485 — certificate copies available to institutional buyers on request.',
+    note: 'Manufacturer certifications and their scope vary by product. Ask about documentation for the specific item.',
   },
   {
     title: 'Trade License',
@@ -91,10 +91,9 @@ export default function CertificationsPage() {
             Certifications & Regulatory Registration
           </h1>
           <p id="cert-summary" className="text-white/75 text-sm md:text-base leading-relaxed max-w-3xl mx-auto">
-            Mediport Bangladesh Ltd. (MediportBD) is a DGDA-registered medical equipment
-            supplier in Dhaka, Bangladesh, operating under a valid trade license and
-            BIN/VAT registration. We supply only DGDA-registered, manufacturer-authorised
-            products, and certificate copies are available to any customer on request.
+            Mediport Bangladesh Ltd. (MediportBD) supplies medical equipment and laboratory
+            products in Bangladesh. Some regulated products have DGDA registration information;
+            product status and supporting documents should be checked for the specific item.
           </p>
         </div>
       </section>
@@ -124,15 +123,14 @@ export default function CertificationsPage() {
           </h2>
           <div className="space-y-3">
             <p className="text-sm leading-relaxed text-[var(--color-text-primary)]">
-              DGDA registration is mandatory for medical devices and supplies sold in
-              Bangladesh. Buying from a registered supplier protects your hospital or
-              clinic from counterfeit products, invalid warranties and regulatory liability.
-              Every regulated product on MediportBD is traceable to its DGDA certificate.
+              Regulatory requirements depend on the product and its classification. For
+              institutional procurement, verify registration and supporting documents for the
+              exact product and supplier rather than assuming a single certification applies to
+              every catalogue item.
             </p>
             <p className="text-sm leading-relaxed text-[var(--color-text-primary)]">
-              For institutional buyers, certificate copies form part of your procurement
-              and audit files. Our BIN registration means every B2B transaction is
-              VAT-compliant and properly documented for NBR inspection.
+              For institutional procurement, ask which product-specific and business documents
+              are available for the items you are considering.
             </p>
           </div>
         </section>
@@ -140,12 +138,11 @@ export default function CertificationsPage() {
         {/* Verification */}
         <section className="rounded-2xl border border-[var(--color-brand-teal)] bg-[var(--color-status-success-tint)] p-6 mb-10">
           <h2 className="text-lg font-semibold text-[var(--color-brand-navy)] mb-2">
-            Request certificate copies
+            Ask about product documents
           </h2>
           <p className="text-sm leading-relaxed text-[var(--color-text-primary)] mb-4">
-            Send us your institution name and required certificates via email or WhatsApp,
-            and we will provide verified copies — DGDA registration, ISO documents,
-            trade license and BIN — typically within one business day.
+            Send us the product name or SKU and the documents you need. We will confirm which
+            product-specific or business documents are available and the expected response time.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link

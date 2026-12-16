@@ -122,16 +122,16 @@ export default async function Home() {
                 🏥 Brands We Supply
               </h3>
               <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed">
-                Products in our 600+ item catalog are sourced from leading global manufacturers, with DGDA registration details and conformity documents available on request.
+                Browse products across our catalogue. Product-specific registration and conformity information is shown where available or can be requested for the relevant item.
               </p>
             </div>
             
             <div className="bg-white rounded-lg p-6 border border-[var(--color-border-primary)]">
               <h3 className="text-base font-semibold text-[var(--color-brand-navy)] mb-2">
-                🚚 Free Delivery on Orders over ৳50,000
+                🚚 Delivery Options
               </h3>
               <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed">
-                  Free delivery nationwide on orders over ৳50,000. We confirm delivery details in your quotation.
+                  Delivery availability and charges depend on your location and order. Check the checkout page or confirm the details in your quotation.
               </p>
             </div>
             

@@ -86,20 +86,17 @@ const B2B_STATS = [
   { val: 'Sat–Thu', label: 'Support' },
 ];
 
-// WHY_US is built dynamically from settings — see buildWhyUs() below
+// Keep delivery copy location-neutral unless a specific offer is verified.
 const HOW_IT_WORKS = [
   { step: 1, icon: <FaSearch />, title: 'Browse & Search', desc: 'Find products from 40+ global brands' },
   { step: 2, icon: <FaShoppingCart />, title: 'Add to Cart or Request a Quote', desc: 'Request a quotation for B2B and volume pricing' },
   { step: 3, icon: <FaCreditCard />, title: 'Secure Checkout', desc: 'Multiple payment options available' },
-  { step: 4, icon: <FaTruck />, title: 'Delivery', desc: 'Free delivery nationwide on orders over ৳50,000.' },
+  { step: 4, icon: <FaTruck />, title: 'Delivery', desc: 'Delivery options and charges depend on your location and order.' },
 ];
 
-function buildWhyUs(settings) {
-  const threshold = settings?.freeDeliveryThreshold
-    ? `৳${(settings.freeDeliveryThreshold / 1000).toFixed(0)}K`
-    : '৳50K';
+function buildWhyUs() {
   return [
-    { icon: <FaTruck />, title: 'Free Delivery', desc: `Free delivery nationwide on orders over ${threshold}.` },
+    { icon: <FaTruck />, title: 'Delivery Options', desc: 'Availability and charges vary by destination. Check the checkout page or quotation.' },
     { icon: <FaPhoneAlt />, title: 'Technical Support', desc: 'Technical support by phone and WhatsApp.' },
     { icon: <FaCreditCard />, title: 'Flexible Payment', desc: 'Bank transfer, bKash, Nagad.' },
     { icon: <FaUndo />, title: 'Returns Policy', desc: 'Returns are handled under our returns policy.' },
@@ -788,7 +785,7 @@ export default function HomePage({ initialData = null, initialSettings = null })
     : []);
 
   // ── Memoized Values ────────────────────────────────────────────────────────
-  const whyUsItems = useMemo(() => buildWhyUs(siteSettings), [siteSettings]);
+  const whyUsItems = useMemo(() => buildWhyUs(), []);
   const navCategories = useMemo(() => {
     if (categories.length > 0) {
       // Hide empty categories (productCount 0) so visitors never land on

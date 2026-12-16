@@ -8,12 +8,12 @@ export const metadata = {
   // The root layout title template appends ' | MediportBD', so the suffix
   // must not be hard-coded here - it rendered twice before this fix.
   title: finalTitle('Medical Equipment Supplier All Bangladesh — Dhaka, Chittagong, Sylhet'),
-  description: 'Medical equipment supplier serving all Bangladesh divisions: Dhaka, Chittagong, Sylhet, Rajshahi, Khulna, Barisal, Rangpur, Mymensingh. ✓ Free delivery ✓ DGDA-registered supplier. Call: 01646-886795',
+  description: 'Browse medical equipment and supplies by Bangladesh division. Product availability, delivery timing and charges depend on the order and destination.',
   keywords: 'medical equipment supplier bangladesh, medical equipment all bangladesh, hospital equipment nationwide, medical supply bangladesh divisions',
   alternates: { canonical: `${SITE_CONFIG.url}/location` },
   openGraph: {
     title: socialTitle('Medical Equipment Supplier All Bangladesh'),
-    description: 'Serving all 8 divisions of Bangladesh with medical equipment from a DGDA-registered supplier',
+    description: 'Browse product listings and confirm availability and delivery options by destination.',
     url: `${SITE_CONFIG.url}/location`,
     images: [{ url: `${SITE_CONFIG.url}/og-default.png`, width: 1200, height: 630 }],
   },
@@ -36,8 +36,7 @@ export default function LocationsPage() {
               Medical Equipment Supplier All Bangladesh
             </h1>
             <p className="text-lg text-[var(--color-text-secondary)] max-w-3xl mx-auto">
-              Serving 8 divisions with medical equipment from a DGDA-registered supplier, diagnostic machines, 
-              laboratory reagents, and hospital supplies nationwide
+              Browse medical equipment, laboratory reagents and hospital supplies. Product availability and delivery options depend on the destination.
             </p>
           </header>
 
@@ -86,9 +85,9 @@ export default function LocationsPage() {
                   </div>
                   
                   <ul className="text-sm text-[var(--color-text-secondary)] space-y-1 mb-4">
-                    <li>✓ Free delivery available</li>
-                    <li>✓ 1-3 days shipping</li>
-                    <li>✓ Installation service</li>
+                    <li>✓ Check delivery availability</li>
+                    <li>✓ Confirm delivery timing and charges</li>
+                    <li>✓ Ask about product-specific services</li>
                   </ul>
                   
                   <div className="text-[var(--color-brand-teal)] text-sm font-medium group-hover:underline">
@@ -121,25 +120,25 @@ export default function LocationsPage() {
             <div className="grid md:grid-cols-3 gap-6">
               <div className="bg-white rounded-xl p-6 shadow-sm">
                 <div className="text-3xl mb-3">🚚</div>
-                <h3 className="font-semibold text-[var(--color-brand-navy)] mb-2">Fast Delivery</h3>
+                <h3 className="font-semibold text-[var(--color-brand-navy)] mb-2">Delivery Options</h3>
                 <p className="text-sm text-[var(--color-text-secondary)]">
-                  Same-day dispatch from Dhaka. 1-3 days for divisional cities, 3-5 days for district areas.
+                  Availability, estimated timing and charges depend on the product and destination. Confirm details at checkout or in your quotation.
                 </p>
               </div>
 
               <div className="bg-white rounded-xl p-6 shadow-sm">
                 <div className="text-3xl mb-3">📦</div>
-                <h3 className="font-semibold text-[var(--color-brand-navy)] mb-2">Free Delivery</h3>
+                <h3 className="font-semibold text-[var(--color-brand-navy)] mb-2">Delivery Charges</h3>
                 <p className="text-sm text-[var(--color-text-secondary)]">
-                  Free delivery in Dhaka for orders above ৳50,000. Subsidized rates for other divisions.
+                  Delivery charges and any applicable offer are confirmed by destination and order. Check checkout or request a quotation.
                 </p>
               </div>
 
               <div className="bg-white rounded-xl p-6 shadow-sm">
                 <div className="text-3xl mb-3">❄️</div>
-                <h3 className="font-semibold text-[var(--color-brand-navy)] mb-2">Cold Chain</h3>
+                <h3 className="font-semibold text-[var(--color-brand-navy)] mb-2">Reagent Storage</h3>
                 <p className="text-sm text-[var(--color-text-secondary)]">
-                  Temperature-controlled delivery (2-8°C) for laboratory reagents to all divisions.
+                  Product storage requirements vary. Cold-chain delivery is not currently offered.
                 </p>
               </div>
             </div>

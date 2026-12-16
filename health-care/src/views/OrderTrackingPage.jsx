@@ -353,7 +353,7 @@ export default function OrderTrackingPage({ orderNumber: initialOrderNumber }) {
                 {order.coldChain && (
                   <div className="mt-4 p-3 bg-blue-50 border border-blue-200 rounded-lg flex items-center gap-2">
                     <span className="text-xl">❄️</span>
-                    <span className="text-sm text-blue-700 font-semibold">Cold Chain Delivery</span>
+                    <span className="text-sm text-blue-700 font-semibold">Temperature-sensitive handling requested</span>
                   </div>
                 )}
               </div>

@@ -11,8 +11,7 @@ import {
   BENGALI_CATEGORIES,
   BENGALI_CITIES,
   formatBengaliNumber,
-  PHONE_BENGALI,
-  PHONE_ENGLISH
+  PHONE_BENGALI
 } from '@/config/bengali-content';
 
 import {
@@ -96,23 +95,23 @@ export function generateLocationAltText(city, imageType = 'hero') {
  * Includes trust signals, pricing, and local keywords
  */
 export function generateBangladeshMetaDescription(data) {
-  const { type, name, price, category, city } = data;
+  const { type, name, price, city } = data;
   
   switch (type) {
     case 'product':
-      return `Buy ${name} in Bangladesh at ${price ? `৳${price.toLocaleString('en-BD')}` : 'best price'}. ✓ Genuine brands ✓ Warranty ✓ Written quotation on request. Best ${category} supplier. Call: ${PHONE_ENGLISH}`;
+      return `View ${name} in Bangladesh${price ? ` at ৳${price.toLocaleString('en-BD')}` : ''}. Check product details and availability, or contact MediportBD for a quotation.`;
     
     case 'category':
-      return `Buy ${name} in Bangladesh ✓ 600+ products ✓ Genuine brands ✓ Free delivery over ৳50,000 ✓ 8-30% B2B discount ✓ EMI available. Call: ${PHONE_ENGLISH}`;
+      return `Browse ${name} in Bangladesh. Check product listings for specifications, current prices and availability. Contact MediportBD for a quotation.`;
     
     case 'location':
-      return `Medical equipment supplier in ${city} Bangladesh ✓ DGDA-registered supplier ✓ Free delivery over ৳50,000 ✓ Trusted by hospitals & diagnostic centres. Call: ${PHONE_ENGLISH}`;
+      return `Browse medical equipment and supplies available from MediportBD for ${city}, Bangladesh. Confirm product availability and delivery options with our team.`;
     
     case 'b2b':
-      return `B2B medical equipment supplier Bangladesh ✓ 8-30% bulk discount ✓ payment terms on request ✓ DGDA-registered supplier ✓ Hospitals & diagnostic centres served. Call: ${PHONE_ENGLISH}`;
+      return `B2B medical equipment and supplies in Bangladesh. Ask about eligible product offers, institutional pricing and account terms. Details are confirmed per quotation.`;
     
     default:
-      return `Medical equipment supplier Bangladesh ✓ DGDA-registered supplier ✓ 600+ products ✓ Free delivery Dhaka ✓ Warranty. Call: ${PHONE_ENGLISH}`;
+      return `Browse medical equipment and supplies in Bangladesh. Check product details, pricing and delivery options, or contact MediportBD for a quotation.`;
   }
 }
 
@@ -130,7 +129,7 @@ export function generateBilingualMetaDescription(data) {
  * Generate Bangladesh-optimized page title
  */
 export function generateBangladeshTitle(data) {
-  const { type, name, price, category, city } = data;
+  const { type, name, price, city } = data;
   
   switch (type) {
     case 'product':
@@ -140,19 +139,19 @@ export function generateBangladeshTitle(data) {
       return `${name} | Buy in Bangladesh | Genuine Brands | MediportBD`;
     
     case 'category':
-      return `${name} Bangladesh — 600+ Products | Buy Online | Fast Delivery`;
+      return `${name} in Bangladesh | MediportBD`;
     
     case 'location':
       return `Medical Equipment ${city} | Supplier in ${city} Bangladesh | MediportBD`;
     
     case 'b2b':
-      return `B2B Medical Equipment BD — 8-30% Discount | Hospital Supplier Dhaka`;
+      return `B2B Medical Supplies Bangladesh | MediportBD`;
     
     case 'reagent':
       return `Lab Reagents Bangladesh — HbA1c, CBC, Troponin | Dhaka`;
     
     default:
-      return `Medical Equipment Bangladesh — 600+ Products | Free Delivery`;
+      return `Medical Equipment Bangladesh | MediportBD`;
   }
 }
 
@@ -315,8 +314,8 @@ export function getBangladeshFAQs(category = 'general') {
       {
         question: 'Are your products DGDA registered?',
         questionBn: 'আপনার পণ্য কি DGDA রেজিস্টার্ড?',
-        answer: 'MediportBD operates as a DGDA-registered importer and sources products that meet Bangladesh regulatory standards. Registration documents for any product are available on request.',
-        answerBn: 'MediportBD একটি DGDA রেজিস্টার্ড আমদানিকারক এবং বাংলাদেশের নিয়মকানুন মেনে পণ্য সরবরাহ করে। যেকোনো পণ্যের নিবন্ধন ডকুমেন্ট অনুরোধে দেওয়া হয়।',
+        answer: 'Some regulated products in the MediportBD catalogue have DGDA registration details. Registration status and document availability vary by product; contact us with the specific SKU to ask.',
+        answerBn: 'MediportBD ক্যাটালগের কিছু নিয়ন্ত্রিত পণ্যের DGDA নিবন্ধনের তথ্য রয়েছে। নিবন্ধনের অবস্থা ও ডকুমেন্ট প্রতিটি পণ্যভেদে ভিন্ন; নির্দিষ্ট SKU জানিয়ে যোগাযোগ করুন।',
       },
       {
         question: 'Do you provide installation service?',

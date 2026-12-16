@@ -39,6 +39,8 @@ function topBarCopy() {
 
 const HOME_METADATA = () => blockAfter(readSrc('config/seo.js'), '  home: {');
 const B2B_METADATA = () => blockAfter(readSrc('config/seo.js'), '  b2b: {');
+const B2B_LANDING = () => readSrc('views/B2BDashboardPage.jsx');
+const REAGENT_PAGE = () => readSrc('app/reagent-store/page.jsx');
 
 const RETIRED_PHRASES = [
   ['8-30 / 8–30 discount', /8-30|8–30/],
@@ -74,10 +76,27 @@ describe('retired claim phrases stay out of metadata and TopBar', () => {
     expect(B2B_METADATA()).toMatch(/quotation|B2B/i);
   });
 
-  it('keeps the only allowed delivery form in metadata and TopBar', () => {
-    const allowed = /Free delivery nationwide on orders over ৳50,000/;
-    expect(B2B_METADATA()).toMatch(allowed);
-    expect(topBarCopy()).toMatch(allowed);
+  it('does not advertise nationwide free delivery in metadata or TopBar', () => {
+    const nationwideFreeDelivery = /free delivery nationwide/i;
+    expect(B2B_METADATA()).not.toMatch(nationwideFreeDelivery);
+    expect(topBarCopy()).not.toMatch(nationwideFreeDelivery);
+  });
+
+  it('keeps the requested #1 badge but never renders invented client placeholders', () => {
+    expect(B2B_LANDING()).toMatch(/Bangladesh&apos;s #1 Medical Supplier/);
+    expect(B2B_LANDING()).not.toMatch(/Hospital A|Diagnostic Center B|Clinic C|Medical College D|Healthcare Group E|Laboratory F/);
+  });
+
+  it('routes B2B enquiries to WhatsApp instead of newsletter signup', () => {
+    expect(B2B_LANDING()).toMatch(/https:\/\/wa\.me\//);
+    expect(B2B_LANDING()).not.toMatch(/newsletter\/subscribe/);
+    expect(B2B_LANDING()).toMatch(/not a formal quotation request/);
+  });
+
+  it('does not claim blanket reagent analyzer compatibility or an available cold chain', () => {
+    expect(REAGENT_PAGE()).not.toMatch(/Roche Cobas|Abbott ARCHITECT|Beckman Coulter UniCel|Sysmex and Mindray/);
+    expect(REAGENT_PAGE()).toMatch(/Cold chain delivery is not currently offered/);
+    expect(REAGENT_PAGE()).toMatch(/compatibility varies by product/i);
   });
 });
 

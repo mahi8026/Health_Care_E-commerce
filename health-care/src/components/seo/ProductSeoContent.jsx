@@ -36,27 +36,31 @@ export default function ProductSeoContent({ product }) {
   const compatibleWith = Array.isArray(product.compatibleWith) ? product.compatibleWith.slice(0, 8) : [];
 
   const priceStr = product.price && product.price > 0 ? `৳${Number(product.price).toLocaleString()}` : 'Contact for Price';
+  const isLaboratoryReagent = categoryName === 'Laboratory Reagents';
+  const b2bPricingAnswer = isLaboratoryReagent
+    ? 'Selected reagent brands and products may have 8–22% discounts where eligible. Check the current product listing or ask us to confirm the offer for this SKU. Other B2B pricing is confirmed per order.'
+    : 'Institutional or volume pricing may be available for this product. Share the SKU and quantity to ask for current pricing; final terms are confirmed in writing.';
 
   const faqs = [
     {
-      q: `Is this ${product.name} genuine and DGDA registered?`,
-      a: `MediportBD supplies genuine ${brandName ? `${brandName} ` : ''}products in Bangladesh with import and regulatory documentation available on request for hospital procurement and tenders.`,
+      q: `What product documentation is available for ${product.name}?`,
+      a: `Check the certifications and product details listed for this ${brandName ? `${brandName} ` : ''}item. Documentation varies by product; contact us with the SKU to ask what documents are available for this product.`,
     },
     {
       q: `What is the warranty on this product?`,
-      a: `This product comes with full manufacturer warranty, typically 1–3 years depending on the equipment type. Extended warranty and annual maintenance contracts (AMC) are available for most items.`,
+      a: 'Warranty coverage varies by product. Check the listing or ask us to confirm the warranty terms for this SKU before ordering.',
     },
     {
       q: `How much does ${product.name} cost in Bangladesh?`,
-      a: `The retail price of ${product.name} in Bangladesh is ${priceStr}. B2B buyers (hospitals, clinics, diagnostic centres) receive 8–30% bulk discount depending on order volume and credit terms.`,
+      a: `The listed price of ${product.name} in Bangladesh is ${priceStr}. ${b2bPricingAnswer}`,
     },
     {
       q: `Do you provide installation and training?`,
-      a: 'Yes, installation and staff training are included for diagnostic and hospital equipment in Dhaka metro. For other regions, installation is available at nominal charges.',
+      a: 'Installation or training availability depends on the product and location. Ask about this SKU and have any included service confirmed in writing before ordering.',
     },
     {
-      q: 'What is the delivery time across Bangladesh?',
-      a: 'Delivery within Dhaka takes 1–2 business days, and 3–5 business days for other cities. Cold-chain and temperature-controlled delivery is available for reagents and temperature-sensitive items.',
+      q: 'What are the delivery options for this product?',
+      a: 'Delivery availability, charges and estimated timing depend on the product and destination; confirm them at checkout or in your quotation. Cold-chain delivery is not currently offered for temperature-sensitive items.',
     },
   ];
 
@@ -132,15 +136,15 @@ export default function ProductSeoContent({ product }) {
         <ul className="space-y-2 text-sm text-[var(--color-text-secondary)]">
           <li className="flex items-start gap-2">
             <FaTruck className="text-brand-teal mt-0.5 flex-shrink-0" size={13} />
-            <span>Free delivery in Dhaka for orders over ৳50,000; nationwide shipping to all major cities.</span>
+            <span>Delivery availability, charges and estimated timing depend on the product and destination; confirm them at checkout or in your quotation.</span>
           </li>
           <li className="flex items-start gap-2">
             <FaWrench className="text-brand-teal mt-0.5 flex-shrink-0" size={13} />
-            <span>Installation and operator training included for diagnostic and hospital equipment in Dhaka metro.</span>
+            <span>Ask whether installation or operator training is available for this specific product and location.</span>
           </li>
           <li className="flex items-start gap-2">
             <FaCheckCircle className="text-brand-teal mt-0.5 flex-shrink-0" size={13} />
-            <span>Technical support and AMC contracts available for institutional clients.</span>
+            <span>Ask our team about product-specific technical support or service options.</span>
           </li>
         </ul>
       </div>

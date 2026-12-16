@@ -51,7 +51,7 @@ export const CAMPAIGN_TEMPLATES = [
       <div style="text-align:center;margin:24px 0;">
         <a href="{{SITE_URL}}/products" style="${CTA_STYLE}">Shop the Flash Sale</a>
       </div>
-      ${paragraph('Free delivery nationwide on orders over ৳50,000. Cash on delivery (Dhaka), bKash, Nagad and card accepted.')}
+      ${paragraph('Delivery availability and charges depend on your destination and order. Please confirm delivery details at checkout.')}
       <p style="margin:0;font-size:12px;color:#9CA3AF;">
         *Discount applies to eligible products. Cannot be combined with other offers.
       </p>`,

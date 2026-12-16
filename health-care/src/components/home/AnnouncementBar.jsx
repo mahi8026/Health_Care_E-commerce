@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { FaTruck, FaSnowflake, FaTag } from 'react-icons/fa';
+import { FaTruck, FaTag } from 'react-icons/fa';
 
 /**
  * AnnouncementBar Component
@@ -9,13 +9,12 @@ import { FaTruck, FaSnowflake, FaTag } from 'react-icons/fa';
  * Displays rotating promotional announcements with icons.
  * Automatically cycles through announcements every 4 seconds.
  * 
- * @param {Object} settings - Site settings for dynamic announcements
+ * Announcements avoid unverified delivery and discount guarantees.
  */
-export default function AnnouncementBar({ settings }) {
+export default function AnnouncementBar() {
   const [activeIndex, setActiveIndex] = useState(0);
 
-  // Build announcements dynamically from settings
-  const announcements = buildAnnouncements(settings);
+  const announcements = buildAnnouncements();
 
   // Auto-rotate announcements every 4 seconds
   useEffect(() => {
@@ -38,26 +37,17 @@ export default function AnnouncementBar({ settings }) {
 }
 
 /**
- * Build announcements array from settings
+ * Build safe announcements without unverified guarantees.
  */
-function buildAnnouncements(settings) {
-  const threshold = settings?.freeDeliveryThreshold
-    ? `৳${settings.freeDeliveryThreshold.toLocaleString()}`
-    : '৳50,000';
-  const maxDiscount = settings?.b2bMaxDiscount ?? 30;
-  
+function buildAnnouncements() {
   return [
     { 
       icon: <FaTruck className="text-lg" />, 
-      text: `Free delivery on orders over ${threshold} — Dhaka, Chittagong & Sylhet` 
-    },
-    { 
-      icon: <FaSnowflake className="text-lg" />, 
-      text: 'Cold chain delivery available for temperature-sensitive reagents' 
+      text: 'Delivery availability and charges depend on your location'
     },
     { 
       icon: <FaTag className="text-lg" />, 
-      text: `B2B institutions get up to ${maxDiscount}% bulk discount — Register today` 
+      text: 'Ask about discounts on selected reagent products'
     },
   ];
 }

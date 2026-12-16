@@ -73,7 +73,7 @@ export async function GET() {
   <channel>
     <title>MediportBD - Medical Equipment Bangladesh</title>
     <link>${SITE_URL}</link>
-    <description>Medical equipment, surgical instruments, laboratory reagents and hospital machines in Bangladesh. 600+ products from Siemens, GE, Roche, Abbott and more. DGDA-registered supplier.</description>
+    <description>Medical equipment, surgical instruments, laboratory reagents and hospital supplies listed by MediportBD in Bangladesh. Product details and registration information vary by item.</description>
     ${products.map(generateProductXml).join('')}
   </channel>
 </rss>`;

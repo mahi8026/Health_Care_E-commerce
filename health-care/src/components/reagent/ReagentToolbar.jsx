@@ -74,7 +74,7 @@ export default function ReagentToolbar({
           )}
         </span>
         <span className="hidden sm:inline text-xs">
-          Cold chain · MSDS on request
+          Storage and documents vary by product
         </span>
       </div>
 

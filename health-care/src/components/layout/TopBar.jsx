@@ -10,33 +10,18 @@ import { fetchCached } from '@/utils/api';
 const DEFAULT_ANNOUNCEMENTS = [
   { 
     icon: <FaTruck size={11} />, 
-    text: 'Free delivery nationwide on orders over ৳50,000',
-    shortText: 'Free delivery nationwide over ৳50,000'
+    text: 'Delivery availability and charges depend on your location',
+    shortText: 'Ask us about delivery options'
   },
   { 
     icon: <FaTag size={11} />, 
-    text: 'B2B and volume pricing on request — Register today',
-    shortText: 'B2B and volume pricing on request'
+    text: 'Ask about discounts on selected reagent products',
+    shortText: 'Selected reagent offers'
   },
 ];
 
-function buildAnnouncements(settings) {
-  if (!settings) return DEFAULT_ANNOUNCEMENTS;
-  const threshold = settings.freeDeliveryThreshold
-    ? `৳${settings.freeDeliveryThreshold.toLocaleString()}`
-    : '৳50,000';
-  return [
-    { 
-      icon: <FaTruck size={11} />, 
-      text: `Free delivery nationwide on orders over ${threshold}`,
-      shortText: `Free delivery nationwide over ${threshold}`
-    },
-    { 
-      icon: <FaTag size={11} />, 
-      text: `B2B and volume pricing on request — Register today`,
-      shortText: `B2B and volume pricing on request`
-    },
-  ];
+function buildAnnouncements() {
+  return DEFAULT_ANNOUNCEMENTS;
 }
 
 export default function TopBar() {
@@ -56,7 +41,7 @@ export default function TopBar() {
       .catch(() => { if (process.env.NODE_ENV !== 'production') console.warn('Failed to fetch settings'); });
   }, []);
 
-  const announcements = buildAnnouncements(settings);
+  const announcements = buildAnnouncements();
 
   // Ensure index stays within bounds
   const safeIndex = index >= announcements.length ? 0 : index;

@@ -39,7 +39,7 @@ export const HOMEPAGE_FAQS = [
   },
   {
     question: "How does delivery work for medical equipment?",
-    answer: "Orders over ৳50,000 qualify for free delivery nationwide. We will confirm delivery details in your quotation."
+    answer: "Delivery availability and charges depend on the product, order and destination. Check the checkout page or confirm delivery details in your quotation before placing the order."
   },
   {
     question: "Is installation and training available?",

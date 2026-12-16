@@ -146,7 +146,7 @@ export default function BrandPage({ brand, initialProducts = [] }) {
         {/* Trust badges */}
         <div className="mb-6 grid grid-cols-2 sm:grid-cols-4 gap-3">
           {[
-            { icon: '✅', label: 'DGDA Registered', sub: 'All products certified' },
+            { icon: '✅', label: 'Product details', sub: 'Registration info varies by item' },
             { icon: '🛡️', label: 'Genuine Products', sub: 'Manufacturer warranty' },
             { icon: '🚚', label: 'Fast Delivery', sub: 'Nationwide shipping' },
             { icon: '🔧', label: 'Order Support', sub: 'Selection, compatibility and delivery' },

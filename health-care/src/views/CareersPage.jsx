@@ -25,7 +25,7 @@ const PERKS = [
   {
     icon: <FaTruck />,
     title: 'Modern operations',
-    desc: 'Work with a DGDA-registered supplier operating a cold-chain warehouse and a nationwide delivery network.',
+    desc: 'Work with a healthcare supply team supporting product sourcing, inventory and order fulfilment.',
     color: 'bg-[var(--color-status-success-tint)] text-[var(--color-status-success)]',
   },
 ];
@@ -44,10 +44,10 @@ const OPENINGS = [
     desc: 'Install, calibrate, and service medical devices at customer sites. Provide on-site and remote technical support with manufacturer documentation.',
   },
   {
-    title: 'Warehouse & Cold-Chain Associate',
+    title: 'Warehouse & Inventory Associate',
     type: 'Full-time',
     location: 'Dhaka',
-    desc: 'Manage inbound and outbound stock, maintain cold-chain storage logs, and prepare validated shipments for temperature-sensitive reagents.',
+    desc: 'Support inbound and outbound stock handling, inventory records, order preparation and product-specific storage procedures.',
   },
   {
     title: 'Digital Marketing Executive',

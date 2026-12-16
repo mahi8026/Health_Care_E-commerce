@@ -88,13 +88,13 @@ export const PAGE_SEO = {
     keywords:    'medical supplies Bangladesh, buy medical equipment online Bangladesh, hospital supplies Dhaka, surgical instruments BD, lab equipment price Bangladesh, medical device online shop',
   },
   reagentStore: {
-    title:       'Lab Reagents Bangladesh — HbA1c, CBC, Troponin | Dhaka',
-    description: 'Buy lab reagents BD ✓ HbA1c, CBC, troponin kits ✓ Roche, Siemens, Abbott ✓ Product documents on request ✓ B2B pricing on request. Call: 01646-886795',
-    keywords:    'laboratory reagents Bangladesh, HbA1c kit price BD, CBC reagent supplier Dhaka, biochemistry reagent Bangladesh, lab reagent online Bangladesh, diagnostic reagent Dhaka',
+    title:       'Laboratory Reagents in Bangladesh | MediportBD',
+    description: 'Browse clinical chemistry reagents, ELISA kits and rapid tests in Bangladesh. Compare listed pack sizes, storage details and prices at MediportBD.',
+    keywords:    'laboratory reagents Bangladesh, clinical chemistry reagents Bangladesh, ELISA kits Bangladesh, diagnostic test kits BD, Human Diagnostics reagents, GPL reagents',
   },
   b2b: {
     title:       'MediportBD B2B Medical Supply for Hospitals & Labs',
-    description: 'Request a written quotation for your hospital or lab. B2B and volume pricing on request. Free delivery nationwide on orders over ৳50,000.',
+    description: 'Request B2B information for medical equipment, laboratory reagents and clinical supplies. Selected reagent offers and account terms depend on eligible products.',
     keywords:    'B2B medical supplier Bangladesh, hospital equipment supplier Dhaka, bulk medical supplies BD, medical equipment wholesale Bangladesh, government hospital supplier, clinic equipment BD',
   },
   search: {
@@ -257,7 +257,7 @@ export const CATEGORY_SEO = {
   },
   'Mobility Aids': {
     title:       'Mobility Aids Bangladesh — Wheelchairs, Walkers, Crutches | MediportBD',
-    description: 'Mobility aids in Bangladesh. Wheelchairs, walkers, crutches and mobility equipment. Quality brands, competitive prices.',
+    description: 'Mobility aids in Bangladesh. Wheelchairs, walkers, crutches and mobility equipment. Check current product details and delivery options.',
     h1:          'Mobility Aids in Bangladesh',
   },
   'Massager': {
@@ -283,59 +283,57 @@ Registration details for specific products are available on request. Installatio
 
 Popular diagnostic equipment: Siemens Cardiostat ECG Machine price Bangladesh, Mindray Patient Monitor price Bangladesh, GE Ultrasound price in Bangladesh.`,
 
-  'Laboratory Reagents': `Buy laboratory reagents in Bangladesh from MediportBD. We supply HbA1c reagents, CBC reagents, clinical chemistry kits, immunoassay reagents, coagulation reagents and urinalysis strips from Roche Diagnostics, Abbott Laboratories, Beckman Coulter and bioMérieux.
+  'Laboratory Reagents': `Browse selected laboratory reagents and diagnostic products from Human Diagnostics, GPL, Abbott, Acon and Excel in Bangladesh. Product availability, pack size, storage information and pricing vary by listing.
 
-Product registration documents are available on request. Compatible with Cobas, ARCHITECT, UniCel analyzers. B2B pricing on request for hospitals and reference labs.`,
+Analyzer compatibility is product- and model-specific. Share the reagent code and analyzer details so compatibility can be checked for the exact item. Selected reagent products may have 8–22% offers where eligible; confirm the current price and terms before ordering.`,
 
-  'Surgical Instruments': `MediportBD supplies premium surgical instruments to hospitals, clinics and operating theatres across Bangladesh. Our range includes scissors, forceps, needle holders, trocar sets, scalpels, retractors and specialised surgical sets from manufacturers.
+  'Surgical Instruments': `MediportBD lists surgical instruments for hospitals, clinics and operating theatres in Bangladesh. Check each product listing for material, size and care details; product specifications vary.
 
-All instruments are sterilisation-compatible and available in stainless steel. B2B bulk pricing available for hospitals and surgical centres. Free delivery nationwide on orders over ৳50,000.`,
+Ask about eligible institutional quantities and request a quotation. Delivery availability and charges depend on the order and destination.`,
 
-  'Hospital Machines': `MediportBD is a trusted supplier of hospital equipment and ICU machines in Bangladesh. Our range includes mechanical and electronic ventilators, haemodialysis machines, infusion pumps, syringe drivers, defibrillators and patient monitoring systems.
+  'Hospital Machines': `Browse hospital equipment and ICU machines listed by MediportBD in Bangladesh. Product range, specifications and availability vary by listing.
 
-Hospital machines are supplied from DGDA-registered importers and manufacturers. Technical support for B2B clients.`,
+Check product-specific registration and certification information on the listing. Technical support and service availability depend on the model and are confirmed for the order.`,
 
   'Laboratory Equipment': `Source laboratory equipment in Bangladesh from MediportBD. We supply centrifuges, microcentrifuges, microscopes, autoclaves, incubators, water baths, spectrophotometers and analytical balances from Eppendorf, Beckman Coulter and Grant Instruments.
 
 Equipment calibration and service contracts available. University, research institute and hospital pricing available.`,
 
-  'PPE & Safety': `MediportBD supplies personal protective equipment (PPE) and infection control supplies to healthcare facilities across Bangladesh. Our range includes surgical gloves, examination gloves, N95 respirators, surgical masks, face shields, protective gowns and shoe covers from Ansell, 3M and Cardinal Health.
+  'PPE & Safety': `Browse personal protective equipment (PPE) and infection-control supplies listed by MediportBD, including gloves, masks, face shields, protective gowns and shoe covers.
 
-Bulk orders welcome. DGDA registered. Fast delivery nationwide on orders over ৳50,000. B2B contracts for regular supply.`,
+Product specifications, certifications, registration information and pack details vary by item. Check the listing and confirm availability, delivery charges and institutional pricing before ordering.`,
 
-  'Orthopedic Supports': `MediportBD is Bangladesh's trusted supplier of orthopedic supports and rehabilitation aids. Our catalog includes knee braces, lumbar belts, cervical collars, wrist and ankle supports, shoulder immobilizers, posture correctors, abdominal belts, splints, crutches and walking sticks from Tynor and other quality manufacturers.
+  'Orthopedic Supports': `Browse orthopedic supports and rehabilitation aids listed by MediportBD. The catalogue includes knee braces, lumbar belts, cervical collars, wrist and ankle supports, shoulder immobilizers, posture correctors, abdominal belts, splints, crutches and walking sticks from Tynor and other manufacturers.
 
-Whether you are recovering from surgery, managing a sports injury or living with chronic joint pain, our orthopedic supports provide the compression, stabilisation and pain relief you need. DGDA registered products with genuine warranty.
+Product sizing, intended use, registration information and warranty vary by item. Check the product details and ask a qualified healthcare professional about suitability where needed.
 
-Orthopedic support price in Bangladesh: Tynor knee brace, lumbar support belt and cervical collar prices available online with free delivery in Dhaka and nationwide courier service.`,
+Orthopedic support price in Bangladesh: check the relevant product page for current price and availability. Delivery options and charges depend on your location and order.`,
 
-  'Surgical & Wound Care': `Buy surgical and wound care supplies in Bangladesh from MediportBD. We supply ostomy bags, colostomy sets, urostomy pouches, wound dressings, gauze rolls, adhesive tapes, drain bags, skin closure strips and pressure sore care products from ConvaTec, B-Braun and JMS.
+  'Surgical & Wound Care': `Browse surgical and wound care supplies listed by MediportBD in Bangladesh, including ostomy products, wound dressings, tapes, drain bags and related items.
 
-Our wound care range is ideal for home care patients, post-operative recovery and hospital nursing stations. All products are sterile-packed, DGDA registered and supplied at competitive bulk prices for clinics and hospitals.
+Product sterility, registration, pack details and suitability vary by item; check the product listing and manufacturer information. Institutional pricing is confirmed by quotation.`,
 
-Ostomy bag price in Bangladesh and colostomy care supplies — browse our full range and order online with doorstep delivery across the country.`,
+  'Consumables': `Browse medical consumables listed by MediportBD for hospitals, clinics, diagnostic centres and home care. Products include syringes, needles, IV cannulas, catheters, urinary drainage bags, stop cocks, three-way valves, HME filters, endotracheal tubes, suction catheters and adult diapers.
 
-  'Consumables': `MediportBD supplies medical consumables to hospitals, clinics, diagnostics centers and home care patients across Bangladesh. Our range includes syringes, needles, IV cannulas, catheters, urinary drainage bags, stop cocks, three-way valves, HME filters, endotracheal tubes, suction catheters and adult diapers from Romsons, B-Braun and JMS.
-
-Every consumable is sterilised and supplied with regulatory documentation on request. Hospitals and clinics enjoy bulk B2B pricing with monthly supply contracts and scheduled delivery.
+Sterility, pack quantity, regulatory information and availability vary by item. Check the product listing and request a quotation for eligible institutional quantities.
 
 Spinal needle price Bangladesh, urine bag, catheter and syringe prices — request a quotation for medical consumables.`,
 
-  'Diabetes Care': `Manage diabetes with genuine monitoring products from MediportBD. We supply blood glucose meters, test strips, lancets, lancing devices and control solutions from Accu-Chek, Omnitest, Yuwell, PCL Care and eBcare — all DGDA registered.
+  'Diabetes Care': `Browse blood glucose meters, test strips, lancets, lancing devices and related products from brands listed in the MediportBD catalogue.
 
-Choose from the Accu-Chek Active and Instant meters for accurate, easy testing at home, or stock your pharmacy and diabetes care centre with our bulk supply options. Test strips are stored properly to protect accuracy.
+Product registration details, meter/strip compatibility, storage and warranty vary by item. Confirm the exact model and compatible strips before purchase. Institutional pricing is confirmed for eligible products and quantities.
 
 Glucometer price in Bangladesh and blood glucose test strip prices — compare models and buy online with free delivery in Dhaka.`,
 
-  'Ophthalmology & ENT Equipment': `MediportBD supplies ophthalmology and ENT diagnostic equipment to eye hospitals, ENT clinics and medical colleges in Bangladesh. Our range includes ophthalmoscopes, retinoscopes, slit lamps, otoscopes, nasal specula, tuning forks, laryngeal mirrors, headlights and hearing amplifiers from Heine, Beurer and other leading brands.
+  'Ophthalmology & ENT Equipment': `Browse ophthalmology and ENT diagnostic equipment listed by MediportBD, including ophthalmoscopes, retinoscopes, otoscopes, nasal specula, tuning forks, laryngeal mirrors, headlights and hearing amplifiers.
 
-All devices are precision-made with LED or halogen illumination for accurate examination. Genuine products with manufacturer warranty and after-sales service.
+Product specifications, warranty and service availability vary by model. Check the product listing or ask us about the specific item.
 
 Ophthalmoscope price Bangladesh and otoscope price in Bangladesh — order diagnostic instruments online with nationwide delivery.`,
 
-  'IV & Infusion Therapy': `IV and infusion therapy supplies from MediportBD keep hospitals and clinics stocked with essential fluid delivery products. We supply IV cannulas, infusion sets, scalp vein sets, burette sets, central venous catheters, extension lines, three-way stop cocks and IV stands from Vasofix (B-Braun), JMS and Romsons.
+  'IV & Infusion Therapy': `Browse IV and infusion therapy products listed by MediportBD, including IV cannulas, infusion sets, scalp vein sets, burette sets, catheters, extension lines and three-way stop cocks from brands such as B. Braun, JMS and Romsons.
 
-Products are sterile, pyrogen-free and DGDA registered. Bulk pricing and regular replenishment contracts available for hospital pharmacies.
+Product sterility, pack size, registration information and compatibility vary by item. Check product details and request a quotation for eligible institutional quantities.
 
 IV cannula price Bangladesh and infusion set prices — buy online with fast delivery across Bangladesh.`,
 
@@ -345,15 +343,15 @@ Whether you treat chronic pain, muscle recovery or post-stroke rehabilitation, o
 
 TENS machine price in Bangladesh and physiotherapy equipment prices — browse our catalog and order with free delivery in Dhaka.`,
 
-  'Medical Supplies': `General medical supplies from MediportBD cover everyday needs of hospitals, clinics, diagnostic centers and home care. We supply anti-decubitus mattresses, medical tapes, bandages, antiseptic swabs, cotton rolls, safety razors, thermometer covers and patient care essentials from Rossmax, PCL Care and JMS.
+  'Medical Supplies': `Browse general medical supplies listed by MediportBD for hospitals, clinics, diagnostic centres and home care, including mattresses, medical tapes, bandages, antiseptic swabs, cotton rolls and patient-care products.
 
-Quality healthcare supplies at competitive prices — bulk orders and institutional supply contracts welcome. DGDA registered.
+Product specifications, pricing and regulatory information vary by item. Ask for a quotation on eligible institutional quantities.
 
 Anti-decubitus mattress price in Bangladesh and medical tape prices — order online with reliable nationwide delivery.`,
 
-  'Blood Bank Supplies': `MediportBD supplies blood bank equipment and consumables to hospitals and blood transfusion centers in Bangladesh. Our range includes blood collection bags, CPDA-1 triple and quadruple blood bags, transfusion sets, blood grouping reagents, tube sealers and related supplies from JMS.
+  'Blood Bank Supplies': `Browse blood bank and transfusion products listed by MediportBD, including blood collection bags, transfusion sets and related supplies.
 
-All blood bank supplies meet international safety standards and are DGDA registered. We offer B2B pricing and scheduled supply contracts for blood banks and clinical laboratories.
+Product specifications, regulatory information, storage requirements and availability vary by item. Confirm the exact product requirements and request a quotation for institutional quantities.
 
 Blood bag price in Bangladesh and transfusion set prices — contact our B2B team for bulk quotations.`,
 
@@ -369,9 +367,9 @@ Gradient compression improves blood circulation and reduces the risk of deep vei
 
 DVT stocking price in Bangladesh — order compression garments online with fast delivery across the country.`,
 
-  'Diagnostic Devices': `MediportBD offers a complete range of point-of-care diagnostic devices in Bangladesh. Our catalog includes blood glucose meters, cholesterol meters, uric acid meters, body composition analyzers, fetal dopplers and pulse oximeters from Accu-Chek, Rossmax, Beurer and Jumper.
+  'Diagnostic Devices': `Browse point-of-care diagnostic devices listed by MediportBD, including blood glucose meters, cholesterol meters, uric acid meters, body-composition analyzers, fetal dopplers and pulse oximeters.
 
-These devices give doctors, clinics and home users fast, accurate results with minimal training. All devices are DGDA registered with genuine warranty and replacement support.
+Product registration details, specifications, warranty and replacement terms vary by item. Check the product listing and user documentation before purchase.
 
 Pulse oximeter price in Bangladesh and fetal doppler price — buy diagnostic devices online with free delivery in Dhaka.`,
 
@@ -379,11 +377,11 @@ Pulse oximeter price in Bangladesh and fetal doppler price — buy diagnostic de
 
 We support institutional buyers with staff training, service contracts and B2B pricing on multi-unit orders. Contact our team for quotations on hospital-grade medical devices.`,
 
-  'Mobility Aids': `MediportBD supplies mobility aids to improve independence for patients and elderly users across Bangladesh. Our range includes manual and transport wheelchairs, walkers, rollators, crutches, walking sticks, commode chairs and transfer aids.
+  'Mobility Aids': `MediportBD lists mobility aids for patients and elderly users in Bangladesh. The catalogue includes wheelchairs, walkers, rollators, crutches, walking sticks, commode chairs and transfer aids.
 
-Each mobility aid is built for durability and patient comfort, with weight capacity and size options for every user. DGDA registered products with warranty and nationwide delivery.
+Check each listing for available sizes, product details and warranty information. Delivery availability and charges depend on the destination.
 
-Wheelchair price in Bangladesh and walker price — browse mobility aids online with free delivery in Dhaka and fast courier service nationwide.`,
+Wheelchair price in Bangladesh and walker price — browse mobility aids online. Confirm current delivery options and charges for your location.`,
 };
 
 // â”€â”€ Title de-duplication â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€

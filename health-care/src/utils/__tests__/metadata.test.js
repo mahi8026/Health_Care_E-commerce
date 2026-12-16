@@ -239,13 +239,13 @@ describe('generateProductMetadata', () => {
 
   it('builds a rich SEO description from the product', () => {
     const meta = generateProductMetadata(validProduct)
-    // The description generator enriches the product description with buying
-    // context (name,brand,price, trust signals) while keeping the original
+    // The description generator enriches the product description with product
+    // context (name, brand, price) while keeping the original
     // product description as the leading sentence..
     expect(meta.description).toContain(`Buy ${validProduct.name} in Bangladesh.`)
     expect(meta.description).toContain(validProduct.description)
     expect(meta.description).toContain(`Brand: ${validProduct.brand}.`)
-    expect(meta.description).toContain('DGDA-registered supplier. Free delivery Dhaka.')
+    expect(meta.description).toContain('Check product-specific certifications, availability and delivery options on the listing.')
   })
 
   it('generates a canonical URL containing the product ID', () => {
@@ -285,7 +285,7 @@ describe('generateProductMetadata', () => {
     expect(meta.twitter.card).toBeDefined()
     expect(meta.twitter.title).toContain(validProduct.name)
     expect(meta.twitter.description).toContain(`Buy ${validProduct.name} in Bangladesh.`)
-    expect(meta.twitter.description).toContain('DGDA-registered supplier.')
+    expect(meta.twitter.description).toContain('Check product-specific certifications, availability and delivery options on the listing.')
     expect(meta.twitter.images[0]).toBe(validProduct.image)
   })
 

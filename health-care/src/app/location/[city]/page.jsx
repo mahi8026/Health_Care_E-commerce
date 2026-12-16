@@ -24,7 +24,7 @@ export async function generateMetadata({ params }) {
   }
 
   const title = `Medical Equipment ${division.name} — Supplier in ${division.name} Bangladesh`;
-  const description = `Buy medical equipment in ${division.name}, Bangladesh. ✓ DGDA-registered supplier ✓ Free delivery in ${division.name} ✓ ECG, ultrasound, lab reagents ✓ Serving ${division.population} people. Call: 01646-886795`;
+  const description = `Browse medical equipment and supplies for ${division.name}, Bangladesh. Check product-specific details and confirm delivery availability and charges for your destination.`;
 
   return {
     title,
@@ -80,7 +80,7 @@ export default async function CityPage({ params }) {
         name: `Where can I buy medical equipment in ${division.name}?`,
         acceptedAnswer: {
           '@type': 'Answer',
-          text: `You can buy medical equipment in ${division.name} from MediportBD with free delivery across ${division.name}. We supply ECG machines, patient monitors, lab reagents, and surgical instruments to hospitals and clinics in ${division.name}. Call: 01646-886795`
+          text: `Browse medical equipment and supplies listed by MediportBD for ${division.name}. Product availability, delivery timing and charges depend on the item and destination. Contact us to confirm details.`
         }
       },
       {
@@ -88,7 +88,7 @@ export default async function CityPage({ params }) {
         name: `Does MediportBD deliver medical equipment to ${division.name}?`,
         acceptedAnswer: {
           '@type': 'Answer',
-          text: `Yes, MediportBD delivers medical equipment to ${division.name} and all areas in ${division.name} division. Free delivery for orders above ৳50,000. Standard delivery takes 1-3 days in ${division.name} city and 3-5 days in ${division.name} district areas.`
+          text: `Delivery availability, estimated timing and charges for ${division.name} depend on the product, order and exact address. Check the checkout page or ask us to confirm before ordering.`
         }
       },
       {
@@ -96,7 +96,7 @@ export default async function CityPage({ params }) {
         name: `What medical equipment is available in ${division.name}?`,
         acceptedAnswer: {
           '@type': 'Answer',
-          text: `MediportBD supplies all types of medical equipment in ${division.name}: diagnostic machines (ECG, ultrasound, patient monitors), surgical instruments, laboratory reagents, hospital furniture, PPE, and medical consumables. All products are DGDA registered.`
+          text: `Browse diagnostic equipment, surgical products, laboratory reagents, hospital machines and medical consumables listed in our catalogue. Registration details and availability vary by product.`
         }
       }
     ]
@@ -127,18 +127,18 @@ export default async function CityPage({ params }) {
               Medical Equipment Supplier in {division.name}, Bangladesh
             </h1>
             <p className="text-lg text-[var(--color-text-secondary)] mb-4">
-              Serving {division.population} people in {division.name} with medical equipment from a DGDA-registered importer, 
-              diagnostic machines, laboratory reagents, and hospital supplies.
+              Browse medical equipment, laboratory reagents and hospital supplies listed for customers in {division.name}.
+              Product availability and delivery options depend on the exact item and address.
             </p>
             <div className="flex flex-wrap gap-3 text-sm">
               <span className="bg-[var(--color-status-success-tint)] text-[var(--color-brand-teal)] px-3 py-1 rounded-full">
-                📍 Free Delivery in {division.name}
+                📍 Delivery Options Vary
               </span>
               <span className="bg-[var(--color-status-success-tint)] text-[var(--color-brand-teal)] px-3 py-1 rounded-full">
-                ✅ DGDA-Registered Supplier
+                ✅ Product-Specific Details
               </span>
               <span className="bg-[var(--color-status-success-tint)] text-[var(--color-brand-teal)] px-3 py-1 rounded-full">
-                🚚 1-3 Days Delivery
+                🚚 Confirm at Checkout
               </span>
             </div>
           </header>
@@ -153,8 +153,8 @@ export default async function CityPage({ params }) {
               </div>
               <div>
                 <h3 className="font-semibold mb-2">🚚 Delivery Info</h3>
-                <p className="text-sm">Free delivery in {division.name}</p>
-                <p className="text-sm">Orders above ৳50,000</p>
+                <p className="text-sm">Availability and charges vary by order</p>
+                <p className="text-sm">Confirm details for your address</p>
               </div>
               <div>
                 <h3 className="font-semibold mb-2">⏰ Service Hours</h3>
@@ -181,7 +181,7 @@ export default async function CityPage({ params }) {
               <Link href="/reagent-store" className="bg-white rounded-lg p-6 shadow-sm hover:shadow-md transition-shadow">
                 <h3 className="font-semibold text-[var(--color-brand-navy)] mb-2">🧪 Laboratory Reagents</h3>
                 <p className="text-sm text-[var(--color-text-secondary)] mb-3">
-                  HbA1c, CBC, biochemistry kits with cold chain delivery to {division.name}
+                  Browse reagent products and check their individual storage requirements. Cold-chain delivery is not currently offered.
                 </p>
                 <span className="text-[var(--color-brand-teal)] text-sm font-medium">View Reagents →</span>
               </Link>
@@ -229,9 +229,9 @@ export default async function CityPage({ params }) {
               <div className="flex gap-4">
                 <div className="text-3xl">✅</div>
                 <div>
-                  <h3 className="font-semibold text-[var(--color-brand-navy)] mb-2">DGDA Registered Supplier</h3>
+                  <h3 className="font-semibold text-[var(--color-brand-navy)] mb-2">Product registration details</h3>
                   <p className="text-sm text-[var(--color-text-secondary)]">
-                    All products comply with Bangladesh medical device regulations. Licensed supplier for {division.name}.
+                    Registration and compliance details vary by product. Check the listing or ask us about the specific SKU.
                   </p>
                 </div>
               </div>
@@ -239,9 +239,9 @@ export default async function CityPage({ params }) {
               <div className="flex gap-4">
                 <div className="text-3xl">🚚</div>
                 <div>
-                  <h3 className="font-semibold text-[var(--color-brand-navy)] mb-2">Fast Delivery to {division.name}</h3>
+                  <h3 className="font-semibold text-[var(--color-brand-navy)] mb-2">Delivery to {division.name}</h3>
                   <p className="text-sm text-[var(--color-text-secondary)]">
-                    1-3 days delivery in {division.name} city. Free delivery for orders above ৳50,000.
+                    Delivery availability, estimated timing and charges depend on the order and destination; confirm before placing an order.
                   </p>
                 </div>
               </div>
@@ -251,7 +251,7 @@ export default async function CityPage({ params }) {
                 <div>
                   <h3 className="font-semibold text-[var(--color-brand-navy)] mb-2">B2B Pricing Available</h3>
                   <p className="text-sm text-[var(--color-text-secondary)]">
-                    8-30% bulk discounts for hospitals and clinics in {division.name}. Credit terms available.
+                    Institutional pricing may be available for eligible products and quantities in {division.name}. Selected reagent offers apply only to qualifying SKUs; account terms are confirmed individually.
                   </p>
                 </div>
               </div>
@@ -261,7 +261,7 @@ export default async function CityPage({ params }) {
                 <div>
                   <h3 className="font-semibold text-[var(--color-brand-navy)] mb-2">Installation & Training</h3>
                   <p className="text-sm text-[var(--color-text-secondary)]">
-                    Free installation service in {division.name}. Staff training included for diagnostic equipment.
+                    Ask whether installation or training is available for the specific product and destination; confirm any service in writing.
                   </p>
                 </div>
               </div>
@@ -269,9 +269,9 @@ export default async function CityPage({ params }) {
               <div className="flex gap-4">
                 <div className="text-3xl">❄️</div>
                 <div>
-                  <h3 className="font-semibold text-[var(--color-brand-navy)] mb-2">Cold Chain for Reagents</h3>
+                  <h3 className="font-semibold text-[var(--color-brand-navy)] mb-2">Reagent Storage</h3>
                   <p className="text-sm text-[var(--color-text-secondary)]">
-                    Temperature-controlled delivery (2-8°C) for laboratory reagents to {division.name}.
+                    Follow the manufacturer storage instructions for each product. Cold-chain delivery is not currently offered.
                   </p>
                 </div>
               </div>
@@ -368,7 +368,7 @@ export default async function CityPage({ params }) {
               Need Medical Equipment in {division.name}?
             </h2>
             <p className="mb-6">
-              Get personalized quote with free delivery and installation in {division.name}
+                  Ask for product availability, pricing and delivery details for {division.name}
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Link href="/b2b" className="bg-white text-[var(--color-brand-navy)] px-8 py-3 rounded-lg font-semibold hover:opacity-90">

@@ -9,21 +9,21 @@ export const metadata = {
   // must not be hard-coded here - it rendered twice before this fix.
   title: finalTitle('DGDA Registration & Medical Device Compliance Bangladesh'),
   description:
-    'MediportBD operates as a DGDA-registered importer. Regulated products are imported through authorised channels and product registration documents are available on request.',
+    'Learn how to check product-specific DGDA registration details for regulated medical products in Bangladesh. Contact MediportBD about documentation for a specific SKU.',
   keywords:
     'DGDA registered medical equipment Bangladesh, DGDA compliance medical devices, CE marked medical equipment BD, DGDA registration Bangladesh, medical device regulation Bangladesh',
   alternates: { canonical: `${SITE_CONFIG.url}/dgda-info` },
   openGraph: {
     title: socialTitle('DGDA Registration & Medical Device Compliance Bangladesh'),
     description:
-      'MediportBD is a DGDA-registered importer of medical equipment. Understand how medical device regulation works in Bangladesh and why it matters for your clinic or hospital.',
+      'Learn about product-specific registration information and how to ask for documentation for a regulated medical product.',
     url: `${SITE_CONFIG.url}/dgda-info`,
     images: [{ url: `${SITE_CONFIG.url}/og-default.png`, width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
     title: socialTitle('DGDA Registration & Medical Device Compliance'),
-    description: 'DGDA-registered medical equipment importer in Bangladesh. Product registration documents available on request.',
+    description: 'Check product-specific registration information for regulated medical products in Bangladesh.',
   },
 };
 
@@ -34,46 +34,46 @@ const DGDA_FAQS = [
   },
   {
     q: 'How do I verify a medical device is DGDA registered in Bangladesh?',
-    a: 'Ask your supplier for the DGDA registration certificate for the specific product. The certificate shows the registration number, product name, manufacturer, and validity period. MediportBD provides DGDA registration documents for all regulated products on request.',
+    a: 'Ask your supplier for registration information for the specific regulated product. Document availability and requirements vary by product; contact MediportBD with the SKU to ask what information is available.',
   },
   {
     q: 'What is CE certification for medical devices?',
-    a: 'CE marking confirms that a medical device meets European Union safety, health and environmental protection standards. In Bangladesh, CE certification is used alongside DGDA registration as a quality signal. MediportBD only supplies CE-certified products.',
+    a: 'CE marking is a product conformity marking for the applicable European requirements. It is not a substitute for checking the regulatory status and documentation that apply to a specific product in Bangladesh. Certification details vary by item.',
   },
   {
     q: 'What happens if I buy non-DGDA-registered medical equipment in Bangladesh?',
     a: 'Purchasing from an unregistered source can expose your hospital or clinic to regulatory liability, equipment seizure by authorities, invalid warranty, and risk of counterfeit or substandard products that can harm patients.',
   },
   {
-    q: 'Does MediportBD hold DGDA registration for all its products?',
-    a: 'Yes. Every regulated medical device sold by MediportBD carries a valid DGDA registration certificate. We can supply certificate copies to institutional buyers and procurement officers on request — typically within one business day.',
+    q: 'Are all MediportBD products DGDA registered?',
+    a: 'No single registration claim applies to every item. Some regulated products have DGDA registration details; status and available documents are product-specific. Contact us with the SKU to ask about that item.',
   },
 ];
 
 const COMPLIANCE_POINTS = [
   {
-    title: 'DGDA Registered Importer',
-    desc: 'MediportBD holds DGDA registration as a medical device importer in Bangladesh. Every regulated product we sell is individually DGDA registered.',
+    title: 'Product-specific registration information',
+    desc: 'Some regulated products have DGDA registration details. Registration status and documentation are product-specific; ask us about the exact SKU.',
   },
   {
-    title: 'CE-Marked Manufacturer Lines',
-    desc: 'We prioritise manufacturers whose product lines carry CE marking — the internationally recognised safety benchmark used by Bangladesh regulators as a quality reference.',
+    title: 'Product certification details',
+    desc: 'Certification details vary by product. Check the listing and available manufacturer documentation for the specific item.',
   },
   {
-    title: 'Manufacturer Authorisation Letters',
-    desc: 'For every brand we distribute, we hold valid manufacturer authorisation letters. This protects buyers from grey-market imports and ensures genuine warranty support.',
+    title: 'Supporting documents',
+    desc: 'Documents available vary by product and supplier. Ask our team which documents can be provided for the product you are considering.',
   },
   {
-    title: 'Batch Traceability',
-    desc: 'For reagents, consumables and other lot-controlled products, we maintain batch records with expiry dates, storage temperatures and cold-chain logs — ready for DGDA or internal audit.',
+    title: 'Lot and storage details',
+    desc: 'Where supplied with the product, check the lot/batch, expiry and storage information on the product label and accompanying documents.',
   },
   {
-    title: 'Cold Chain Compliance',
-    desc: 'Temperature-sensitive reagents and IVDs are stored at 2–8°C or −20°C as required and delivered with temperature-monitored cold-chain packaging.',
+    title: 'Storage and transport',
+    desc: 'Follow the storage instructions for each product. Cold-chain delivery is not currently offered; contact us before ordering items that require temperature-controlled transport.',
   },
   {
-    title: 'ISO 13485-Certified Manufacturers',
-    desc: 'We source from manufacturers whose quality management systems follow ISO 13485 standards for medical device distribution, covering supplier qualification, product acceptance, and post-market surveillance.',
+    title: 'Manufacturer quality information',
+    desc: 'Manufacturer certifications, where supplied, are product- or manufacturer-specific. Check the relevant documentation rather than assuming a certification applies to every catalogue item.',
   },
 ];
 
@@ -88,7 +88,7 @@ export default function DGDAInfoPage() {
     '@type': 'Article',
     headline: 'DGDA Registration & Medical Device Compliance in Bangladesh',
     description:
-      'How DGDA registration works for medical devices in Bangladesh, why it matters for hospitals and clinics, and how MediportBD ensures full compliance.',
+      'How to check product-specific DGDA registration and compliance information for medical devices in Bangladesh.',
     url: `${SITE_CONFIG.url}/dgda-info`,
     author: {
       '@type': 'Organization',
@@ -134,11 +134,9 @@ export default function DGDAInfoPage() {
             id="dgda-quick-answer"
             className="text-white/75 text-sm md:text-base leading-relaxed max-w-3xl"
           >
-            The Directorate General of Drug Administration (DGDA) regulates medical devices
-            sold in Bangladesh. Every regulated product must be DGDA registered before it can
-            be legally sold. MediportBD is a DGDA-registered importer supplying only CE-certified,
-            manufacturer-authorised medical equipment — with registration certificates available
-            to any buyer on request.
+            Regulatory requirements depend on the product and its classification. Some MediportBD
+            listings include product-specific DGDA registration or certification details. Check the
+            individual listing and contact us with the SKU to ask about available documentation.
           </p>
         </div>
       </section>
@@ -167,8 +165,8 @@ export default function DGDAInfoPage() {
 
         {/* How MediportBD complies */}
         <section className="mb-10">
-          <h2 className="text-xl md:text-2xl font-semibold text-[var(--color-brand-navy)] mb-6">
-            How MediportBD ensures compliance
+            <h2 className="text-xl md:text-2xl font-semibold text-[var(--color-brand-navy)] mb-6">
+            Checking product-specific information
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {COMPLIANCE_POINTS.map((point) => (
@@ -193,9 +191,9 @@ export default function DGDAInfoPage() {
             Request DGDA certificates
           </h2>
           <p className="text-sm leading-relaxed text-[var(--color-text-primary)] mb-4">
-            Institutional buyers, procurement officers and auditors can request DGDA registration
-            certificates, manufacturer authorisation letters, CE certificates and ISO documentation
-            for any product we supply — typically provided within one business day.
+            Institutional buyers can contact us with a product name or SKU to ask which registration,
+            certification or manufacturer documents are available for that specific item. Availability
+            and response timing vary by product.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
@@ -238,7 +236,7 @@ export default function DGDAInfoPage() {
         {/* Internal links — connects this E-E-A-T page to product hierarchy */}
         <section className="rounded-2xl bg-white border border-[var(--color-border-primary)] p-6">
           <h2 className="text-base font-semibold text-[var(--color-brand-navy)] mb-3">
-            Browse DGDA-Registered Products
+              Browse Products and Product Details
           </h2>
           <div className="flex flex-wrap gap-2">
             <Link href="/products/category/diagnostic-equipment" className="text-sm font-medium text-brand-teal border border-brand-teal/40 rounded-lg px-4 py-2 hover:bg-brand-teal hover:text-white transition-colors">Diagnostic Equipment</Link>

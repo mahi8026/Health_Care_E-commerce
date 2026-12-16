@@ -1,7 +1,7 @@
 "use client";
 
 import { showToast } from '@/components/ui/Toast';
-import { FaMoneyBillWave, FaCreditCard, FaUserTie, FaTruck, FaTools, FaFileInvoiceDollar } from 'react-icons/fa';
+import { FaMoneyBillWave, FaCreditCard, FaTruck, FaTools, FaFileInvoiceDollar } from 'react-icons/fa';
 
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
@@ -52,26 +52,16 @@ function StatusBadge({ status }) {
 
 // ── Marketing landing page (unauthenticated) ──────────────────────────────────
 
-// Default tiers used as fallback if settings don't override
-const DEFAULT_TIERS = [
-  { name: 'Standard', min: '৳0',     discount: 8,  credit: 0,  color: 'var(--color-text-secondary)', bg: 'var(--color-background-secondary)' },
-  { name: 'Silver',   min: '৳5L/yr', discount: 15, credit: 30, color: 'var(--color-text-secondary)', bg: 'var(--color-background-tertiary)' },
-  { name: 'Gold',     min: '৳15L/yr',discount: 22, credit: 60, color: 'var(--color-status-warning)', bg: 'var(--color-status-warning-tint)' },
-  { name: 'Platinum', min: '৳30L/yr',discount: 30, credit: 90, color: '#7C3AED', bg: '#F5F3FF' },
-];
-
 function B2BLanding() {
   const router = useRouter();
   const [form, setForm] = useState({ name: '', company: '', email: '', phone: '', message: '' });
-  const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [whatsappLink, setWhatsappLink] = useState('');
   const [error, setError] = useState('');
 
   // Real data from API
   const [settings, setSettings] = useState(null);
   const [siteStats, setSiteStats] = useState(null);
-  const [b2bClients, setB2bClients] = useState([]);
-  const [loadingData, setLoadingData] = useState(true);
 
   useEffect(() => {
     const safe = async (url) => {
@@ -84,92 +74,50 @@ function B2BLanding() {
     Promise.all([
       safe(`${API}/settings`),
       safe(`${API}/stats`),
-      // Fetch approved B2B reviews to use as "trusted by" client names
-      safe(`${API}/reviews?isApproved=true&limit=12`),
-    ]).then(([settingsData, statsData, reviewsData]) => {
+    ]).then(([settingsData, statsData]) => {
       if (settingsData?.data) setSettings(settingsData.data);
       if (statsData?.data) setSiteStats(statsData.data);
-
-      // Extract unique company names from B2B reviews
-      const reviews = reviewsData?.data?.reviews || reviewsData?.reviews || [];
-      const companies = [...new Set(
-        reviews
-          .map((r) => r.user?.companyName || r.companyName)
-          .filter(Boolean)
-      )].slice(0, 8);
-      setB2bClients(companies);
-    }).finally(() => setLoadingData(false));
+    });
   }, []);
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    if (!form.name || !form.company || !form.email) {
-      setError('Please fill in all required fields.');
+    if (!form.name.trim() || !form.company.trim() || !form.message.trim()) {
+      setError('Please add your name, organization and what you need.');
       return;
     }
-    setSubmitting(true);
     setError('');
-    try {
-      const res = await fetch(`${API}/newsletter/subscribe`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: form.email, name: form.name, type: 'b2b_inquiry', ...form }),
-      });
-      const data = await res.json();
-      if (res.ok || data.success) {
-        setSubmitted(true);
-      } else {
-        setError(data.message || 'Submission failed. Please try again.');
-      }
-    } catch {
-      setError('Network error. Please try again.');
-    } finally {
-      setSubmitting(false);
-    }
+    const phone = (settings?.contactPhone || '+8801646886795').replace(/\D/g, '');
+    const message = [
+      'Hello MediportBD, I have a B2B supply enquiry.',
+      `Name: ${form.name.trim()}`,
+      `Organization: ${form.company.trim()}`,
+      form.phone.trim() ? `Phone: ${form.phone.trim()}` : '',
+      form.email.trim() ? `Email: ${form.email.trim()}` : '',
+      `Requirement: ${form.message.trim()}`,
+    ].filter(Boolean).join('\n');
+    setWhatsappLink(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`);
+    setSubmitted(true);
   };
 
-  // Derive real values from settings, fall back to sensible defaults
-  const maxDiscount = settings?.b2bMaxDiscount ?? 30;
-  const creditDays  = settings?.b2bCreditDays  ?? 90;
+  // The configured threshold applies to the Dhaka metro offer only. It is not
+  // presented as a nationwide free-delivery promise.
   const deliveryThreshold = settings?.freeDeliveryThreshold
-    ? `৳${(settings.freeDeliveryThreshold / 1000).toFixed(0)}K`
-    : '৳50K';
-  const supportHours = settings?.supportHours ?? 'Sat–Thu 9am–6pm';
+    ? `৳${Number(settings.freeDeliveryThreshold).toLocaleString()}`
+    : '৳50,000';
   const contactPhone = settings?.contactPhone ?? '+880 1646-886795';
-  const contactEmail = settings?.contactEmail ?? 'mediportbdoficial@gmail.com';
+  const contactEmail = settings?.contactEmail ?? 'info@mediportbd.com';
   const totalProducts = siteStats?.totalProducts
     ? `${siteStats.totalProducts.toLocaleString()}+`
     : '600+'; // verified floor (catalogue holds 621) — never render an invented count
-  const totalB2BClients = siteStats?.totalB2BClients
-    ? `${siteStats.totalB2BClients}+`
-    : '1+';
 
   const benefits = [
-    { icon: <FaMoneyBillWave className="text-2xl" />, title: `Up to ${maxDiscount}% Bulk Discounts`, desc: 'Tiered pricing based on order volume. The more you buy, the more you save.' },
-              { icon: <FaCreditCard className="text-2xl" />, title: 'Payment Terms', desc: 'Terms are agreed per account and confirmed in writing.' },
-    { icon: <FaUserTie className="text-2xl" />, title: 'Dedicated Account Manager', desc: `${supportHours} support from a dedicated B2B executive who knows your needs.` },
-    { icon: <FaTruck className="text-2xl" />, title: 'Free Priority Delivery', desc: `Free delivery on all B2B orders over ${deliveryThreshold} within Dhaka metro area.` },
-              { icon: <FaTools className="text-2xl" />, title: 'Order Support', desc: 'Our team helps with product selection, compatibility and delivery scheduling.' },
-    { icon: <FaFileInvoiceDollar className="text-2xl" />, title: 'Custom Quotations', desc: 'Get tailored quotes for large orders with special pricing.' },
+    { icon: <FaMoneyBillWave className="text-2xl" />, title: 'Selected reagent offers', desc: 'Eligible selected reagent products may have 8–22% discounts. Check the product listing or ask us to confirm current eligibility.' },
+    { icon: <FaCreditCard className="text-2xl" />, title: 'Account terms by approval', desc: 'Payment terms, if approved, are confirmed for the account and order in writing.' },
+    { icon: <FaTruck className="text-2xl" />, title: 'Delivery options', desc: `Delivery availability and charges depend on the order and destination. The configured free-delivery threshold applies within Dhaka metro only (currently ${deliveryThreshold}); confirm eligibility in your quotation.` },
+    { icon: <FaTools className="text-2xl" />, title: 'Product-specific checks', desc: 'Share the exact product, model, size or analyzer details. We will confirm what information is available for that item before you order.' },
+    { icon: <FaFileInvoiceDollar className="text-2xl" />, title: 'Written quotations', desc: 'Request an itemized quotation for eligible products, quantities and delivery details.' },
   ];
-
-  // Build tiers from settings — scale discounts proportionally from maxDiscount
-  const tiers = DEFAULT_TIERS.map((t) => ({
-    ...t,
-    discount: t.name === 'Platinum' ? maxDiscount
-      : t.name === 'Gold' ? Math.round(maxDiscount * 0.73)
-      : t.name === 'Silver' ? Math.round(maxDiscount * 0.5)
-      : Math.round(maxDiscount * 0.27),
-    credit: t.name === 'Platinum' ? creditDays
-      : t.name === 'Gold' ? Math.round(creditDays * 0.67)
-      : t.name === 'Silver' ? Math.round(creditDays * 0.33)
-      : 0,
-  }));
-
-  // Fallback client list if no reviews yet
-  const clients = b2bClients.length > 0
-    ? b2bClients
-    : ['Hospital A', 'Diagnostic Center B', 'Clinic C', 'Medical College D', 'Healthcare Group E', 'Laboratory F'];
 
   return (
     <div className="bg-white">
@@ -187,12 +135,16 @@ function B2BLanding() {
                 <span className="text-brand-teal">for Healthcare Professionals</span>
               </h1>
               <p className="text-sm text-[var(--color-text-tertiary)] leading-relaxed mb-5">
-                Join {totalB2BClients} hospitals, clinics, and diagnostic centers across Bangladesh. Get exclusive B2B pricing, a dedicated account manager, and terms agreed per account.
+                Browse medical equipment, laboratory reagents and clinical supplies for your organization. Ask about eligible reagent offers, product availability and account terms.
               </p>
               <div className="flex flex-wrap gap-3">
                 <button onClick={() => document.getElementById('b2b-form')?.scrollIntoView({ behavior: 'smooth' })}
                   className="px-6 py-3 bg-brand-teal hover:bg-[var(--color-brand-teal-hover)] text-white rounded-xl text-sm font-semibold transition-colors">
-                  Apply for B2B Account
+                  Ask about B2B supply
+                </button>
+                <button onClick={() => router.push('/register/b2b')}
+                  className="px-6 py-3 border border-slate-700 hover:border-[var(--color-border-secondary)] text-[var(--color-text-tertiary)] rounded-xl text-sm font-semibold transition-colors">
+                  Register for a B2B account
                 </button>
                 <button onClick={() => router.push('/products')}
                   className="px-6 py-3 border border-slate-700 hover:border-[var(--color-border-secondary)] text-[var(--color-text-tertiary)] rounded-xl text-sm font-semibold transition-colors">
@@ -200,18 +152,17 @@ function B2BLanding() {
                 </button>
               </div>
               <div className="mt-5 flex items-center gap-4 text-xs text-[var(--color-text-secondary)]">
-                <span>✓ DGDA Registered</span>
-                <span>✓ Products from ISO 13485-Certified Manufacturers</span>
+                <span>Product-specific details shown on listings</span>
                 <span>{totalProducts} Products</span>
               </div>
             </div>
             {/* Stats */}
             <div className="grid grid-cols-2 gap-4">
               {[
-                { n: totalB2BClients, l: 'B2B Clients' },
                 { n: totalProducts,   l: 'Products' },
-                { n: `${maxDiscount}%`, l: 'Max Discount' },
-                { n: supportHours,    l: 'Support' },
+                { n: '8–22%', l: 'Selected reagent offers' },
+                { n: 'By quote', l: 'B2B pricing' },
+                { n: 'Per account', l: 'Payment terms' },
               ].map(({ n, l }) => (
                 <div key={l} className="bg-brand-navy rounded-2xl p-6 text-center border border-brand-navy-deep">
                   <div className="text-2xl font-semibold text-brand-teal mb-1">{n}</div>
@@ -223,23 +174,11 @@ function B2BLanding() {
         </div>
       </div>
 
-      {/* Trusted by */}
-      <div className="bg-page border-y border-[var(--color-border-primary)] py-6">
-        <div className="max-w-7xl mx-auto px-4 md:px-8">
-          <p className="text-xs text-[var(--color-text-tertiary)] text-center uppercase tracking-widest mb-4">Trusted by leading healthcare institutions</p>
-          <div className="flex flex-wrap justify-center gap-x-8 gap-y-2">
-            {clients.map(c => (
-              <span key={c} className="text-sm font-semibold text-[var(--color-text-primary)]">{c}</span>
-            ))}
-          </div>
-        </div>
-      </div>
-
       {/* Benefits */}
       <div className="max-w-7xl mx-auto px-4 md:px-8 py-8">
         <div className="text-center mb-12">
           <h2 className="text-xl md:text-2xl font-semibold text-brand-navy mb-2">Why Choose Mediport B2B?</h2>
-          <p className="text-sm text-[var(--color-text-secondary)] max-w-xl mx-auto">Everything your healthcare facility needs, with the pricing and support you deserve.</p>
+          <p className="text-sm text-[var(--color-text-secondary)] max-w-xl mx-auto">Browse the catalogue, ask about eligible offers and confirm order details before purchasing.</p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {benefits.map(({ icon, title, desc }) => (
@@ -252,26 +191,20 @@ function B2BLanding() {
         </div>
       </div>
 
-      {/* Pricing tiers */}
+      {/* Selected reagent offers */}
       <div className="bg-page py-8">
         <div className="max-w-7xl mx-auto px-4 md:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-xl md:text-2xl font-semibold text-brand-navy mb-2">B2B Pricing Tiers</h2>
-            <p className="text-sm text-[var(--color-text-secondary)]">Unlock better pricing as your business grows with us.</p>
+            <h2 className="text-xl md:text-2xl font-semibold text-brand-navy mb-2">Offers on selected reagent products</h2>
+            <p className="text-sm text-[var(--color-text-secondary)] max-w-2xl mx-auto">
+              Discounts of 8–22% are available on some selected reagent brands and products. Eligibility varies by SKU; check the current listing or ask us to confirm the offer and final price. This is not a sitewide discount.
+            </p>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-4">
-            {tiers.map(({ name, min, discount, color, bg }) => (
-              <div key={name} className="rounded-2xl p-5 border-2 text-center"
-                style={{ background: bg, borderColor: color + '40' }}>
-                <div className="text-sm font-semibold mb-1" style={{ color }}>{name}</div>
-                <div className="text-xs text-[var(--color-text-tertiary)] mb-3">From {min}/yr</div>
-                <div className="text-3xl font-semibold text-brand-navy mb-1">{discount}%</div>
-                <div className="text-xs text-[var(--color-text-secondary)] mb-2">discount</div>
-                <div className="text-xs font-medium" style={{ color }}>
-                  {name === 'Standard' ? 'List pricing' : 'Volume pricing'}
-                </div>
-              </div>
-            ))}
+          <div className="flex justify-center">
+            <button onClick={() => router.push('/reagent-store')}
+              className="px-6 py-3 bg-brand-teal hover:bg-[var(--color-brand-teal-hover)] text-white rounded-xl text-sm font-semibold transition-colors">
+              Browse laboratory reagents
+            </button>
           </div>
         </div>
       </div>
@@ -280,12 +213,12 @@ function B2BLanding() {
       <div id="b2b-form" className="max-w-7xl mx-auto px-4 md:px-8 py-8">
         <div className="grid md:grid-cols-2 gap-8 items-start">
           <div>
-            <h2 className="text-xl md:text-2xl font-semibold text-brand-navy mb-3">Apply for a B2B Account</h2>
+            <h2 className="text-xl md:text-2xl font-semibold text-brand-navy mb-3">Ask about B2B supply</h2>
             <p className="text-sm text-[var(--color-text-secondary)] mb-6 leading-relaxed">
-              Fill in the form and our B2B team will contact you within 24 hours to set up your account and discuss pricing.
+              Share your organization and product requirements. This enquiry opens a WhatsApp message for you to review and send; it does not create an account or submit a formal quotation request.
             </p>
             <div className="space-y-4 text-sm text-[var(--color-text-primary)]">
-              {['Application reviewed within 24 hours', 'Dedicated account manager assigned', 'Custom pricing based on your volume', 'Payment terms discussed after approval'].map(s => (
+              {['Ask about discounts on eligible reagent products', 'Request current product availability and pricing', 'Discuss account terms if applicable', 'Use B2B registration to apply for an account'].map(s => (
                 <div key={s} className="flex items-center gap-3">
                   <div className="w-6 h-6 bg-[var(--color-status-success-tint)] rounded-full flex items-center justify-center flex-shrink-0">
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--color-brand-teal)" strokeWidth="3"><polyline points="20 6 9 17 4 12"/></svg>
@@ -295,8 +228,8 @@ function B2BLanding() {
               ))}
             </div>
             <div className="mt-6 p-4 bg-brand-navy rounded-2xl text-white">
-              <div className="text-sm font-semibold mb-1">Need immediate assistance?</div>
-              <div className="text-xs text-[var(--color-text-tertiary)] mb-3">Our B2B team is available Mon–Sat, 9am–6pm</div>
+              <div className="text-sm font-semibold mb-1">Prefer to contact us directly?</div>
+              <div className="text-xs text-[var(--color-text-tertiary)] mb-3">Contact our team about product availability, pricing or delivery options.</div>
               <a href={`tel:${contactPhone.replace(/\s/g, '')}`} className="text-brand-teal font-semibold text-sm">{contactPhone}</a>
               <div className="mt-1">
                 <a href={`mailto:${contactEmail}`} className="text-xs text-[var(--color-text-secondary)] hover:text-[var(--color-text-tertiary)]">{contactEmail}</a>
@@ -310,12 +243,21 @@ function B2BLanding() {
                 <div className="w-14 h-14 bg-[var(--color-status-success-tint)] rounded-full flex items-center justify-center mx-auto mb-3">
                   <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--color-brand-teal)" strokeWidth="2.5"><polyline points="20 6 9 17 4 12"/></svg>
                 </div>
-                <h3 className="text-lg font-semibold text-brand-navy mb-2">Application Submitted!</h3>
-                <p className="text-sm text-[var(--color-text-secondary)]">Our B2B team will contact you within 24 hours.</p>
+                <h3 className="text-lg font-semibold text-brand-navy mb-2">Your WhatsApp message is ready</h3>
+                <p className="text-sm text-[var(--color-text-secondary)] mb-4">Review the message in WhatsApp and tap Send to contact us. Nothing has been submitted to MediportBD yet.</p>
+                <a
+                  href={whatsappLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center px-5 py-3 bg-brand-teal hover:bg-[var(--color-brand-teal-hover)] text-white rounded-xl text-sm font-semibold transition-colors"
+                >
+                  Open WhatsApp
+                </a>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
-                <h3 className="text-base font-semibold text-brand-navy mb-4">B2B Inquiry Form</h3>
+                <h3 className="text-base font-semibold text-brand-navy mb-1">Prepare a B2B WhatsApp enquiry</h3>
+                <p className="text-xs text-[var(--color-text-secondary)]">This prepares a message for you to review and send. It is not a formal quotation request or newsletter signup.</p>
                 {error && (
                   <div className="p-3 bg-[var(--color-status-danger-tint)] text-[var(--color-status-danger)] rounded-lg text-xs">{error}</div>
                 )}
@@ -334,9 +276,9 @@ function B2BLanding() {
                   </div>
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold text-[var(--color-text-primary)] mb-1">Email Address <span className="text-[var(--color-status-danger)]">*</span></label>
+                  <label className="block text-sm font-semibold text-[var(--color-text-primary)] mb-1">Email Address (optional)</label>
                   <input type="email" value={form.email} onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
-                    placeholder="ahmed@hospital.com"
+                    placeholder="name@organization.com"
                     className="w-full px-3 py-2.5 border border-[var(--color-border-primary)] rounded-xl text-base focus:outline-none focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/10"/>
                 </div>
                 <div>
@@ -346,17 +288,17 @@ function B2BLanding() {
                     className="w-full px-3 py-2.5 border border-[var(--color-border-primary)] rounded-xl text-base focus:outline-none focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/10"/>
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold text-[var(--color-text-primary)] mb-1">What are you looking for?</label>
+                  <label className="block text-sm font-semibold text-[var(--color-text-primary)] mb-1">Products or support you need <span className="text-[var(--color-status-danger)]">*</span></label>
                   <textarea value={form.message} onChange={e => setForm(f => ({ ...f, message: e.target.value }))}
-                    rows={3} placeholder="e.g. ECG machines, lab reagents, surgical instruments..."
+                    rows={3} placeholder="Product names/links, quantities, model or analyzer details, delivery district..."
                     className="w-full px-3 py-2.5 border border-[var(--color-border-primary)] rounded-xl text-base focus:outline-none focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/10 resize-none"/>
                 </div>
-                <button type="submit" disabled={submitting}
-                  className="w-full h-12 bg-brand-navy hover:bg-[var(--color-brand-navy-hover)] disabled:opacity-60 text-white rounded-xl text-sm font-semibold transition-colors">
-                  {submitting ? 'Submitting…' : 'Submit Application'}
+                <button type="submit"
+                  className="w-full h-12 bg-brand-navy hover:bg-[var(--color-brand-navy-hover)] text-white rounded-xl text-sm font-semibold transition-colors">
+                  Continue to WhatsApp
                 </button>
                 <p className="text-xs text-[var(--color-text-tertiary)] text-center">
-                  By submitting, you agree to our Terms of Service and Privacy Policy.
+                  Sending the WhatsApp message is your choice. No details are submitted through this form.
                 </p>
               </form>
             )}

@@ -257,8 +257,8 @@ export function generateProductMetadata(product) {
   // "price in Bangladesh" money queries. Pattern: "Jumper Digital BP Monitor HA300".
   const nameHasBrand =
     brandRaw && name.toLowerCase().startsWith(brandRaw.toLowerCase())
-  // Data-tied suffix: real BDT price when present, otherwise a delivery anchor
-  // warranted by existing PDP metadata copy. No stock, warranty, reviews, or B2B claims.
+  // Keep the title tied to catalogue data. Do not promise delivery, certification,
+  // warranty, review counts, or B2B terms catalogue-wide.
   const moneySuffix = product.price && Number(product.price) > 0
     ? `Price ৳${Number(product.price).toLocaleString('en-BD')}`
     : 'Buy Online Bangladesh';
@@ -268,8 +268,8 @@ export function generateProductMetadata(product) {
   const descChunk = (product.description || '').replace(/\s+/g, ' ').trim().slice(0, 110)
   const priceStr  = product.price ? `৳${Number(product.price).toLocaleString()}` : ''
   const description = descChunk
-    ? `Buy ${name} in Bangladesh. ${descChunk} Brand: ${brandRaw || ''}. Price: ${priceStr}. DGDA-registered supplier. Free delivery Dhaka.`
-    : `Buy ${name} in Bangladesh. Brand: ${brandRaw || ''}. Price: ${priceStr}. DGDA-registered supplier. Free delivery Dhaka.`
+    ? `Buy ${name} in Bangladesh. ${descChunk} Brand: ${brandRaw || 'See product listing'}. Price: ${priceStr || 'Contact for price'}. Check product-specific certifications, availability and delivery options on the listing.`
+    : `Buy ${name} in Bangladesh. Brand: ${brandRaw || 'See product listing'}. Price: ${priceStr || 'Contact for price'}. Check product-specific certifications, availability and delivery options on the listing.`
 
   // Use slug for canonical URL when available — avoids MongoDB ID in URL
   const slugOrId = product.slug || product._id

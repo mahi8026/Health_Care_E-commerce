@@ -14,7 +14,7 @@ const FALLBACK_FAQS = [
   },
   {
     q: 'How much do {brand} products cost in Bangladesh?',
-    a: 'Prices vary by model and specification. MediportBD publishes prices online where possible and provides written quotations for institutional buyers, with B2B bulk discounts of 8-30% on qualifying volumes.',
+    a: 'Prices vary by model and specification. MediportBD publishes prices where available and provides written quotations for institutional buyers. B2B pricing is confirmed for eligible products and quantities; selected reagent offers may apply to qualifying SKUs.',
   },
 ];
 
@@ -47,7 +47,7 @@ const BRAND_GEO = {
     faqs: [
       {
         q: 'What is the JMS infusion set price in Bangladesh?',
-        a: 'JMS infusion sets in Bangladesh typically retail at a small premium over generic sets, reflecting their Japanese manufacturing quality control. MediportBD lists current pricing online and offers bulk carton pricing for hospitals \u2014 B2B discounts of 8-30% apply on volume orders.',
+        a: 'MediportBD lists JMS infusion set pricing where available. Hospitals can ask for a quotation on requested quantities; final pricing and availability are confirmed for the order.',
       },
       {
         q: 'What is the blood bag price in Bangladesh hospitals?',
@@ -65,7 +65,7 @@ const BRAND_GEO = {
   },
   gpl: {
     quickAnswer:
-      'GPL clinical chemistry reagents \u2014 including the GPL Calcium OCPC kit \u2014 are used by diagnostic laboratories across Bangladesh for biochemistry analysis on automated analysers. MediportBD supplies GPL reagents with cold-chain handling, batch traceability and DGDA documentation, with standing-order contracts and bulk pricing for laboratories.',
+      'MediportBD lists selected GPL clinical chemistry reagents for laboratory buyers in Bangladesh. Check the individual product page for pack size, storage, documentation and current price; these details vary by item. Cold-chain delivery is not currently offered.',
     faqs: [
       {
         q: 'What is GPL Calcium OCPC reagent used for?',
@@ -73,17 +73,17 @@ const BRAND_GEO = {
       },
       {
         q: 'Where can I buy GPL reagents in Bangladesh?',
-        a: 'MediportBD supplies GPL reagents to laboratories across Bangladesh with cold-chain delivery, batch traceability documents and consistent lot supply for analyser calibration continuity.',
+        a: 'Check the specific GPL product listing for current availability, pack size and storage instructions. Cold-chain delivery is not currently offered; contact us before ordering any product that requires temperature-controlled transport.',
       },
       {
         q: 'Do you offer standing orders for GPL reagents?',
-        a: 'Yes. Laboratories can set up monthly or quarterly standing orders with locked-in B2B pricing, priority dispatch and cold-chain transport to keep analyser runs uninterrupted.',
+        a: 'Ask us for current product availability and a quotation for your quantities. Any recurring supply arrangement, pricing and delivery terms must be confirmed for the specific order.',
       },
     ],
   },
   finecare: {
     quickAnswer:
-      'Finecare is a fluorescence immunoassay (FIA) platform widely used by Bangladeshi pharmacies, clinics and point-of-care labs for rapid quantitative tests \u2014 TSH, T3, T4, Vitamin D, Vitamin B12, HbA1c, troponin, Dengue NS1 and more. MediportBD supplies Finecare FIA meters and test kits in Bangladesh with cold-chain delivery, DGDA documentation and bulk B2B pricing.',
+      'MediportBD catalogue availability for Finecare products may vary. Check the specific listing for assay, analyzer compatibility, pack size, storage and price. Confirm product details with manufacturer documentation before ordering; cold-chain delivery is not currently offered.',
     faqs: [
       {
         q: 'What tests does the Finecare FIA system cover?',
@@ -91,7 +91,7 @@ const BRAND_GEO = {
       },
       {
         q: 'Where can I buy Finecare test kits in Bangladesh?',
-        a: 'MediportBD supplies Finecare FIA meters and test kits nationwide with temperature-monitored delivery, batch traceability and standing-order options for pharmacies and clinics.',
+        a: 'Check current catalogue listings for Finecare product availability and details. Contact us with the exact product and quantity for a quotation; cold-chain delivery is not currently offered.',
       },
       {
         q: 'Is the Finecare system suitable for pharmacy point-of-care testing?',
