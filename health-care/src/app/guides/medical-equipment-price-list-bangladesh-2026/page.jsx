@@ -34,7 +34,7 @@ export default function MedicalEquipmentPriceList() {
         name: 'What is the average price of medical equipment in Bangladesh?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Medical equipment prices in Bangladesh vary widely: diagnostic devices (৳50,000-৳50 lakh), surgical instruments (৳500-৳50,000), laboratory reagents (৳2,000-৳50,000 per kit), hospital machines (৳1 lakh-৳1 crore). B2B bulk orders receive 8-30% discounts.'
+          text: 'Medical equipment prices vary by model, configuration and pack size. Check individual product listings or request a written quotation. Discounts are product-specific; selected reagent offers may apply to eligible SKUs.'
         }
       },
       {
@@ -42,7 +42,7 @@ export default function MedicalEquipmentPriceList() {
         name: 'Where can I find the best prices for medical equipment in Bangladesh?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'MediportBD offers competitive medical equipment prices in Bangladesh with 8-30% B2B discounts, free delivery in Dhaka for orders above ৳50,000, and 30-90 day credit terms for hospitals. Registration documentation is available on request.'
+          text: 'MediportBD lists prices where available and accepts quotation enquiries for institutional orders. Selected reagent products may have 8-22% offers where eligible. Delivery and account terms depend on the order and are confirmed individually.'
         }
       }
     ]
@@ -91,7 +91,7 @@ export default function MedicalEquipmentPriceList() {
               <li>🔪 <strong>Surgical Instruments:</strong> ৳500 - ৳50,000 (scissors, forceps, trocar sets)</li>
               <li>🧪 <strong>Laboratory Reagents:</strong> ৳2,000 - ৳50,000 per kit (HbA1c, CBC, biochemistry)</li>
               <li>🏥 <strong>Hospital Machines:</strong> ৳1 lakh - ৳1 crore (ventilators, infusion pumps, dialysis)</li>
-              <li>💰 <strong>B2B Discounts:</strong> 8-30% off for bulk orders (min ৳1 lakh)</li>
+              <li>💰 <strong>Selected reagent offers:</strong> 8-22% on eligible products; other institutional pricing is confirmed by quotation</li>
             </ul>
           </div>
 
@@ -287,22 +287,21 @@ export default function MedicalEquipmentPriceList() {
             <h2 className="text-2xl font-bold mb-4">B2B Bulk Pricing Benefits</h2>
             <div className="grid md:grid-cols-2 gap-6">
               <div>
-                <h3 className="font-semibold mb-2 text-[var(--color-brand-teal)]">Bulk Discount Tiers:</h3>
+                <h3 className="font-semibold mb-2 text-[var(--color-brand-teal)]">Selected Reagent Offers:</h3>
                 <ul className="space-y-2 text-sm">
-                  <li>✓ Orders ৳1 lakh - ৳3 lakh: <strong>8% discount</strong></li>
-                  <li>✓ Orders ৳3 lakh - ৳5 lakh: <strong>15% discount</strong></li>
-                  <li>✓ Orders ৳5 lakh - ৳10 lakh: <strong>20% discount</strong></li>
-                  <li>✓ Orders above ৳10 lakh: <strong>25-30% discount</strong></li>
+                  <li>✓ Some selected reagent products: <strong>8–22% offer where eligible</strong></li>
+                  <li>✓ Eligibility and current price vary by SKU</li>
+                  <li>✓ Check the product listing or ask us to confirm the offer</li>
+                  <li>✓ Other institutional pricing is confirmed by quotation</li>
                 </ul>
               </div>
               <div>
                 <h3 className="font-semibold mb-2 text-[var(--color-brand-teal)]">Additional B2B Benefits:</h3>
                 <ul className="space-y-2 text-sm">
-                  <li>✓ 30-90 day credit terms</li>
-                  <li>✓ Free installation in Dhaka</li>
-                  <li>✓ Dedicated account manager</li>
-                  <li>✓ Technical support</li>
-                  <li>✓ Quarterly maintenance visits</li>
+                  <li>✓ Account payment terms subject to approval</li>
+                  <li>✓ Payment and delivery terms subject to approval</li>
+                  <li>✓ Ask whether product-specific installation or training is available</li>
+                  <li>✓ Product documentation varies by item</li>
                 </ul>
               </div>
             </div>
@@ -323,21 +322,21 @@ export default function MedicalEquipmentPriceList() {
               <div className="bg-white rounded-lg p-6 shadow-sm">
                 <h3 className="font-semibold text-[var(--color-brand-navy)] mb-2">What is the average price of medical equipment in Bangladesh?</h3>
                 <p className="text-[var(--color-text-secondary)]">
-                  Medical equipment prices vary widely: diagnostic devices (৳50,000-৳50 lakh), surgical instruments (৳500-৳50,000), laboratory reagents (৳2,000-৳50,000 per kit), hospital machines (৳1 lakh-৳1 crore). B2B bulk orders receive 8-30% discounts.
+                  Medical equipment prices vary by model, configuration and pack size. Check individual product listings or request a written quotation. Discounts are product-specific; selected reagent offers may apply to eligible SKUs.
                 </p>
               </div>
 
               <div className="bg-white rounded-lg p-6 shadow-sm">
                 <h3 className="font-semibold text-[var(--color-brand-navy)] mb-2">Are these prices for retail or wholesale?</h3>
                 <p className="text-[var(--color-text-secondary)]">
-                  Prices listed are retail prices. MediportBD offers 8-30% B2B wholesale discounts for hospitals, clinics, and diagnostic centers based on order volume. Contact us for customized B2B pricing.
+                  Prices are shown where available. Institutional pricing depends on the product and quantity; selected reagent products may have 8-22% offers where eligible. Contact us for a quotation.
                 </p>
               </div>
 
               <div className="bg-white rounded-lg p-6 shadow-sm">
                 <h3 className="font-semibold text-[var(--color-brand-navy)] mb-2">Where can I find the best prices for medical equipment in Bangladesh?</h3>
                 <p className="text-[var(--color-text-secondary)]">
-                  MediportBD offers competitive medical equipment prices in Bangladesh with 8-30% B2B discounts, free delivery in Dhaka for orders above ৳50,000, and 30-90 day credit terms for hospitals. Registration documentation is available on request.
+                  MediportBD lists prices where available and accepts quotation enquiries for institutional orders. Selected reagent products may have 8-22% offers where eligible. Delivery and account terms depend on the order and are confirmed individually.
                 </p>
               </div>
 
@@ -385,7 +384,7 @@ export default function MedicalEquipmentPriceList() {
           {/* CTA */}
           <div className="bg-gradient-to-r from-[var(--color-brand-navy)] to-[var(--color-brand-teal)] text-white rounded-xl p-8 text-center">
             <h2 className="text-2xl font-bold mb-4">Need a Custom Quote for Your Hospital?</h2>
-            <p className="mb-6">Get personalized B2B pricing with 8-30% bulk discounts and flexible credit terms</p>
+            <p className="mb-6">Request product-specific institutional pricing. Selected reagent offers and account terms are subject to eligibility and confirmation.</p>
             <div className="flex flex-wrap justify-center gap-4">
               <Link href="/b2b" className="bg-white text-[var(--color-brand-navy)] px-8 py-3 rounded-lg font-semibold hover:opacity-90">
                 Request B2B Quote

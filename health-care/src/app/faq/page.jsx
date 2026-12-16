@@ -11,7 +11,7 @@ const ALL_FAQS = [
   { q: 'How long does delivery take?', a: 'Dhaka: 1–2 business days. Chittagong & Sylhet: 2–3 business days. Other areas: 3–5 business days. Express same-day delivery available in Dhaka.' },
   { q: 'Do you provide installation and training?', a: 'Installation and staff training depend on the equipment and location; we will confirm what is available in your quotation.' },
   { q: 'What about temperature-sensitive reagents?', a: 'Cold chain delivery is not currently offered. Contact us to discuss storage requirements for temperature-sensitive reagents.' },
-  { q: 'Are all products DGDA registered?', a: 'All regulated products we sell carry DGDA registration, and registration documents are available on request. Unregulated accessories are clearly labelled on the product page.' },
+  { q: 'Are all products DGDA registered?', a: 'Registration requirements and status vary by product. Check the specific listing or contact us with the product name/SKU to ask about available registration information.' },
   { q: 'What is your return policy?', a: '7-day return policy for unused items in original packaging. Medical equipment must be unopened. Reagents and consumables are non-returnable unless damaged.' },
   { q: 'Do you offer bulk discounts for hospitals?', a: 'B2B and volume pricing is available on request. Apply via the B2B Portal for a written quotation.' },
   { q: 'What B2B credit terms do you offer?', a: 'Credit terms may be available to approved institutional accounts; terms are agreed per account. Apply via the B2B Portal with trade license and bank details.' },

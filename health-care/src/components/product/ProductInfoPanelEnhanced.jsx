@@ -235,7 +235,7 @@ export default function ProductInfoPanelEnhanced({
 
         {finalPrice > 0 && !priceDisplay.isB2BPrice && (
           <p className="text-[11px] text-[var(--color-text-secondary)]">
-            B2B pricing available for bulk orders (8-30% off)
+            B2B pricing may be available for eligible products and quantities; ask us to confirm the terms for this item.
           </p>
         )}
       </div>

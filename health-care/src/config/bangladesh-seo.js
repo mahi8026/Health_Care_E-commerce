@@ -157,10 +157,9 @@ export const BANGLADESH_COMPETITORS = {
   
   // Competitive advantages to emphasize
   ourAdvantages: [
-    'DGDA registered supplier (compliance)',
-    'B2B bulk discounts (8-30% vs 5-15% competitors)',
-    'Cold chain delivery for reagents (unique)',
-    'Online ordering with live chat (business hours)',
+    'Product-specific registration and certification details where listed',
+    '8-22% offers on selected eligible reagent products',
+    'Online product catalogue and quotation enquiries',
   ]
 };
 
@@ -172,20 +171,18 @@ export const BANGLADESH_TRUST_SIGNALS = {
     // catalogue-wide by a distributor. ISO 13485 is a MANUFACTURER
     // certification — a distributor may only claim it for the manufacturers
     // it represents.
-    'DGDA-Registered Supplier',
-    'Products from ISO 13485-Certified Manufacturers',
-    'CE-Marked Products',
-    'Product Documents on Request',
+    'Product-specific certification details shown where available',
+    'Registration status varies by product',
+    'Ask about available documents for the specific item',
   ],
   
   localCredibility: [
     // "500+ Hospitals Trust Us" removed — unverifiable and contradicted by the
     // live "Active B2B Clients" stat. "Authorized Distributor" / "Official
     // Importer" require authorization letters and import documentation.
-    'Trusted by Hospitals & Diagnostic Centres',
-    'Serving Bangladesh Since 2020',
-    'Nationwide Delivery Network',
-    'Technical Support Team',
+    'Products for hospitals, clinics and diagnostic centres',
+    'Delivery options depend on destination',
+    'Product enquiries by phone and WhatsApp',
   ],
   
   paymentSecurity: [
@@ -197,11 +194,9 @@ export const BANGLADESH_TRUST_SIGNALS = {
   ],
   
   deliveryTrust: [
-    'Free Delivery Dhaka',
-    'Same-Day Dispatch',
-    'Nationwide Coverage',
+    'Delivery availability and charges depend on destination',
     'Track Your Order',
-    'Cold Chain for Reagents & IVDs',
+    'Cold-chain delivery is not currently offered',
   ]
 };
 
@@ -213,15 +208,15 @@ export const BANGLADESH_CONTENT_TEMPLATES = {
   
   // Price-focused title (Bangladeshi buyers love prices in titles)
   priceTitle: (product, price) => 
-    `${product} Price ৳${price} | Buy in Bangladesh | Free Delivery Dhaka`,
+    `${product} Price ৳${price} | Buy in Bangladesh | MediportBD`,
   
   // B2B title
   b2bTitle: (product) => 
-    `${product} Wholesale Price Bangladesh | B2B Supplier | 8-30% Discount`,
+    `${product} Wholesale Price Bangladesh | Request a B2B Quote`,
   
   // Meta description template
   metaDescription: (product, price, category) => 
-    `Buy ${product} in Bangladesh at ৳${price}. ✓ DGDA-registered supplier ✓ Free delivery Dhaka ✓ Warranty ✓ EMI available. Best ${category} supplier in Dhaka. Call: 01646-886795`,
+    `View ${product} in Bangladesh at ৳${price}. Check product-specific details, availability and delivery options. Contact MediportBD for a quotation.`,
   
   // Bengali meta description
   metaDescriptionBn: (product, price) => 

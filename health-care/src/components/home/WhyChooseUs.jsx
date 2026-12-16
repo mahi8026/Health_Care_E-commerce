@@ -74,7 +74,7 @@ function buildFeatures(settings) {
     { 
       icon: <FaCheckCircle />, 
       title: certifications.split(',')[0]?.trim() || 'DGDA Registered', 
-      desc: 'All products are DGDA-cleared and meet Bangladesh regulatory standards.' 
+      desc: 'Registration and certification details vary by product. Check the specific listing or ask us about the item.'
     },
     { 
       icon: <FaTruck />, 

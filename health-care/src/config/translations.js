@@ -25,7 +25,7 @@ export const translations = {
     home: {
   tagline: "Medical equipment for Bangladesh's labs and hospitals",
       heroTitle: 'Medical Equipment &',
-  heroSubtitle: '600+ products from 40+ global brands. B2B and volume pricing on request. Free delivery nationwide on orders over ৳50,000.',
+  heroSubtitle: '600+ products from global brands. Selected reagent offers and B2B pricing on request. Delivery options depend on your location.',
       searchBtn: ' Search',
       shopByCategory: 'Shop by Category',
       ourCatalog: 'Our Catalog',
@@ -263,7 +263,7 @@ export const translations = {
     home: {
   tagline: "Medical equipment for Bangladesh's labs and hospitals",
       heroTitle: 'মেডিকেল ইকুইপমেন্ট ও',
-  heroSubtitle: '600+ products from 40+ global brands. B2B and volume pricing on request. Free delivery nationwide on orders over ৳50,000.',
+  heroSubtitle: '600+ products from global brands. Selected reagent offers and B2B pricing on request. Delivery options depend on your location.',
       searchBtn: ' খুঁজুন',
       shopByCategory: 'ক্যাটাগরি অনুযায়ী কেনাকাটা',
       ourCatalog: 'আমাদের ক্যাটালগ',

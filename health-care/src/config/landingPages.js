@@ -31,7 +31,7 @@ export const LANDING_PAGES = [
     intro: [
       'Looking for an ECG machine price in Bangladesh? MediportBD is a DGDA-registered medical equipment supplier in Dhaka offering genuine ECG machines from world-leading brands including Siemens Healthineers, GE Healthcare and Nihon Kohden.',
       'Our ECG machines are available in 3-lead, 6-lead and 12-lead configurations for clinics, diagnostic centres and hospitals. Every unit is delivered with full warranty. Installation support and staff training needs are confirmed in your quotation.',
-  'B2B buyers enjoy bulk discount of 8–22% on qualifying order volumes. Request a formal quotation for hospital tenders and institutional procurement.',
+  'B2B pricing is confirmed for eligible products and quantities. Selected reagent products may have 8–22% offers; request a quotation for institutional procurement.',
     ],
     faqs: [
       {
@@ -218,7 +218,7 @@ export const LANDING_PAGES = [
     intro: [
       'Track oxygen saturation and pulse rate with a genuine pulse oximeter from MediportBD. We supply fingertip and handheld oximeters from Beurer, Rossmax and Yuwell for home care and clinical use.',
       'Perfect for post-COVID home monitoring, sports training and hospital wards, our oximeters are accurate, durable and DGDA registered.',
-      'Order online with free delivery in Dhaka and nationwide courier service. Bulk pricing available for clinics and hospitals.',
+      'Order online. Delivery availability and charges depend on your destination. Bulk pricing may be available for eligible clinic and hospital orders.',
     ],
     faqs: [
       {
@@ -514,7 +514,7 @@ export const LANDING_PAGES = [
     intro: [
       'MediportBD supplies genuine Heine retinoscopes and replacement bulbs to eye hospitals, ophthalmology departments and optical practices in Bangladesh.',
       'Retinoscope price depends on the model, whether a handle and rechargeable battery are included, and the bulb type \u2014 request a written quotation for the exact configuration you need.',
-      'Institutional and volume pricing is agreed per quotation; free delivery applies nationwide on orders over \u09F350,000.',
+      'Institutional pricing and delivery arrangements are confirmed in the written quotation.',
     ],
     faqs: [
       {
@@ -551,7 +551,7 @@ export const LANDING_PAGES = [
     intro: [
       'MediportBD supplies cuffed and plain tracheostomy tubes to hospitals, ICUs and critical care units in Bangladesh, including Romsons tubes in the sizes your unit uses.',
       'Tracheostomy tube price depends on type (cuffed or plain), size range and pack quantity \u2014 request a written quotation listing exactly what you need.',
-      'For ICU and hospital standing orders, quantities and delivery schedules are agreed per quotation; free delivery applies nationwide on orders over \u09F350,000.',
+      'For ICU and hospital standing orders, quantities and delivery schedules are agreed per quotation.',
     ],
     faqs: [
       {
@@ -588,7 +588,7 @@ export const LANDING_PAGES = [
     intro: [
       'MediportBD supplies IV cannulas including Vasofix in the gauges used daily on wards, in emergency departments and in day-care units across Bangladesh.',
       'IV cannula price depends on gauge, pack size and brand \u2014 request a written quotation with the gauge mix your unit consumes each month.',
-      'Regular hospital supply is quoted as a standing order with quantities and schedule in writing; free delivery applies nationwide on orders over \u09F350,000.',
+      'Regular hospital supply is quoted as a standing order with quantities and schedule in writing.',
     ],
     faqs: [
       {
@@ -625,7 +625,7 @@ export const LANDING_PAGES = [
     intro: [
       'MediportBD supplies Ryles tubes (nasogastric tubes), including Romsons Romolene, to hospitals, clinics and nursing facilities in Bangladesh.',
       'Ryles tube price depends on French size and pack quantity \u2014 request a written quotation listing the sizes your ward uses.',
-      'Ward-level standing orders are quoted with quantities and delivery schedule in writing; free delivery applies nationwide on orders over \u09F350,000.',
+      'Ward-level standing orders are quoted with quantities and delivery schedule in writing.',
     ],
     faqs: [
       {
@@ -662,7 +662,7 @@ export const LANDING_PAGES = [
     intro: [
       'MediportBD supplies digital thermometers from Omron and Rossmax to clinics, hospitals and pharmacies in Bangladesh, including flexible-tip and standard models.',
       'Thermometer price depends on the model, tip type and pack quantity \u2014 request a written quotation for the models your clinic or ward standardises on.',
-      'Clinic and hospital quantities are quoted in writing; free delivery applies nationwide on orders over \u09F350,000.',
+      'Clinic and hospital quantities are quoted in writing; delivery terms depend on the destination and are confirmed in the quotation.',
     ],
     faqs: [
       {

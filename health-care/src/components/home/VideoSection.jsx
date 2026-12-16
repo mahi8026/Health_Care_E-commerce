@@ -11,12 +11,12 @@ export default function VideoSection() {
   const [thumbnail, setThumbnail] = useState('https://img.youtube.com/vi/xWaEQ_YPNy0/maxresdefault.jpg');
 
   const features = [
-    'DGDA-Registered Supplier',
-    'ISO 13485-Certified Manufacturers',
-    'Free Installation & Training',
-    'Cold Chain Delivery for Reagents',
-    'Technical Support Team',
-    'Flexible Payment Options',
+    'Product-specific registration details',
+    'Manufacturer certificates shown where available',
+    'Ask about installation and training',
+    'Product-specific storage information',
+    'Contact support about product questions',
+    'Payment options shown at checkout or in quotations',
   ];
 
   const handleWatchVideo = () => {

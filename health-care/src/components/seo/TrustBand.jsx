@@ -10,7 +10,7 @@ const TRADE_LICENSE = process.env.NEXT_PUBLIC_TRADE_LICENSE;
 export default function TrustBand() {
   const items = [
     { label: 'B2B Pricing', value: 'B2B and volume pricing on request' },
-    { label: 'Delivery', value: 'Free delivery nationwide on orders over ৳50,000' },
+    { label: 'Delivery', value: 'Availability and charges depend on destination' },
   ];
 
   return (

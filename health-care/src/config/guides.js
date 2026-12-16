@@ -123,7 +123,7 @@ export const GUIDES = [
         heading: 'What to look for before you buy medical equipment in Bangladesh',
         paragraphs: [
           'Check the product is DGDA registered and CE certified. Verify the supplier holds a physical office in Bangladesh, keeps spare parts, and can service the device locally — imported-only "grey market" equipment leaves hospitals stranded when support is needed.',
-          'For reagents, confirm cold-chain integrity: the batch must have been transported and stored at the manufacturer-specified temperature (usually 2–8°C). For electrical equipment, confirm voltage compatibility (220V/50Hz in Bangladesh), warranty terms (typically 1–3 years) and installation where applicable.',
+          'For each reagent, follow the storage range printed on its manufacturer label and confirm transport handling before ordering. Cold-chain delivery is not currently offered by MediportBD. For electrical equipment, verify voltage, warranty and installation details for the specific model.',
         ],
         bullets: [
           'DGDA registration certificate for every regulated product',
@@ -150,7 +150,7 @@ export const GUIDES = [
       {
         heading: 'Where to buy medical equipment in Bangladesh',
         paragraphs: [
-          'Hospitals, clinics and diagnostic centres in Bangladesh buy from DGDA-registered distributors in Dhaka (Topkhana Road, Nawabpur and Segunbagicha areas host most suppliers). Online suppliers such as MediportBD (Topkhana Road, Dhaka) offer transparent pricing, nationwide delivery and B2B bulk discounts of 8–30% with written quotations on request for institutional buyers.',
+          'Hospitals, clinics and diagnostic centres can compare suppliers, product specifications and written quotations before procurement. MediportBD lists selected products online; availability, delivery terms and institutional pricing depend on the item and order.',
           'For your first order, request a quotation, ask for a product demonstration, verify the DGDA registration number, and start with a small trial order to validate quality and delivery before committing to a bulk contract.',
         ],
       },
@@ -341,7 +341,7 @@ export const GUIDES = [
     title: 'Laboratory Reagents in Bangladesh: HbA1c, CBC & Cold-Chain Buying Guide',
     metaTitle: 'Laboratory Reagents Bangladesh — HbA1c, CBC, Chemistry Kits | MediportBD',
     metaDescription:
-      'Buy laboratory reagents in Bangladesh safely: cold chain requirements, analyzer compatibility (Cobas, ARCHITECT, UniCel), shelf-life rules, price ranges and DGDA-approved suppliers.',
+      'Compare laboratory reagents in Bangladesh. Check product-specific analyzer compatibility, pack size, storage instructions and current pricing before ordering.',
     keywords: [
       'laboratory reagents Bangladesh',
       'HbA1c reagent price BD',
@@ -350,9 +350,9 @@ export const GUIDES = [
       'biochemistry reagent BD',
     ],
     excerpt:
-      'Laboratory reagents in Bangladesh must be cold-chain handled (2–8°C or −20°C), DGDA approved and analyzer-matched. Kits range from ৳3,000–৳150,000 depending on test and volume.',
+      'Reagent storage, regulatory status and analyzer compatibility vary by product. Check the manufacturer information and confirm product-specific details before ordering.',
     quickAnswer:
-      'Laboratory reagents in Bangladesh must be DGDA approved, transported with cold-chain management (2–8°C or −20°C as specified), and matched to your analyzer (Cobas, ARCHITECT, UniCel, Sysmex etc.). HbA1c and CBC kits typically cost ৳3,000–৳150,000 per kit depending on test volume. MediportBD supplies Roche, Siemens and Abbott-compatible reagents in Dhaka with bulk B2B supply contracts; temperature-controlled delivery is not currently offered.',
+      'Reagent storage, regulatory requirements and analyzer compatibility depend on the exact product and its manufacturer documentation. Check the product listing and package insert, and provide your analyzer make/model and reagent code so compatibility can be checked for that item. Cold-chain delivery is not currently offered by MediportBD. Current prices are shown on individual product pages where available; ask for a quotation when a listing has no price.',
     updatedAt: '2026-08-05',
     readMinutes: 6,
     relatedCategories: [
@@ -366,57 +366,47 @@ export const GUIDES = [
     ],
     sections: [
       {
-        heading: 'Why cold chain matters for reagents in Bangladesh',
+        heading: 'Storage and transport requirements vary by reagent',
         paragraphs: [
-          'Most chemistry, immunoassay and hematology reagents degrade above 8°C. In Bangladesh\u2019s climate, a broken cold chain silently invalidates results — the kit may look fine while the assay is compromised. Reputable suppliers ship in insulated packaging with temperature monitoring and refrigerated vehicles for bulk orders.',
-          'Before accepting a reagent delivery, check: (1) the temperature log where provided, (2) remaining shelf life (suppliers should guarantee 6+ months), and (3) batch numbers for traceability.',
+          'Reagents do not all share the same storage range. Some products specify 2–8°C, while others are stored at room temperature or another stated range. Follow the specific manufacturer label and package insert rather than assuming a single storage rule.',
+          'Cold-chain delivery is not currently offered by MediportBD. Before ordering a product that requires temperature-controlled transport, contact the supplier to confirm whether the required handling can be met. Check the product code, lot/batch, expiry, storage instructions and package condition on receipt.',
         ],
       },
       {
         heading: 'Choosing reagents that match your analyzer',
         paragraphs: [
-          'Reagents must match the analyzer platform. The most common platforms in Bangladesh include Roche Cobas, Abbott ARCHITECT, Beckman Coulter UniCel, Sysmex hematology and Mindray systems. Original reagents carry the analyzer brand; compatible (third-party) reagents cost less but must be validated. MediportBD supplies both, with a compatibility check before dispatch.',
+          'Reagent compatibility varies by product, assay and analyzer model. Do not infer compatibility from a broad brand list or from product category. Share the exact reagent code and analyzer make/model, and confirm compatibility from the product documentation or supplier before ordering.',
         ],
       },
       {
         heading: 'Typical reagent price ranges in Bangladesh',
         paragraphs: [
-          'Prices depend on the platform, test menu and pack size — bulk packs cost far less per test.',
+          'Prices depend on product, method, pack size and availability. Use the current product listing or request a written quotation; do not rely on broad price ranges for a specific analyzer or assay.',
         ],
-        table: {
-          caption: 'Indicative reagent kit price ranges in Bangladesh (2026)',
-          headers: ['Test / Kit', 'Typical Kit Price (BDT)', 'Note'],
-          rows: [
-            ['HbA1c (HPLC/immunoassay)', '৳15,000 – ৳120,000', 'Depends on platform and pack size'],
-            ['CBC (3-part / 5-part)', '৳10,000 – ৳80,000', 'Lysers and diluents often separate'],
-            ['Clinical chemistry (lipid, renal, liver)', '৳8,000 – ৳150,000', 'Single or multi-analyte kits'],
-            ['Rapid test kits (TSH, Dengue, HBsAg)', '৳3,000 – ৳25,000', 'Per 25/50/100 test pack'],
-          ],
-        },
       },
       {
         heading: 'Shelf life, storage and audit trails',
         paragraphs: [
-          'Most reagents carry 12–24 months of shelf life from manufacture; suppliers should only deliver stock with 6+ months remaining. Laboratories should keep storage logs at 2–8°C or −20°C, rotate stock by expiry, and retain batch records — this is also what DGDA inspection expects.',
+          'Shelf life and storage requirements vary by SKU and lot. Check the expiry and storage range shown on the manufacturer label, rotate stock by expiry and retain the batch documents supplied with the item. If your facility needs a minimum remaining shelf life, confirm it for the specific lot before ordering.',
         ],
       },
     ],
     faqs: [
       {
         q: 'How do I know my reagent delivery kept the cold chain in Bangladesh?',
-        a: 'Use suppliers who ship with temperature-controlled packaging and monitoring, refrigerated vehicles for bulk orders, and who record transport temperature. Temperature-controlled delivery is not currently offered by MediportBD.',
+        a: 'Follow your laboratory receiving protocol and the manufacturer storage requirements. Ask the supplier what transport conditions were used and check any available records. MediportBD does not currently offer cold-chain delivery.',
       },
       {
         q: 'What is the shelf life of laboratory reagents in Bangladesh?',
-        a: 'Most reagents have 12–24 months of shelf life from the manufacturing date. Reputable suppliers deliver only stock with a minimum of 6 months validity remaining.',
+        a: 'Shelf life varies by product and lot. Check the expiry date on the specific item and ask the supplier to confirm remaining shelf life before ordering if you have a minimum requirement.',
       },
       {
-        q: 'Are compatible (third-party) reagents safe to use on Roche or Abbott analyzers?',
-        a: 'Compatible reagents can be cost-effective and are widely used, but they must be validated for your analyzer and meet DGDA approval. MediportBD supplies both original and compatible reagents and confirms compatibility with your platform before dispatch.',
+        q: 'How should I verify a reagent is compatible with my analyzer?',
+        a: 'Do not assume a third-party reagent is compatible based on a general brand list. Check the exact reagent documentation and analyzer application, and confirm suitability with the manufacturer or supplier and your laboratory validation process before use. MediportBD compatibility must be confirmed for the requested product; we do not claim a general platform list.',
       },
       {
         q: 'How much do HbA1c reagents cost in Bangladesh?',
-        a: 'HbA1c reagent kits in Bangladesh typically cost ৳15,000–৳120,000 depending on the analyzer platform (HPLC vs immunoassay), pack size and whether they are original or compatible reagents.',
+        a: 'HbA1c reagent prices depend on the specific product, method, pack size and analyzer. Check the current catalogue or request a quotation for the exact reagent code and analyzer; not every HbA1c product has a public price listing.',
       },
     ],
   },
@@ -479,7 +469,7 @@ export const GUIDES = [
       {
         heading: 'B2B procurement for hospitals',
         paragraphs: [
-          'Hospitals typically procure through tenders or rate contracts. DGDA-registered distributors like MediportBD provide written quotations, bulk pricing (8–30% off), written quotations on request, installation, staff training and technical support for B2B clients.',
+          'Hospitals typically procure through tenders or rate contracts. Request an itemized quotation and confirm product-specific registration documents, pricing, delivery terms, installation or training availability, and support scope before committing.',
         ],
       },
     ],
@@ -516,9 +506,9 @@ export const GUIDES = [
       'medical device regulation Bangladesh',
     ],
     excerpt:
-      'DGDA registration is the legal approval that allows a medical device to be imported and sold in Bangladesh. Buyers should verify it on every regulated product — it is your legal protection.',
+      'DGDA requirements depend on the product and its regulatory classification. Buyers should verify applicable registration details for the specific product and supplier.',
     quickAnswer:
-      'DGDA (Directorate General of Drug Administration) is Bangladesh\u2019s national regulatory authority for drugs, medical devices and cosmetics. DGDA registration is mandatory for medical devices sold in Bangladesh: it confirms the product was assessed for safety, quality and efficacy before entering the market. Buyers should verify the product registration certificate and buy only from registered importers/distributors such as MediportBD, which maintains DGDA registration for all regulated products it sells.',
+      'The Directorate General of Drug Administration (DGDA) regulates drugs, medical devices and cosmetics in Bangladesh. Registration requirements depend on the product and its classification. Buyers should verify applicable product-specific registration information with the supplier and check current regulatory guidance. Some MediportBD listings include DGDA registration details; status and documents vary by SKU.',
     updatedAt: '2026-08-05',
     readMinutes: 5,
     relatedCategories: [
@@ -534,34 +524,34 @@ export const GUIDES = [
       {
         heading: 'What DGDA registration actually means',
         paragraphs: [
-          'The Directorate General of Drug Administration regulates drugs, medical devices, cosmetics and related products under the Ministry of Health and Family Welfare. DGDA registration means a specific product has been assessed and approved for import and sale in Bangladesh — it is the buyer\u2019s assurance the device meets national safety and quality standards.',
+          'The Directorate General of Drug Administration regulates drugs, medical devices, cosmetics and related products under the Ministry of Health and Family Welfare. Which registration or documentation applies depends on the product classification; verify requirements for the specific item using current official guidance.',
         ],
       },
       {
         heading: 'How buyers can verify DGDA registration',
         paragraphs: [
-          'Ask the supplier for the product\u2019s DGDA registration certificate and cross-check the product name and manufacturer on the certificate. For regulated products (most devices, all reagents and IVDs), the supplier must hold valid registration — if they cannot show it, the product is not legally on the market.',
+          'Ask which registration or supporting document applies to the specific product and request available documentation. Check that the product name, model and manufacturer match. Requirements differ by product type; consult current DGDA guidance where needed.',
         ],
       },
       {
         heading: 'Why DGDA compliance matters for hospitals and clinics',
         paragraphs: [
-          'Beyond legality, DGDA compliance protects patients, ensures batch traceability for reagents, and keeps your institution clear of import/regulatory penalties. Post-market surveillance and adverse event reporting are part of the importer\u2019s obligations — a compliant distributor keeps these records for you.',
+          'For procurement, keep the product-specific registration documents and manufacturer information with your order records where applicable. Follow your organization’s regulatory, receiving and quality procedures.',
         ],
       },
     ],
     faqs: [
       {
         q: 'Is DGDA registration required for all medical equipment in Bangladesh?',
-        a: 'DGDA registration is required for regulated medical devices, reagents and IVDs sold in Bangladesh. Suppliers must maintain valid registration for every regulated product they import and distribute.',
+        a: 'Requirements depend on product classification. Check current DGDA guidance and request the applicable registration information for the exact product.',
       },
       {
         q: 'How can I verify a product is DGDA registered?',
-        a: 'Request the product\u2019s DGDA registration certificate from the supplier and confirm the product name and manufacturer match. MediportBD provides DGDA certificates for all regulated products on request.',
+        a: 'Ask the supplier which registration or documentation applies and request available documents for the specific SKU. Verify that the name, model and manufacturer match the product.',
       },
       {
         q: 'Does MediportBD sell DGDA-registered products only?',
-        a: 'Yes. MediportBD maintains DGDA registration for all regulated products and provides certificates on request. Products are also CE certified where applicable.',
+        a: 'Some regulated products listed by MediportBD include DGDA registration details. Status and documentation vary by SKU; contact us with the product code to ask what is available.',
       },
     ],
   },
@@ -669,7 +659,7 @@ export const GUIDES = [
       },
       {
         q: 'Can I get a B2B discount on ECG machines for my clinic?',
-        a: 'Yes. MediportBD offers 8–30% bulk discounts and written quotations on request for B2B clients buying ECG machines and other diagnostic equipment for hospitals and clinics.',
+        a: 'Institutional pricing and quotations depend on the product and quantity. Selected reagent products may have 8–22% offers where eligible; these offers do not apply sitewide.',
       },
     ],
   },
@@ -758,7 +748,7 @@ export const GUIDES = [
       {
         heading: 'Buying BP monitors in bulk for clinics',
         paragraphs: [
-          'Clinics and health programmes buy BP monitors in dozens. B2B buyers should request validated-model pricing, calibration documentation and a replacement warranty. MediportBD offers 8–30% bulk discounts with payment terms for institutions.',
+          'Clinics and health programmes may purchase BP monitors in volume. Buyers should confirm model, specifications, warranty and delivery terms for the selected item. Institutional pricing and account terms are confirmed per quotation.',
         ],
       },
     ],
@@ -777,7 +767,7 @@ export const GUIDES = [
       },
       {
         q: 'Do you offer bulk pricing on BP monitors for clinics?',
-        a: 'Yes. MediportBD offers 8–30% bulk discounts on BP monitors and other diagnostic devices for clinics, hospitals and health programmes, with written quotations on request for B2B clients.',
+        a: 'Request a quotation with the selected model and quantity. Pricing and any account terms are confirmed for that order; reagent promotions do not apply to BP monitors unless a specific offer says so.',
       },
     ],
   },
@@ -787,7 +777,7 @@ export const GUIDES = [
     title: 'HbA1c Reagent Comparison Bangladesh: HPLC vs Immunoassay (2026)',
     metaTitle: 'HbA1c Reagent Comparison Bangladesh — HPLC vs Immunoassay 2026 | MediportBD',
     metaDescription:
-      'Compare HbA1c reagent options in Bangladesh: HPLC vs immunoassay, original vs compatible reagents, analyzer platforms, 2026 kit prices and the best choice for your lab.',
+      'Compare HbA1c testing methods for Bangladesh labs. Review method, analyzer, product documentation and storage requirements before selecting a reagent.',
     keywords: [
       'HbA1c reagent Bangladesh',
       'HbA1c kit price BD',
@@ -796,9 +786,9 @@ export const GUIDES = [
       'diabetes testing Bangladesh',
     ],
     excerpt:
-      'HbA1c reagents in Bangladesh cost ৳15,000–৳120,000 per kit. HPLC platforms (like Bio-Rad) are the gold standard; immunoassay reagents (Roche, Abbott-compatible) cost less per test on open analyzers.',
+      'HbA1c method and reagent selection depend on the laboratory workflow, instrument and assay. Confirm product-specific compatibility and pricing before ordering.',
     quickAnswer:
-      'For HbA1c testing in Bangladesh, HPLC platforms (e.g., Bio-Rad D-10 style systems) are the gold standard with ৳15,000–৳120,000 kit prices, while immunoassay reagents on open analyzers (Roche Cobas, Abbott ARCHITECT compatible) typically cost ৳15,000–৳80,000 per kit with lower per-test cost at volume. Choose HPLC for high-throughput dedicated HbA1c testing and immunoassay for labs already running an open chemistry platform. MediportBD supplies both original and validated compatible HbA1c reagents in Dhaka with delivery and B2B supply contracts.',
+      'Choosing an HbA1c method depends on the laboratory workflow, instrument and assay requirements. Confirm the method, analyzer compatibility, pack size, storage and current price from the specific product documentation and a written supplier quotation. Do not assume compatibility based only on analyzer brand.',
     updatedAt: '2026-08-05',
     readMinutes: 6,
     relatedCategories: [
@@ -824,7 +814,7 @@ export const GUIDES = [
             ['Accuracy standard', 'NGSP/IFCC gold standard', 'Calibrated to NGSP — good'],
             ['Dedicated analyzer needed?', 'Yes', 'No — runs on open platforms'],
             ['Haemoglobin variant detection', 'Yes (built-in flagging)', 'Limited / method dependent'],
-            ['Typical kit price (BDT)', '৳30,000 – ৳120,000', '৳15,000 – ৳80,000'],
+            ['Product pricing', 'Confirm for the specific model and kit', 'Confirm for the specific model and kit'],
             ['Best for', 'High-volume diabetes labs', 'Small–medium labs with open analyzers'],
           ],
         },
@@ -832,28 +822,19 @@ export const GUIDES = [
       {
         heading: 'Original vs compatible HbA1c reagents',
         paragraphs: [
-          'Original reagents come from the analyzer manufacturer and are guaranteed validated for that platform. Compatible reagents are third-party kits validated for common platforms (Roche Cobas, Abbott ARCHITECT, Beckman UniCel) — they typically cost 15–30% less and are widely used in Bangladesh labs. Whichever you choose, the reagent must be DGDA approved and cold-chain delivered.',
+          'Reagents may be original to an analyzer manufacturer or supplied as a compatible product, but compatibility is product- and model-specific and must be documented. Review the current product insert and confirm suitability with the supplier and your laboratory before use. Storage and regulatory requirements also vary by product; follow the product label and applicable requirements.',
         ],
       },
       {
-        heading: '2026 HbA1c reagent price ranges in Bangladesh',
+        heading: 'Confirm the HbA1c reagent price for your system',
         paragraphs: [
-          'Kit prices depend on the platform, pack size and whether the reagent is original or compatible. The table below is indicative for the Bangladesh market in 2026 — request a written quotation for your platform and volume.',
+          'Price and availability depend on the exact reagent, assay, pack size and analyzer. Use the current catalogue listing where available, or request a written quotation for the reagent code and quantity you need.',
         ],
-        table: {
-          caption: 'Indicative HbA1c reagent pricing in Bangladesh (2026)',
-          headers: ['Reagent type', 'Typical Kit Price (BDT)', 'Typical pack'],
-          rows: [
-            ['Original (HPLC platform)', '৳30,000 – ৳120,000', '100–500 tests'],
-            ['Original (immunoassay)', '৳20,000 – ৳80,000', '100–400 tests'],
-            ['Compatible (open chemistry)', '৳15,000 – ৳60,000', '100–300 tests'],
-          ],
-        },
       },
       {
         heading: 'Verdict: which HbA1c reagent should you choose?',
         paragraphs: [
-          'If you run a dedicated diabetes or high-volume testing lab, invest in an HPLC system with original reagents — the accuracy and variant flagging justify the cost. If you already run an open chemistry analyzer, validated compatible immunoassay reagents give the best cost per test. In both cases, buy only DGDA-approved reagents with documented cold-chain handling.',
+          'Choose a method based on your laboratory workflow and verified instrument/application requirements. Before ordering, confirm the reagent code, method, analyzer compatibility, storage and required documentation for the specific product with its manufacturer or supplier.',
         ],
       },
     ],
@@ -864,15 +845,15 @@ export const GUIDES = [
       },
       {
         q: 'How much do HbA1c reagents cost in Bangladesh?',
-        a: 'HbA1c reagent kits in Bangladesh cost ৳15,000–৳120,000 depending on the platform (HPLC vs immunoassay), pack size and whether the reagent is original or compatible. Compatible reagents are typically 15–30% cheaper than original.',
+        a: 'HbA1c reagent prices depend on the product, method, pack size and analyzer. Check the current catalogue or request a quotation for the exact reagent code; not every HbA1c product has a public price listing.',
       },
       {
         q: 'Are compatible HbA1c reagents safe to use in Bangladesh labs?',
-        a: 'Yes — when they are DGDA approved and validated for your analyzer platform. MediportBD confirms platform compatibility before dispatch and supplies both original and compatible options with delivery.',
+        a: 'Compatibility must be confirmed for the exact reagent and analyzer model from product documentation and the supplier. Do not rely on a general compatibility list or assume any third-party product is suitable.',
       },
       {
         q: 'Do you supply HbA1c reagents in bulk to diabetes centres?',
-        a: 'Yes. MediportBD offers bulk B2B pricing and regular supply contracts for HbA1c reagents to diabetes centres, diagnostic labs and hospitals across Bangladesh.',
+        a: 'You can ask for current availability and a quotation for the exact product and quantity. Supply schedules, delivery handling and any account terms must be confirmed for your order.',
       },
     ],
   },
@@ -970,7 +951,7 @@ export const GUIDES = [
       'clinic supply contract',
     ],
     excerpt:
-      'Hospitals in Bangladesh typically save 8–30% on medical equipment through B2B procurement: written quotations, bulk pricing, written quotations on request and supply contracts beat retail buying.',
+      'Institutional procurement can use written quotations to compare product specifications, quantities, delivery terms and account pricing. Discounts and payment terms vary by product and approved account.',
     quickAnswer:
       'B2B medical procurement in Bangladesh works through written quotations, volume pricing on request, with written quotations and supply contracts. Hospitals should verify DGDA registration on every product, demand installation and staff training, and lock in spare-part and AMC commitments. MediportBD provides hospitals, clinics and diagnostic centres an account contact, priority processing and custom quotations across diagnostic equipment, surgical instruments and laboratory reagents.',
     updatedAt: '2026-08-05',
@@ -989,7 +970,7 @@ export const GUIDES = [
       {
         heading: 'How institutional pricing works in Bangladesh',
         paragraphs: [
-          'B2B buyers in Bangladesh typically receive 8–30% off listed prices depending on order value and contract terms. Institutional pricing usually includes: written quotations, account management, priority processing, installation on equipment, and written quotations on request for registered institutions. Retail pricing rarely includes these — that is the core value of B2B procurement.',
+          'B2B pricing and service terms vary by product and approved account. Selected reagent products may have 8–22% offers where eligible; this is not a general discount on medical equipment. Confirm quotation details, delivery and any service inclusions in writing.',
         ],
       },
       {
@@ -1015,7 +996,7 @@ export const GUIDES = [
     faqs: [
       {
         q: 'How much can hospitals save with B2B medical procurement in Bangladesh?',
-        a: 'Hospitals and clinics typically save 8–30% on medical equipment through B2B pricing, plus gain payment terms, priority processing, installation and account management that retail buyers do not receive.',
+        a: 'Hospitals and clinics can request a quotation for specified products and quantities. Pricing, payment terms and any installation or account support are confirmed for the individual order or approved account.',
       },
       {
         q: 'What documents do I need for B2B medical procurement in Bangladesh?',
@@ -1027,7 +1008,7 @@ export const GUIDES = [
       },
       {
         q: 'What are the payment terms for B2B buyers in Bangladesh?',
-        a: 'Registered B2B institutions receive written quotations on request depending on the agreement, with bulk discounts of 8–30% applied to orders.',
+        a: 'Registered B2B institutions can request a written quotation. Discounts are product-specific; selected reagent offers may range from 8–22% where eligible. Other prices and terms are confirmed per account/order.',
       },
     ],
   },
@@ -1064,40 +1045,40 @@ export const GUIDES = [
       {
         heading: 'Why cold chain breaks silently in Bangladesh',
         paragraphs: [
-          'Most reagent damage happens during transit, not storage: vehicles without refrigeration, long customs holds and uninsulated packaging. The reagent looks normal but the assay chemistry has degraded — the risk is not a failed test you notice, but a wrong result you trust. In Bangladesh\u2019s heat, even a few unrefrigerated hours can exceed the 8°C limit.',
+          'Temperature requirements vary by product and are stated by the manufacturer. A product requiring refrigerated or frozen storage can be affected by handling outside its specified range. Follow the individual package insert and your laboratory receiving protocol; do not assume every reagent has the same limit.',
         ],
       },
       {
         heading: 'Temperature requirements by reagent type',
         paragraphs: [
-          'Check the manufacturer\u2019s stated storage temperature on the kit label — it is always the legal requirement. The most common bands are 2–8°C (refrigerated, most chemistry and immunoassay reagents) and −20°C (frozen, some enzymes and controls). Some dry reagents are stable at 15–25°C, but any kit marked "store at 2–8°C" must be transported cold.',
+          'Check the manufacturer\u2019s stated storage temperature on the kit label and insert. Catalogue examples include products stored at 2–8°C and others at room temperature (15–25°C); requirements are SKU-specific. Any product marked for temperature-controlled transport requires an appropriate delivery arrangement.',
         ],
       },
       {
         heading: 'Acceptance checklist for every reagent delivery',
         paragraphs: [
-          'On receipt, check: (1) packaging — insulated box, gel packs or data logger present, (2) temperature record where supplied, (3) remaining shelf life — at least 6 months, (4) batch numbers match the packing list, and (5) seals intact. Photograph any doubt and report it immediately. Good suppliers replace compromised stock without argument.',
+          'On receipt, check the product code, lot/batch, expiry, package condition and manufacturer storage instructions against your order documents. Ask about temperature records if they apply to the product. If an item appears damaged or its handling history is unclear, follow your laboratory receiving procedure and contact the supplier.',
         ],
         bullets: [
-          'Insulated packaging and temperature monitoring in transit',
-          'Remaining shelf life of 6+ months on receipt',
-          'Batch numbers matching packing list for traceability',
-          'Immediate rejection and replacement of compromised stock',
+          'Manufacturer storage and transport conditions for the specific product',
+          'Expiry date and remaining shelf life for the delivered lot',
+          'Lot/batch details matching the order documents',
+          'Package condition and follow-up process for any discrepancy',
         ],
       },
     ],
     faqs: [
       {
         q: 'What temperature must reagents be kept at in Bangladesh?',
-        a: 'Most chemistry and immunoassay reagents must be kept at 2–8°C; some enzymes and controls require −20°C. Always follow the manufacturer\u2019s stated storage temperature on the kit label.',
+        a: 'Storage requirements vary by product. Follow the manufacturer\u2019s stated storage temperature on the kit label and package insert.',
       },
       {
         q: 'How do I know my reagent delivery kept the cold chain?',
-        a: 'Check the packaging (insulated box with temperature monitoring), request the transit temperature record, verify remaining shelf life and inspect seals. Temperature-controlled delivery is not currently offered by MediportBD.',
+        a: 'Check the product label, package condition, lot/expiry and any handling records available for the shipment. MediportBD does not currently offer cold-chain delivery.',
       },
       {
         q: 'What happens if a reagent delivery is compromised?',
-        a: 'Reject or quarantine the shipment immediately and notify the supplier. Reputable suppliers replace compromised stock — never use reagents of doubtful temperature history.',
+        a: 'Follow your laboratory receiving procedure, keep the item separate if its condition or handling is uncertain, and contact the supplier before use.',
       },
       {
         q: 'Do you deliver frozen (−20°C) reagents in Bangladesh?',

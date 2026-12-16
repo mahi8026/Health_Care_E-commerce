@@ -15,20 +15,20 @@ const ISO_CERT = process.env.NEXT_PUBLIC_ISO_CERT_NUMBER || '';
 export const metadata = {
   title: 'About MediportBD — Medical Equipment Supplier',
   description:
-    'MediportBD supplies diagnostic, laboratory and hospital equipment to labs, clinics and hospitals in Bangladesh. Products from DGDA-registered importers and manufacturers.',
+    'MediportBD supplies diagnostic, laboratory and hospital products in Bangladesh. Product-specific regulatory and certification information varies by item.',
   keywords: 'about MediportBD, medical equipment supplier Dhaka, Mediport Bangladesh Ltd, medical equipment company BD',
   alternates: { canonical: `${SITE_CONFIG.url}/about` },
   openGraph: {
     title: 'About MediportBD — Medical Equipment Supplier',
     description:
-      'MediportBD supplies diagnostic, laboratory and hospital equipment to labs, clinics and hospitals in Bangladesh. Products from DGDA-registered importers and manufacturers.',
+      'MediportBD supplies diagnostic, laboratory and hospital products in Bangladesh. Regulatory and certification details vary by product.',
     url: `${SITE_CONFIG.url}/about`,
     images: [{ url: `https://www.mediportbd.com/og-default.png`, width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'About MediportBD — Medical Equipment Supplier in Dhaka',
-    description: 'MediportBD supplies diagnostic, laboratory and hospital equipment to labs, clinics and hospitals in Bangladesh. Products from DGDA-registered importers and manufacturers.',
+    description: 'MediportBD supplies diagnostic, laboratory and hospital products in Bangladesh. Regulatory and certification details vary by product.',
   },
 };
 
@@ -36,21 +36,21 @@ const STATS = [
   { value: '600+', label: 'Products in catalogue' },
   { value: '40+', label: 'Global brands supplied' },
   { value: '21', label: 'Product categories' },
-  { value: 'DGDA', label: 'Registered importer' },
+  { value: 'Product-specific', label: 'Registration information' },
 ];
 
 const VALUES = [
   {
-    title: 'Regulatory integrity first',
-    desc: 'Every regulated product we sell is DGDA registered. Certificates are available to any customer on request — no exceptions.',
+    title: 'Product-specific regulatory information',
+    desc: 'Some regulated products have DGDA registration details. Check the listing or contact us about the specific SKU.',
   },
   {
-    title: 'Genuine products only',
-    desc: 'We supply through manufacturer-authorised channels, which means authentic devices with real warranties and local service.',
+    title: 'Product information',
+    desc: 'Brand, specifications, warranty and supporting documents vary by item. Review the listing and confirm details before ordering.',
   },
   {
-    title: 'Service after the sale',
-    desc: 'Staff training on equipment, technical support, and AMC options keep your equipment running.',
+    title: 'Product support',
+    desc: 'Ask about technical support, training or service options for the specific equipment you are considering.',
   },
   {
     title: 'Written B2B quotations',
@@ -60,14 +60,14 @@ const VALUES = [
 
 const CREDENTIALS = [
   {
-    title: 'DGDA Registered',
+    title: 'DGDA registration information',
     detail: REGISTRATION_NUMBER || 'Available on request',
-    note: 'Directorate General of Drug Administration, Bangladesh — all regulated products carry DGDA registration.',
+    note: 'Some regulated products have DGDA registration details. Verify registration information for the exact product.',
   },
   {
-    title: 'ISO 13485-Certified Manufacturers',
+    title: 'ISO 13485 information',
     detail: ISO_CERT || 'Available on request',
-    note: 'We supply products from manufacturers holding ISO 13485 quality-management certification for medical devices. Certificate references are available to institutional buyers.',
+    note: 'ISO 13485 certification applies to a manufacturer and its stated scope. Check current product/manufacturer documents where available.',
   },
   {
     title: 'Trade License',
@@ -153,10 +153,9 @@ export default function AboutPage() {
           <p className="text-sm md:text-[15px] leading-relaxed text-[var(--color-text-primary)] mb-4">
             MediportBD was founded in 2020 to close a gap Bangladesh hospitals and clinics
             face every day: sourcing genuine, properly registered medical equipment without
-            the risk of grey-market imports. From our office at Azad Tower, Topkhana Road —
-            beside BMA Bhaban, Dhaka — we manage the entire chain: DGDA-registered imports,
-            cold-chain reagent handling, warehousing, delivery, installation and after-sales
-            service.
+            the risk of unclear product sourcing. From our office in Dhaka, we help customers
+            browse medical equipment, reagents and clinical supplies. Product registration,
+            storage, delivery and service details vary by item and are confirmed for each order.
           </p>
           <p className="text-sm md:text-[15px] leading-relaxed text-[var(--color-text-primary)] mb-4">
             We are neither a marketplace nor an aggregator. We are the supplier — we hold

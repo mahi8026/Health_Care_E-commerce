@@ -18,39 +18,37 @@ const DGDA_CATEGORIES = [
     icon: <FaShieldAlt className="text-2xl" />,
     title: 'Medical Devices',
     description:
-      'All medical devices sold on MediportBD are registered with DGDA under the Medical Device and Cosmetics Act. We maintain up-to-date registration certificates for every product.',
+      'Some regulated medical devices listed on MediportBD include DGDA registration information. Status and documents vary by product; check the listing or ask about a specific item.',
     color: 'bg-blue-50 text-blue-600',
   },
   {
     icon: <FaFlask className="text-2xl" />,
     title: 'Reagents & Diagnostics',
     description:
-      'In-vitro diagnostic reagents are regulated under DGDA guidelines. Our reagent catalogue is fully compliant with import and distribution requirements.',
+      'Regulatory and storage requirements for in-vitro diagnostic reagents vary by product. Review the product information and manufacturer documentation for the specific item.',
     color: 'bg-[var(--color-status-success-tint)] text-[var(--color-status-success)]',
   },
   {
     icon: <FaStethoscope className="text-2xl" />,
     title: 'Surgical Instruments',
     description:
-      'Surgical instruments are sourced from DGDA-approved manufacturers and importers. Each batch is verified before listing on our platform.',
+      'Manufacturer, material and regulatory details vary by instrument. Review the specific product listing and ask our team about available documents.',
     color: 'bg-purple-50 text-purple-600',
   },
   {
     icon: <FaFileAlt className="text-2xl" />,
     title: 'Import Documentation',
     description:
-      'We maintain complete import documentation including DGDA import permits, certificates of conformity, and manufacturer authorisation letters.',
+      'Documentation availability varies by product and supplier. Contact us with the product name or SKU to ask which documents are available.',
     color: 'bg-orange-50 text-orange-600',
   },
 ];
 
 const COMPLIANCE_POINTS = [
-  'All products carry valid DGDA registration numbers',
-  'Cold-chain products handled under WHO-GMP guidelines',
-  'Batch traceability maintained for all regulated items',
-  'Regular audits conducted by DGDA-certified inspectors',
-  'Post-market surveillance reports filed as required',
-  'Adverse event reporting system in place',
+  'DGDA registration details are product-specific; check the relevant listing or ask about the item',
+  'Storage and handling requirements vary by product and follow manufacturer instructions',
+  'Product and lot documentation availability varies by item',
+  'Ask our team which documents are available for the specific product',
 ];
 
 export default function AboutPage() {
@@ -81,7 +79,9 @@ export default function AboutPage() {
               The Directorate General of Drug Administration (DGDA) is the national regulatory authority of Bangladesh responsible for regulating drugs, medical devices, cosmetics, and related products. It operates under the Ministry of Health and Family Welfare.
             </p>
             <p className="text-[var(--color-text-secondary)] leading-relaxed mb-6">
-              DGDA ensures that all medical products available in Bangladesh are safe, effective, and of acceptable quality. As a licensed distributor, MediportBD is required to maintain DGDA registration for all regulated products we sell.
+              Regulatory requirements depend on the product and its classification. Some products
+              listed by MediportBD have DGDA registration details; check the specific item or ask us
+              about its available documentation.
             </p>
             <a
               href="https://www.dgda.gov.bd"

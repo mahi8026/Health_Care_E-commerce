@@ -54,11 +54,11 @@ const FAQ_SECTIONS = [
     items: [
       {
         q: 'How long does delivery take?',
-        a: 'Standard delivery within Dhaka takes 1–2 business days. Chittagong and Sylhet take 2–3 business days. For other districts, allow 3–5 business days. Cold-chain items are dispatched same day if ordered before 12 PM.',
+        a: 'Delivery estimates depend on the product, destination and courier service. Check the estimate at checkout or confirm timing with our team before ordering.',
       },
       {
         q: 'Is free delivery available?',
-        a: 'Yes — free delivery on all orders over ৳50,000 within Dhaka, Chittagong, and Sylhet. Orders below this threshold have a flat delivery fee based on your location.',
+        a: 'Delivery availability and charges depend on your order and destination. Any applicable delivery offer is shown at checkout or confirmed in your quotation.',
       },
       {
         q: 'How do I track my order?',
@@ -73,7 +73,7 @@ const FAQ_SECTIONS = [
     items: [
       {
         q: 'Are all products DGDA registered?',
-        a: 'Yes. Every product listed on MediportBD carries a valid DGDA registration number. You can view the registration details on each product page or contact our regulatory team for documentation.',
+        a: 'Registration requirements and status vary by product. Check the product listing or contact us with the product name/SKU to ask about available registration information.',
       },
       {
         q: 'Can I request a product not listed on the site?',
@@ -81,7 +81,7 @@ const FAQ_SECTIONS = [
       },
       {
         q: 'How are temperature-sensitive reagents handled?',
-        a: 'Cold-chain products are stored in our temperature-controlled warehouse and dispatched in validated cold boxes with ice packs. Delivery is door-to-door with chain-of-custody documentation.',
+        a: 'Cold-chain delivery is not currently offered. Check the product storage requirements and contact us before ordering any item that requires temperature-controlled transport.',
       },
     ],
   },
@@ -100,7 +100,7 @@ const FAQ_SECTIONS = [
       },
       {
         q: 'Do you offer credit terms for institutions?',
-        a: 'Registered hospitals, clinics, and diagnostic centres can apply for 30-day credit terms through the B2B portal. Approval is subject to a brief verification process.',
+        a: 'Payment terms may be considered for approved institutional accounts. Any available terms are confirmed individually and in writing.',
       },
     ],
   },

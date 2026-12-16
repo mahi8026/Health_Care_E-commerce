@@ -5,13 +5,6 @@ import Link from 'next/link';
 
 const ARTICLES = [
   {
-    date: 'June 2026',
-    title: 'MediportBD expands cold-chain delivery network',
-    tag: 'Operations',
-    excerpt:
-      'We have added two new temperature-controlled delivery routes, cutting cold-chain transit times for diagnostic reagents across Dhaka, Chittagong, and Sylhet.',
-  },
-  {
     date: 'April 2026',
     title: 'New range of surgical instruments now available',
     tag: 'Products',
@@ -30,7 +23,7 @@ const ARTICLES = [
     title: 'MediportBD introduces dedicated reagent store',
     tag: 'Products',
     excerpt:
-      'Our new reagent store brings lab reagents, consumables, and diagnostic kits together in one place with cold-chain delivery and batch documentation.',
+      'Our reagent store brings selected lab reagents and diagnostic products together. Check each listing for product-specific pack, storage and pricing details.',
   },
   {
     date: 'October 2025',

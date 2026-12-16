@@ -109,7 +109,7 @@ export const TOPICAL_CLUSTERS = [
     title: 'Laboratory Equipment & Reagents in Bangladesh',
     metaTitle: 'Laboratory Equipment & Reagents in Bangladesh | MediportBD',
     metaDescription:
-      'Laboratory equipment and reagents in Bangladesh — hematology analyzers, microscopes, autoclaves, reagents and rapid test kits with prices, cold-chain delivery and B2B pricing from MediportBD.',
+      'Laboratory equipment and reagents in Bangladesh — hematology analyzers, microscopes, autoclaves, reagents and rapid test kits. Product details, storage instructions and prices vary by listing.',
     keywords: [
       'laboratory equipment Bangladesh',
       'laboratory reagents Bangladesh',
@@ -119,8 +119,8 @@ export const TOPICAL_CLUSTERS = [
       'cold chain reagent delivery Bangladesh',
     ],
     intro: [
-      'From hematology analyzers and microscopes to reagents and rapid test kits, MediportBD equips laboratories across Bangladesh with everything needed for accurate diagnostics. We supply equipment from STEL, Bio-Max, THERMA and other leading brands, plus reagents with full cold-chain delivery.',
-      'B2B clients enjoy bulk pricing, regular supply contracts and scheduled delivery for their laboratory reagent and consumable needs. Equipment calibration, installation and AMC service available.',
+      'Browse laboratory equipment, reagents and rapid test products listed by MediportBD. Product brands, specifications, storage and pricing vary by item; check the product listing and manufacturer information.',
+      'Institutional buyers can ask for quotations on eligible products. Delivery, installation and service arrangements depend on the product and destination and must be confirmed for the order. Cold-chain delivery is not currently offered.',
     ],
     landingSlugs: [
       'microscope-price-bangladesh',
@@ -179,8 +179,8 @@ export const TOPICAL_CLUSTERS = [
       'diabetes care products Bangladesh',
     ],
     intro: [
-      'MediportBD supplies everything needed for diabetes management in Bangladesh — blood glucose meters, test strips, lancets and lancing devices from Accu-Chek, Omnitest, Yuwell and PCL Care. All products are DGDA registered with proper storage to ensure accuracy.',
-      'Stock your pharmacy, clinic or diabetes care centre with our bulk supply options, or buy for home use with free delivery in Dhaka and fast courier service nationwide.',
+      'Browse blood glucose meters, test strips, lancets and related diabetes-care products from brands listed in the catalogue. Registration information, compatibility and storage instructions vary by product; check the item details before ordering.',
+      'Stock your pharmacy, clinic or diabetes care centre with our bulk supply options, or buy for home use. Delivery availability and charges depend on the destination.',
     ],
     landingSlugs: ['glucose-meter-price-bangladesh'],
     guideSlugs: ['hba1c-reagent-comparison-bangladesh'],

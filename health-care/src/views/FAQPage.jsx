@@ -52,7 +52,7 @@ const FAQ_CATEGORIES = [
       },
       {
         question: 'What about cold chain delivery for reagents?',
-        answer: 'All temperature-sensitive reagents are shipped with proper cold chain packaging (ice packs, insulated boxes) to maintain 2-8°C throughout transit. Door-to-door cold chain delivery available.'
+        answer: 'Cold-chain delivery is not currently offered. Contact us before ordering temperature-sensitive reagents; storage requirements and available handling depend on the product and destination.'
       }
     ]
   },
@@ -62,7 +62,7 @@ const FAQ_CATEGORIES = [
     faqs: [
       {
         question: 'Are all products DGDA registered?',
-        answer: 'All regulated products we sell carry DGDA registration, and registration documents are available on request. Unregulated accessories are clearly labelled on the product page.'
+        answer: 'Registration requirements and status vary by product. Check the specific listing or contact us with the product name/SKU to ask about available registration information.'
       },
       {
         question: 'Do you have stock available?',
@@ -114,7 +114,7 @@ const FAQ_CATEGORIES = [
     faqs: [
       {
         question: 'Do you offer bulk discounts?',
-        answer: 'Yes! B2B institutions get 8-30% discount based on order value. Register as B2B customer to see discounted pricing automatically.'
+        answer: 'Some selected reagent brands and products may have 8-22% discounts where eligible. Check the listing or ask us to confirm the offer for a specific SKU. Other B2B pricing is confirmed per order.'
       },
       {
         question: 'What are your B2B credit terms?',

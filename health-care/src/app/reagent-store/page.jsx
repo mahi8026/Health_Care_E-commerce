@@ -32,28 +32,24 @@ const REAGENT_FAQS = [
     a: 'Cold chain delivery is not currently offered. Contact our team before ordering temperature-sensitive reagents so we can discuss suitable storage and handling for your site.',
   },
   {
-    q: 'Which laboratory analyzer brands are your reagents compatible with?',
-    a: 'We supply reagents compatible with Roche Cobas, Abbott ARCHITECT, Beckman Coulter UniCel, Sysmex and Mindray analyzers — both original and validated compatible reagents with compatibility confirmed before dispatch.',
+    q: 'Can you confirm whether a reagent is compatible with my analyzer?',
+    a: 'Compatibility varies by product, analyzer model and assay. Send us the exact product or reagent code and your analyzer make/model; compatibility needs to be confirmed for that specific request before ordering.',
   },
   {
-    q: 'How much do HbA1c reagent kits cost in Bangladesh?',
-    a: 'HbA1c reagent kits in Bangladesh typically cost ৳15,000–৳120,000 depending on the analyzer platform (HPLC vs immunoassay), pack size and whether they are original or compatible reagents.',
+    q: 'How do I check a reagent price?',
+    a: 'Some catalogue products show a current listed price; other products are quote-only. Check the product page or send the product name/code and quantity to us for current pricing.',
   },
   {
-    q: 'What is the shelf life of laboratory reagents in Bangladesh?',
-    a: 'Most reagents carry 12–24 months shelf life from manufacture. MediportBD supplies only stock with a minimum of 6 months validity remaining and provides batch traceability documents.',
+    q: 'How do I check a reagent’s expiry and storage requirements?',
+    a: 'Expiry and storage requirements vary by product and lot. Review the product listing and manufacturer label, and ask us to confirm lot-specific details before ordering if you have a minimum remaining shelf-life requirement.',
   },
   {
-    q: 'Can hospitals get bulk pricing on laboratory reagents?',
-    a: 'Yes. MediportBD offers B2B standing-order contracts for hospitals and reference labs. Volume pricing, payment terms and delivery schedules are agreed per contract and confirmed in writing.',
+    q: 'Are discounts available on laboratory reagents?',
+    a: 'Selected reagent brands and products may have discounts ranging from 8% to 22%. Eligibility and current prices vary by product; check the listing or ask us to confirm the offer. This is not a sitewide discount.',
   },
   {
-    q: 'How do I confirm a reagent is compatible with my analyzer?',
-    a: 'Give the supplier the analyzer make, model and software version you run. A written quotation should state, for each line, whether the reagent is the original brand or a validated compatible product, so compatibility is documented before you order.',
-  },
-  {
-    q: 'What documentation should arrive with a reagent order?',
-    a: 'Institutional buyers normally require DGDA registration documentation for regulated IVDs, a lot or batch certificate (certificate of analysis) for each delivery, and a written quotation stating quantities, pricing and terms.',
+    q: 'What product documents are available?',
+    a: 'Available documentation varies by product and supplier. Ask us which documents can be provided for the specific product before placing your order.',
   },
 ];
 
@@ -92,13 +88,12 @@ export default function ReagentStore() {
               About Laboratory Reagents in Bangladesh
             </p>
             <p className="text-xs sm:text-sm leading-relaxed text-[var(--color-text-secondary)]">
-              Laboratory reagents in Bangladesh must be DGDA approved and handled at the temperature the
-              manufacturer specifies (commonly 2–8°C, or −20°C for frozen assays).
-              HbA1c and CBC kits typically cost ৳3,000–৳150,000 depending on analyzer platform and pack size.
-              MediportBD supplies Roche, Siemens and Abbott-compatible reagents in Dhaka with batch
-              traceability and B2B supply contracts quoted in writing. Cold chain delivery is not
-              currently offered — confirm storage and handling requirements with us before ordering
-              temperature-sensitive items.
+              Browse selected laboratory reagents and diagnostic products, including listings from Human
+              Diagnostics, GPL, Abbott, Acon and Excel. Pack sizes, storage instructions, certifications
+              and prices vary by product; check the individual listing and manufacturer information.
+              Analyzer compatibility must be confirmed for the exact reagent and analyzer model.
+              Cold-chain delivery is not currently offered, so contact us before ordering products that
+              require temperature-controlled transport.
             </p>
             <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-xs">
               <Link href="/topics/laboratory-equipment-reagents" className="text-[var(--color-brand-teal)] hover:underline">
@@ -123,11 +118,9 @@ export default function ReagentStore() {
                 Match the reagent to your analyzer
               </h2>
               <p className="text-xs sm:text-sm leading-relaxed text-[var(--color-text-secondary)]">
-                Reagent systems are platform-specific: a kit validated for one analyzer family will not
-                run on another. Before ordering, give the supplier the analyzer make, model and software
-                version your laboratory uses, and ask for compatibility to be confirmed in writing with
-                the quotation. Original and validated compatible reagents both exist — the quotation
-                should say which one is being supplied for each line.
+                Reagent compatibility depends on the product, assay and analyzer model. Share the exact
+                reagent code and analyzer details and ask us to confirm compatibility for that specific
+                item before ordering. Do not assume a product is compatible based only on brand or category.
               </p>
             </div>
             <div>
@@ -135,12 +128,11 @@ export default function ReagentStore() {
                 Check every delivery before it reaches the bench
               </h2>
               <p className="text-xs sm:text-sm leading-relaxed text-[var(--color-text-secondary)]">
-                Verify four things on receipt and photograph any discrepancy: the lot or batch number
-                against the packing list, the remaining shelf life (aim for six months or more), the
-                storage instruction printed on the kit label, and the physical condition of the pack.
-                Reject or quarantine anything of doubtful temperature history — a compromised kit that
-                is used produces a wrong result you will trust, which is worse than a failed test you
-                notice.
+                Check the product/code, lot or batch number, expiry, storage instruction and package
+                condition against your order documents and laboratory receiving process. Remaining
+                shelf life varies by product and lot; contact us before ordering if your facility has a
+                minimum requirement. Follow your lab&apos;s procedure if a product arrives damaged or its
+                storage history is uncertain.
               </p>
             </div>
             <div>
@@ -160,11 +152,9 @@ export default function ReagentStore() {
                 Documentation institutional buyers expect
               </h2>
               <p className="text-xs sm:text-sm leading-relaxed text-[var(--color-text-secondary)]">
-                Hospital and tender procurement usually asks for DGDA registration documentation for
-                regulated IVDs, a certificate of analysis or lot certificate per batch, and a written
-                quotation with quantities, pricing and delivery schedule. Request all of it with the
-                quotation rather than after the order. Cold chain delivery is not currently offered, so
-                confirm storage and handling requirements with our team before ordering
+                Documents available depend on the product and supplier. Before ordering, ask which
+                product-specific documents can be provided and have any agreed documents listed in the
+                quotation. Cold-chain delivery is not currently offered; contact us before ordering
                 temperature-sensitive items.
               </p>
             </div>
@@ -176,9 +166,14 @@ export default function ReagentStore() {
             <Link href="/guides/cold-chain-reagent-delivery-bangladesh" className="text-[var(--color-brand-teal)] hover:underline">
               Reagent delivery checks labs should make →
             </Link>
-            <Link href="/quotes/request?source=reagent_store" className="font-semibold text-[var(--color-brand-teal)] hover:underline">
-              Request a written quotation →
-            </Link>
+            <a
+              href="https://wa.me/8801646886795?text=Hello%20MediportBD%2C%20please%20quote%20these%20reagents%3A%20%5Bproduct%20code%20and%20quantity%5D"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[var(--color-brand-teal)] hover:underline"
+            >
+              Ask about a reagent quotation on WhatsApp →
+            </a>
           </div>
         </div>
       </section>

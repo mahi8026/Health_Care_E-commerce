@@ -9,8 +9,8 @@ import FAQSchema from './FAQSchema';
 
 export const B2B_FAQS = [
   {
-    question: "What B2B discounts does MediportBD offer for bulk medical equipment orders?",
-    answer: "B2B and volume pricing is available on request for hospitals, clinics and diagnostic centres in Bangladesh. Contact our B2B team for a written quotation."
+    question: "What B2B discounts does MediportBD offer?",
+    answer: "Selected reagent brands and products may have discounts ranging from 8% to 22%. Eligibility and current prices vary by product; check the product listing or ask us for a quotation. Other B2B pricing is confirmed per order."
   },
   {
     question: "Does MediportBD offer credit terms for B2B medical equipment purchases?",
@@ -22,15 +22,15 @@ export const B2B_FAQS = [
   },
   {
     question: "How do hospitals request a B2B quote from MediportBD?",
-    answer: "Hospitals can request a B2B quotation by visiting www.mediportbd.com/b2b and filling the quote request form. We will reply with a written quotation."
+    answer: "Use the B2B page to prepare and send an enquiry through WhatsApp, including the products, quantities and delivery district. This is an enquiry, not a formal quotation submission. Registered customers can submit formal quote requests through the account portal."
   },
   {
     question: "Does MediportBD supply laboratory reagents in bulk for diagnostic centers?",
-    answer: "Yes, MediportBD supplies laboratory reagents in bulk. We offer HbA1c, CBC, biochemistry, immunoassay and coagulation reagents from Roche, Abbott and Siemens. Storage and delivery requirements are confirmed in your quotation."
+    answer: "The catalogue includes selected laboratory reagents from brands such as Human Diagnostics, GPL, Abbott and Acon. For quantities, current availability and product details, send us the product links or codes and request a quotation."
   },
   {
-    question: "What is the minimum order value for B2B pricing at MediportBD?",
-    answer: "The minimum order value for B2B pricing is ৳100,000 (8% discount). Higher volume orders receive progressive discounts: ৳3 lakh (15% discount), ৳5 lakh (20% discount), ৳10 lakh+ (25-30% discount). Contact us for enterprise-level pricing above ৳50 lakh."
+    question: "Is there a minimum order value for B2B pricing?",
+    answer: "Minimum order values and eligible products can vary. Share your requested products and quantities so we can confirm current pricing and any applicable terms in writing."
   },
   {
     question: "Does MediportBD provide free installation for hospital equipment in Bangladesh?",

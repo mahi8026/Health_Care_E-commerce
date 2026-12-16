@@ -288,25 +288,25 @@ export default function B2BRegisterPage() {
             B2B Registration
           </h1>
           <p className="text-[var(--color-text-secondary)]">
-            Join our wholesale program for exclusive discounts and benefits
+            Apply for a B2B account. Product eligibility and account terms are reviewed individually.
           </p>
         </div>
 
         {/* Benefits Banner */}
         <div className="bg-gradient-to-r from-brand-teal to-[var(--color-brand-teal-hover)] rounded-xl p-5 mb-6 text-white">
-          <h3 className="text-xl font-semibold mb-4">B2B Benefits:</h3>
+          <h3 className="text-xl font-semibold mb-4">B2B account information</h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
-              <div className="text-2xl font-semibold">8-30%</div>
-              <div className="text-white/90 text-sm">Category Discounts</div>
+              <div className="text-2xl font-semibold">8–22%</div>
+              <div className="text-white/90 text-sm">Selected reagent product offers; eligibility varies</div>
             </div>
             <div>
-              <div className="text-2xl font-semibold">Bulk</div>
-              <div className="text-white/90 text-sm">Order Support</div>
+              <div className="text-2xl font-semibold">By request</div>
+              <div className="text-white/90 text-sm">Quotes for eligible products and quantities</div>
             </div>
             <div>
-              <div className="text-2xl font-semibold">Free</div>
-              <div className="text-white/90 text-sm">Installation & Training</div>
+              <div className="text-2xl font-semibold">Per account</div>
+              <div className="text-white/90 text-sm">Payment and delivery terms confirmed individually</div>
             </div>
           </div>
         </div>

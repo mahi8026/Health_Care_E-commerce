@@ -247,10 +247,10 @@ const [reagents, setReagents] = useState([]);
             <div className="flex items-center justify-between flex-wrap gap-3">
               <div>
                 <h1 className="text-xl md:text-2xl font-semibold text-text-primary mb-1">
-                  Laboratory Reagents
+                  Laboratory Reagents &amp; Diagnostic Kits in Bangladesh
                 </h1>
                 <p className="text-xs text-[var(--color-text-secondary)]">
-                  Premium reagents and diagnostic kits with temperature-controlled delivery
+                  Browse product-specific pack, storage and pricing details. Cold-chain delivery is not currently offered.
                 </p>
               </div>
               

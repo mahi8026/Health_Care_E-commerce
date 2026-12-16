@@ -14,7 +14,7 @@ export const CATEGORY_GEO = {
     faqs: [
       {
         q: 'What is the price range for diagnostic equipment in Bangladesh?',
-        a: 'Diagnostic equipment in Bangladesh ranges from ৳800 for basic devices like thermometers and pulse oximeters to ৳45,000–৳250,000 for ECG machines and ৳8,00,000+ for ultrasound systems. MediportBD offers DGDA-registered diagnostic equipment across all price ranges with B2B bulk pricing available.',
+        a: 'Diagnostic equipment prices and registration details vary by model. Check the specific listing or ask us about the exact SKU; institutional pricing is confirmed by quotation.',
       },
       {
         q: 'Is DGDA registration required to buy diagnostic equipment in Bangladesh?',
@@ -26,7 +26,7 @@ export const CATEGORY_GEO = {
       },
       {
         q: 'Which diagnostic equipment brands are available in Bangladesh?',
-        a: 'MediportBD stocks Rossmax, Omron, Microlife, Beurer and Yuwell diagnostic devices — BP monitors, thermometers, pulse oximeters, weighing scales and fetal dopplers — all DGDA registered with genuine warranties.',
+        a: 'MediportBD lists diagnostic devices from brands such as Rossmax, Omron, Microlife, Beurer and Yuwell. Registration information and warranty terms vary by product; check the listing for the exact model.',
       },
     ],
   },
@@ -40,7 +40,7 @@ export const CATEGORY_GEO = {
       },
       {
         q: 'Are surgical instruments in Bangladesh autoclave compatible?',
-        a: 'Yes. Surgical instruments sold in Bangladesh are made from medical-grade stainless steel (SS304 or SS316) and are fully autoclavable at 134°C for sterilisation.',
+        a: 'Autoclave compatibility depends on the instrument material and manufacturer instructions. Check the product specifications and care instructions before sterilising.',
       },
       {
         q: 'Can I order custom surgical instrument sets in Bangladesh?',
@@ -50,23 +50,23 @@ export const CATEGORY_GEO = {
   },
   'laboratory-reagents': {
     quickAnswer:
-      'Laboratory reagents in Bangladesh must be DGDA approved. HbA1c and CBC kits typically cost ৳3,000–৳150,000 depending on analyzer platform and pack size. MediportBD supplies Roche, Siemens and Abbott-compatible reagents in Dhaka with B2B supply contracts.',
+      'Laboratory reagent storage, regulatory status and analyzer compatibility vary by product. Check the listing and manufacturer documentation for the specific item. MediportBD carries selected reagent products; current availability and pricing are shown where available or confirmed by quotation.',
     faqs: [
       {
         q: 'How do I ensure reagent cold chain in Bangladesh?',
-        a: 'Use suppliers who ship temperature-sensitive reagents in monitored, insulated packaging with refrigerated transport for bulk orders.',
+        a: 'Follow the storage and transport conditions on the specific product label. MediportBD does not currently offer cold-chain delivery; contact us before ordering a temperature-sensitive item.',
       },
       {
         q: 'Which analyzer brands do you supply reagents for?',
-        a: 'MediportBD supplies reagents for Roche Cobas, Abbott ARCHITECT, Beckman Coulter UniCel, Sysmex and Mindray analyzers — both original and validated compatible reagents, with compatibility confirmed before dispatch.',
+        a: 'Reagent compatibility varies by product, assay and analyzer model. Share the exact product code and analyzer details so compatibility can be checked for that specific item before ordering; do not assume broad brand compatibility.',
       },
       {
         q: 'What is the shelf life of laboratory reagents in Bangladesh?',
-        a: 'Most reagents have 12–24 months shelf life from manufacturing. MediportBD supplies only stock with a minimum of 6 months validity remaining.',
+        a: 'Shelf life varies by product and lot. Check the product details and ask us to confirm the lot expiry before ordering if you have a minimum remaining shelf-life requirement.',
       },
       {
         q: 'How much do HbA1c reagents cost in Bangladesh?',
-        a: 'HbA1c reagent kits in Bangladesh typically cost ৳15,000–৳120,000 depending on the analyzer platform, pack size and whether they are original or compatible reagents.',
+        a: 'Price depends on the exact HbA1c product, analyzer, assay and pack size. Check the catalogue or request a quotation for the reagent code you need.',
       },
     ],
   },
@@ -90,11 +90,11 @@ export const CATEGORY_GEO = {
   },
   'hospital-machines': {
     quickAnswer:
-      'Hospital machines in Bangladesh range from ৳2,500 nebulizers to ৳30,00,000+ ICU ventilators. Multiparameter patient monitors cost ৳85,000–৳600,000. Every regulated machine must carry DGDA registration. MediportBD supplies hospital machines in Dhaka, with B2B and volume pricing on request; installation and AMC options are confirmed in your quotation.',
+      'Hospital machine prices, specifications and registration information vary by model. Check current product listings and ask for a quotation. Confirm installation or service options for the specific machine.',
     faqs: [
       {
         q: 'How much does a patient monitor cost in Bangladesh?',
-        a: 'Multiparameter patient monitors in Bangladesh typically cost ৳85,000–৳600,000 depending on parameters, display and brand. Units sourced from CE-marked, DGDA-registered product lines include installation and staff training.',
+        a: 'Patient monitor prices and features vary by model and configuration. Check the product listing and request a quotation; installation or training availability must be confirmed for the specific order.',
       },
       {
         q: 'Are ventilators available for hospitals in Bangladesh?',
@@ -148,7 +148,7 @@ export const CATEGORY_GEO = {
   },
   'diabetes-care': {
     quickAnswer:
-      'Diabetes care products in Bangladesh — glucose meters (৳800–৳5,000) and test strips (৳700–৳2,000 per pack) — from Accu-Chek, Omnitest, Yuwell and PCL Care. All are DGDA registered. MediportBD supplies diabetes care products in Dhaka with same-day delivery and bulk B2B pricing.',
+      'Browse diabetes-care products such as glucose meters and test strips from brands listed in the MediportBD catalogue. Price, registration information and meter compatibility vary by item; check the listing for current details.',
     faqs: [
       {
         q: 'How much does a glucose meter cost in Bangladesh?',
@@ -194,7 +194,7 @@ export const CATEGORY_GEO = {
   },
   'iv-and-infusion-therapy': {
     quickAnswer:
-      'IV and infusion therapy supplies in Bangladesh — IV cannulas (৳60–৳300 per unit) and infusion sets — from Vasofix, JMS and Romsons, all DGDA registered. MediportBD supplies IV therapy consumables in Dhaka with bulk hospital pricing.',
+      'Browse IV and infusion therapy supplies listed by MediportBD, including IV cannulas, infusion sets and related products from brands such as Vasofix, JMS and Romsons. Specifications and current prices vary by item.',
     faqs: [
       {
         q: 'How much do IV cannulas cost in Bangladesh?',
@@ -202,7 +202,7 @@ export const CATEGORY_GEO = {
       },
       {
         q: 'Which IV therapy brands are available in Bangladesh?',
-        a: 'MediportBD supplies IV cannulas, infusion sets, scalp vein sets and central venous catheters from Vasofix, JMS and Romsons, all DGDA registered.',
+        a: 'MediportBD lists IV cannulas, infusion sets and related products from brands such as Vasofix, JMS and Romsons. Product specifications and registration information vary by item; check the exact listing.',
       },
     ],
   },
@@ -244,7 +244,7 @@ export const CATEGORY_GEO = {
     faqs: [
       {
         q: 'What ophthalmology equipment is available in Bangladesh?',
-        a: 'MediportBD supplies ophthalmoscopes, retinoscopes, otoscopes and hearing amplifiers from Heine and Beurer, all genuine and DGDA registered.',
+        a: 'MediportBD lists ophthalmoscopes, retinoscopes, otoscopes and hearing amplifiers from brands including Heine and Beurer. Product details and registration information vary by item.',
       },
       {
         q: 'Do you supply ENT equipment for clinics in Bangladesh?',
@@ -272,7 +272,7 @@ export const CATEGORY_GEO = {
     faqs: [
       {
         q: 'What medical consumables does MediportBD supply in Bangladesh?',
-        a: 'MediportBD supplies spinal needles, catheters, urinary bags, stop cocks, HME filters and adult diapers from Romsons and B.Braun, all DGDA registered.',
+        a: 'MediportBD lists spinal needles, catheters, urinary bags, stop cocks, HME filters and adult diapers. Specifications, sterility and regulatory information vary by product; check the individual listing.',
       },
       {
         q: 'Can I get bulk pricing on medical consumables?',
@@ -286,7 +286,7 @@ export const CATEGORY_GEO = {
     faqs: [
       {
         q: 'What wound care products are available in Bangladesh?',
-        a: 'MediportBD supplies ostomy bags, colostomy sets, wound dressings, surgical tapes and drain kits from ConvaTec, B.Braun and JMS, all DGDA registered.',
+        a: 'MediportBD lists ostomy bags, colostomy sets, wound dressings, surgical tapes and drain kits from brands including ConvaTec, B. Braun and JMS. Check each listing for product-specific details.',
       },
       {
         q: 'Do you supply wound care products in bulk to hospitals?',
@@ -312,13 +312,13 @@ export const CATEGORY_GEO = {
       },
       {
         q: 'Are medical devices in Bangladesh DGDA registered?',
-        a: 'Yes. Medical devices sold in Bangladesh must be DGDA registered. All devices supplied by MediportBD carry valid DGDA registration, with certificates available on request.',
+        a: 'Some regulated products listed by MediportBD include DGDA registration details. Registration status and documentation vary by SKU; contact us with the product code to ask what is available.',
       },
     ],
   },
   'mobility-aids': {
     quickAnswer:
-      'Mobility aids in Bangladesh — wheelchairs (৳8,000–৳60,000), walkers and crutches — from quality DGDA-registered brands. MediportBD supplies mobility aids in Dhaka with free delivery over ৳50,000 and B2B pricing for hospitals and rehabilitation centres.',
+      'Browse mobility aids listed by MediportBD, including wheelchairs, walkers and crutches. Product details, registration information, prices and delivery terms vary by item and destination.',
     faqs: [
       {
         q: 'How much does a wheelchair cost in Bangladesh?',
@@ -330,17 +330,17 @@ export const CATEGORY_GEO = {
       },
       {
         q: 'What mobility aid brands are available in Bangladesh?',
-        a: 'MediportBD supplies wheelchairs, walkers, crutches and mobility equipment from quality DGDA-registered brands with genuine warranties.',
+        a: 'MediportBD lists wheelchairs, walkers, crutches and mobility equipment. Check the product page for manufacturer, warranty and registration details for the specific item.',
       },
     ],
   },
   'diagnostic-devices': {
     quickAnswer:
-      'Diagnostic devices in Bangladesh — blood glucose meters and patient monitoring devices — from Accu-Chek and other leading brands, all DGDA registered. MediportBD supplies diagnostic devices in Dhaka with same-day delivery and bulk clinic pricing.',
+      'Browse blood glucose meters and monitoring devices listed by MediportBD. Registration status, model compatibility, pricing and delivery timing vary by product and destination.',
     faqs: [
       {
         q: 'What diagnostic devices are available in Bangladesh?',
-        a: 'MediportBD supplies blood glucose meters, monitoring devices and related diagnostics from Accu-Chek and other leading brands, all DGDA registered.',
+        a: 'MediportBD lists blood glucose meters and related diagnostic devices. Check the specific product page for brand, model, compatibility and registration details.',
       },
       {
         q: 'Do you offer bulk pricing on diagnostic devices for clinics?',
@@ -348,7 +348,7 @@ export const CATEGORY_GEO = {
       },
       {
         q: 'Are glucose meters and test strips DGDA registered?',
-        a: 'Yes. All glucose meters and test strips supplied by MediportBD are DGDA registered and compliant with Bangladesh medical device regulations.',
+        a: 'Registration details vary by product. Check the specific meter or strip listing and confirm the strips are compatible with your meter model.',
       },
     ],
   },
