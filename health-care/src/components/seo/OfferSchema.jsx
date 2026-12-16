@@ -10,9 +10,17 @@
 
 import { escapeJsonLd } from '@/utils/helpers';
 import getSiteUrl from '@/utils/siteUrl';
+import { toPositivePrice } from '@/utils/offerPricing';
 
 export default function OfferSchema({ product, offer }) {
   if (!product || !offer) return null;
+
+  // Quote-only products must not emit a zero-price Offer.
+  const offerPrice =
+    toPositivePrice(offer.discountedPrice) ??
+    toPositivePrice(offer.price) ??
+    toPositivePrice(product.price);
+  if (offerPrice === null) return null;
 
   const baseUrl = getSiteUrl();
   const productUrl = `${baseUrl}/products/${product.slug || product._id}`;
@@ -40,7 +48,7 @@ export default function OfferSchema({ product, offer }) {
       '@type': 'Offer',
       url: productUrl,
       priceCurrency: 'BDT',
-      price: (offer.discountedPrice || offer.price || product.price).toString(),
+      price: offerPrice.toString(),
       priceValidUntil: defaultValidUntil,
       availability: product.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
       itemCondition: 'https://schema.org/NewCondition',
@@ -53,10 +61,12 @@ export default function OfferSchema({ product, offer }) {
   };
 
   // Add price specification for showing discount
-  if (offer.originalPrice && offer.discountedPrice && offer.originalPrice > offer.discountedPrice) {
+  const originalPrice = toPositivePrice(offer.originalPrice);
+  const discountedPrice = toPositivePrice(offer.discountedPrice);
+  if (originalPrice !== null && discountedPrice !== null && originalPrice > discountedPrice) {
     schema.offers.priceSpecification = {
       '@type': 'UnitPriceSpecification',
-      price: offer.discountedPrice.toString(),
+      price: discountedPrice.toString(),
       priceCurrency: 'BDT',
       valueAddedTaxIncluded: false
     };
@@ -82,13 +92,22 @@ export default function OfferSchema({ product, offer }) {
  * Use when product has multiple pricing options (e.g., different sizes, bulk pricing)
  */
 export function AggregateOfferSchema({ product, offers }) {
-  if (!product || !offers || offers.length === 0) return null;
+  if (!product || !Array.isArray(offers)) return null;
+
+  const pricedOffers = offers
+    .map((offer) => {
+      if (!offer) return null;
+      const price = toPositivePrice(offer.discountedPrice) ?? toPositivePrice(offer.price);
+      return price === null ? null : { ...offer, price };
+    })
+    .filter(Boolean);
+  if (pricedOffers.length === 0) return null;
 
   const baseUrl = getSiteUrl();
   const productUrl = `${baseUrl}/products/${product.slug || product._id}`;
 
-  // Find lowest and highest prices
-  const prices = offers.map(o => o.price || o.discountedPrice || 0);
+  // Find lowest and highest positive prices
+  const prices = pricedOffers.map(o => o.price);
   const lowPrice = Math.min(...prices);
   const highPrice = Math.max(...prices);
 
@@ -104,10 +123,10 @@ export function AggregateOfferSchema({ product, offers }) {
       priceCurrency: 'BDT',
       lowPrice: lowPrice.toString(),
       highPrice: highPrice.toString(),
-      offerCount: offers.length.toString(),
-      offers: offers.map(offer => ({
+      offerCount: pricedOffers.length.toString(),
+      offers: pricedOffers.map(offer => ({
         '@type': 'Offer',
-        price: (offer.price || offer.discountedPrice).toString(),
+        price: offer.price.toString(),
         priceCurrency: 'BDT',
         availability: offer.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
         seller: {
@@ -162,10 +181,10 @@ export function hasActiveDiscount(product) {
 export function generateOfferFromProduct(product) {
   if (!product) return null;
 
-  const originalPrice = product.originalPrice || product.mrp || product.price;
-  const discountedPrice = product.sellingPrice || product.discountedPrice || product.price;
+  const originalPrice = toPositivePrice(product.originalPrice || product.mrp || product.price);
+  const discountedPrice = toPositivePrice(product.sellingPrice || product.discountedPrice || product.price);
   
-  if (!originalPrice || !discountedPrice) return null;
+  if (originalPrice === null || discountedPrice === null) return null;
 
   // Only return offer if there's an actual discount
   if (originalPrice <= discountedPrice) return null;

@@ -33,6 +33,18 @@ function formatBdt(amount) {
   return `${Number(amount || 0).toFixed(2)} BDT`;
 }
 
+/**
+ * Only strictly positive finite prices are publishable in the merchant feed.
+ * Quote-only products carry price 0/empty and must be omitted entirely rather
+ * than submitted with a misleading 0 BDT price.
+ */
+function toPositivePrice(value) {
+  const numeric = typeof value === 'number'
+    ? value
+    : (typeof value === 'string' && value.trim() !== '') ? parseFloat(value) : NaN;
+  return Number.isFinite(numeric) && numeric > 0 ? numeric : null;
+}
+
 function googleAvailability(product) {
   return Number(product.stock || 0) > 0 ? 'in stock' : 'out of stock';
 }
@@ -43,6 +55,14 @@ function validGtin(product) {
 }
 
 function buildProductXml(product, baseUrl) {
+  if (!product) {
+    return '';
+  }
+  const price = toPositivePrice(product.price);
+  if (price === null) {
+    return '';
+  }
+
   const slug = product.slug || product._id;
   const images = Array.isArray(product.images) ? product.images : [];
   const primaryImage = images.find((img) => img && img.isPrimary) || images[0];
@@ -59,7 +79,7 @@ function buildProductXml(product, baseUrl) {
     lines.push(`<g:image_link>${escapeXml(primaryImage.url)}</g:image_link>`);
   }
   lines.push(`<g:availability>${googleAvailability(product)}</g:availability>`);
-  lines.push(`<g:price>${formatBdt(product.price)}</g:price>`);
+  lines.push(`<g:price>${formatBdt(price)}</g:price>`);
   lines.push('<g:condition>new</g:condition>');
   lines.push(`<g:brand>${escapeXml(brandName)}</g:brand>`);
   if (gtin) {
@@ -75,6 +95,9 @@ function buildProductXml(product, baseUrl) {
 
 function buildGoogleFeedXml(products, baseUrl) {
   const url = String(baseUrl || 'https://www.mediportbd.com').replace(/\/+$/, '');
+  const items = (Array.isArray(products) ? products : [])
+    .map((product) => buildProductXml(product, url))
+    .filter(Boolean);
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">',
@@ -82,7 +105,7 @@ function buildGoogleFeedXml(products, baseUrl) {
     '<title>MediportBD</title>',
     `<link>${escapeXml(url)}</link>`,
     '<description>Medical equipment, surgical instruments, laboratory reagents, and hospital supplies in Bangladesh.</description>',
-    ...products.map((product) => buildProductXml(product, url)),
+    ...items,
     '</channel>',
     '</rss>',
   ].join('\n');
@@ -95,6 +118,7 @@ module.exports = {
   formatBdt,
   googleAvailability,
   validGtin,
+  toPositivePrice,
   buildProductXml,
   buildGoogleFeedXml,
 };

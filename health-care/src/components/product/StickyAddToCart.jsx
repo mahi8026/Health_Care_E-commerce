@@ -5,6 +5,8 @@ import Image from 'next/image';
 import { FaShoppingCart, FaMinus, FaPlus, FaTimes } from 'react-icons/fa';
 import { useCart } from '@/context/CartContext';
 import WhatsAppOrderButton from './WhatsAppOrderButton';
+import QuoteCtaLink from '@/components/conversion/QuoteCtaLink';
+import { toPositivePrice } from '@/utils/offerPricing';
 
 /**
  * Sticky Add to Cart Bar
@@ -94,6 +96,8 @@ export default function StickyAddToCart({ product, scrollThreshold = 600 }) {
       ? product.activeFlashDeal.finalPrice
       : null;
   const productForCart = flashDealPrice ? { ...product, price: flashDealPrice } : product;
+  const effectivePrice = toPositivePrice(productForCart?.price);
+  const unpriced = effectivePrice === null;
 
   const handleAddToCart = async () => {
     setAdding(true);
@@ -158,14 +162,14 @@ export default function StickyAddToCart({ product, scrollThreshold = 600 }) {
         {/* Price */}
         <div className="flex-shrink-0 text-right">
           <div className="text-xl font-bold text-[var(--color-brand-navy)]">
-            {product.price > 0 ? `৳${product.price.toLocaleString()}` : 'Contact for Price'}
+            {unpriced ? 'Price on request' : `৳${effectivePrice.toLocaleString()}`}
           </div>
-          {flashDealPrice && product.price > flashDealPrice ? (
+          {flashDealPrice && Number(product.price) > flashDealPrice ? (
             <div className="text-xs text-orange-600 font-semibold">
               Flash Deal ৳{flashDealPrice.toLocaleString()}
             </div>
           ) : (
-            product.oldPrice > 0 && product.oldPrice > product.price && (
+            !unpriced && product.oldPrice > 0 && product.oldPrice > product.price && (
               <div className="text-xs text-gray-400 line-through">
                 ৳{product.oldPrice.toLocaleString()}
               </div>
@@ -173,8 +177,8 @@ export default function StickyAddToCart({ product, scrollThreshold = 600 }) {
           )}
         </div>
 
-        {/* Quantity — only when in stock */}
-        {inStock && (
+        {/* Quantity — only when in stock and priced */}
+        {inStock && !unpriced && (
           <div className="flex items-center border border-gray-300 rounded-lg overflow-hidden flex-shrink-0">
             <button
               onClick={() => setQuantity(q => Math.max(1, q - 1))}
@@ -198,8 +202,17 @@ export default function StickyAddToCart({ product, scrollThreshold = 600 }) {
           </div>
         )}
 
-        {/* Add to Cart / Out of Stock */}
-        {inStock ? (
+        {/* Unpriced items: explicit quote CTA instead of Add to Cart */}
+        {unpriced ? (
+          <QuoteCtaLink
+            href={`/quotes/request?source=product&product=${product._id || product.id}&qty=${quantity}`}
+            source="product"
+            pageType="product"
+            className="bg-brand-teal hover:bg-[var(--color-brand-teal-hover)] text-white px-5 whitespace-nowrap flex-shrink-0"
+          >
+            Request a Quote
+          </QuoteCtaLink>
+        ) : inStock ? (
           <button
             onClick={handleAddToCart}
             disabled={adding}
@@ -223,12 +236,14 @@ export default function StickyAddToCart({ product, scrollThreshold = 600 }) {
           </div>
         )}
 
-        {/* Order via WhatsApp — compact, right beside Add to Cart */}
-        <WhatsAppOrderButton
-          product={productForCart}
-          quantity={quantity}
-          variant="compact"
-        />
+        {/* Order via WhatsApp — priced products only; quote-only uses the quote CTA */}
+        {!unpriced && (
+          <WhatsAppOrderButton
+            product={productForCart}
+            quantity={quantity}
+            variant="compact"
+          />
+        )}
 
         {/* Dismiss button */}
         <button
