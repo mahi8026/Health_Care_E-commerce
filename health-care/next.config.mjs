@@ -188,6 +188,14 @@ const nextConfig = {
       // different canonical. These redirects are NOT needed for pages that exist —
       // the root fix is to add https://www.mediportbd.com as the GSC property
       // (or verify www in the existing property) so validation runs against www.
+      // Duplicate Accu-Chek Active test-strip listing consolidated into the
+      // canonical 50-strip product (the generic listing is inactive in the DB).
+      {
+        source: '/products/accu-chek-active-blood-glucose-test-strips',
+        destination: '/products/accu-chek-active-test-strips-50pc',
+        permanent: true,
+        statusCode: 301,
+      },
       // ── End legacy redirects ─────────────────────────────────────────────
       ...categoryRedirects.map(({ name, slug }) => ({
         source: '/products',

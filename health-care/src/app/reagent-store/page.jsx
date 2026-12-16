@@ -160,6 +160,9 @@ export default function ReagentStore() {
             </div>
           </div>
           <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 text-xs">
+            <Link href="/guides/lab-reagent-price-guide-bangladesh" className="text-[var(--color-brand-teal)] hover:underline">
+              Lab reagent buying guide: Human Diagnostics &amp; GPL prices →
+            </Link>
             <Link href="/guides/laboratory-reagent-procurement-cost-bangladesh" className="text-[var(--color-brand-teal)] hover:underline">
               Reagent procurement &amp; per-test cost guide →
             </Link>
