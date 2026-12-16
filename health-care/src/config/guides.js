@@ -1,3 +1,5 @@
+import { ADDITIONAL_GUIDES } from './guidesAdditional.js';
+
 /**
  * MediportBD — Guide & Comparison Content Registry
  *
@@ -1245,6 +1247,10 @@ export const GUIDES = [
     ],
   },
 ];
+
+// Approved December 2026 buying guides (kept in a separate module to keep
+// this registry readable).
+GUIDES.push(...ADDITIONAL_GUIDES);
 
 /**
  * Guides that live under /compare (type === 'compare')
