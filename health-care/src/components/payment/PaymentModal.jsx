@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Modal from '@/components/ui/Modal';
 import BankTransferForm from './BankTransferForm';
 import B2BCreditForm from './B2BCreditForm';
@@ -13,11 +13,18 @@ export default function PaymentModal({
   onClose, 
   amount, 
   orderId, 
-  selectedMethod = 'bank',
+  selectedMethod = 'bank_transfer',
   onSuccess,
   onError 
 }) {
   const [currentMethod, setCurrentMethod] = useState(selectedMethod);
+
+  // Re-sync on reopen so a method picked in checkout (bank_transfer /
+  // b2b_credit / cod) is the form shown immediately, never the previous one.
+  useEffect(() => {
+    const syncMethod = () => setCurrentMethod(selectedMethod);
+    if (isOpen) syncMethod();
+  }, [isOpen, selectedMethod]);
 
   const handleSuccess = (response) => {
     onSuccess && onSuccess(response);
@@ -140,7 +147,7 @@ export default function PaymentModal({
           </div>
         );
 
-      case 'bank':
+      case 'bank_transfer':
         return (
           <BankTransferForm
             amount={amount}
@@ -150,7 +157,6 @@ export default function PaymentModal({
           />
         );
 
-      case 'credit':
       case 'b2b_credit':
         return (
           <B2BCreditForm
@@ -199,7 +205,7 @@ export default function PaymentModal({
     }
   };
 
-  const methodInfo = PAYMENT_METHODS[currentMethod] || PAYMENT_METHODS.bank;
+  const methodInfo = PAYMENT_METHODS[currentMethod] || PAYMENT_METHODS.bank_transfer;
 
   return (
     <Modal isOpen={isOpen} onClose={onClose} title="Complete Payment">
