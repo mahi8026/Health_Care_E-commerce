@@ -42,27 +42,27 @@ export default function FAQSchema({ faqs }) {
 export const COMMON_PRODUCT_FAQS = [
   {
     question: 'Is this product DGDA registered?',
-    answer: 'Yes, all our products are DGDA (Directorate General of Drug Administration) registered and comply with Bangladesh medical equipment regulations.'
+    answer: 'Registration status and documentation vary by product. Check the listing or ask us to confirm the DGDA registration or documents available for this SKU before ordering.'
   },
   {
     question: 'What is the warranty period?',
-    answer: 'We provide manufacturer warranty ranging from 1 to 3 years depending on the product. Extended warranty options are available for most equipment.'
+    answer: 'Warranty coverage varies by product. Check the listing or ask us to confirm the warranty terms for this SKU before ordering.'
   },
   {
     question: 'Do you provide installation and training?',
-    answer: 'Yes — installation and staff training depend on the equipment and location; we will confirm what is available in your quotation.'
+    answer: 'Installation and staff training depend on the equipment and location. Tell us what you need when you request a quotation, and we will confirm what is available for that item.'
   },
   {
     question: 'What is the delivery time?',
-    answer: 'Delivery within Dhaka takes 1-2 business days. For other regions in Bangladesh, it takes 3-5 business days. Express delivery options are available.'
+    answer: 'Delivery availability, charges and timing depend on the product, order and destination. Confirm the delivery terms at checkout or in your quotation before ordering.'
   },
   {
     question: 'Do you offer EMI or payment plans?',
-    answer: 'Yes, we offer flexible EMI options for B2B customers and payment plans for purchases above ৳50,000. Contact our sales team for details.'
+    answer: 'Payment terms are not automatic. Any eligible payment or account terms are reviewed and confirmed in writing for the specific order.'
   },
   {
     question: 'Is technical support available after purchase?',
-    answer: 'Yes, we provide technical support for the equipment we supply (Sat–Thu, 9am–6pm). Our trained engineers handle on-site service and remote troubleshooting, with AMC options for institutional clients.'
+    answer: 'Technical support and service options depend on the product and supplier. Ask us about installation, training, spare parts or AMC availability for the specific item before ordering.'
   }
 ];
 
@@ -73,15 +73,15 @@ export const CATEGORY_FAQS = {
   'diagnostic-equipment': [
     {
       question: 'What diagnostic equipment do you supply?',
-      answer: 'We supply ECG machines, ultrasound machines, X-ray systems, CT scanners, patient monitors, and other diagnostic equipment from leading brands like GE, Siemens, Philips, and Mindray.'
+      answer: 'The catalogue includes selected diagnostic equipment such as ECG machines, ultrasound systems, patient monitors and other devices. Check current listings or ask our team about the specific model you need.'
     },
     {
       question: 'Do you service existing equipment?',
-      answer: 'Yes, we provide annual maintenance contracts (AMC) and on-demand repair services for all diagnostic equipment, regardless of where it was purchased.'
+      answer: 'AMC and repair options depend on the equipment make/model and service availability. Ask us to confirm what support is available for your specific device before ordering.'
     },
     {
       question: 'Are spare parts available?',
-      answer: 'Yes, we maintain stock of genuine spare parts for all equipment we sell and provide spare parts for other brands on order basis.'
+      answer: 'Spare-part availability varies by brand and model. Share the equipment model and required part so we can check availability and lead time before you order.'
     }
   ],
   'laboratory-reagents': [
@@ -101,15 +101,15 @@ export const CATEGORY_FAQS = {
   'surgical-instruments': [
     {
       question: 'Are the surgical instruments autoclavable?',
-      answer: 'Yes, all our surgical instruments are made from medical-grade stainless steel and are fully autoclavable at 134°C for sterilization.'
+      answer: 'Material, finish and sterilisation instructions vary by instrument. Check the product listing and manufacturer instructions, and confirm autoclave suitability for the specific item before use.'
     },
     {
       question: 'Do you supply custom surgical instrument sets?',
-      answer: 'Yes, we can prepare custom surgical sets based on your hospital or clinic requirements. Contact our sales team with your instrument list.'
+      answer: 'Share your instrument list and quantities with our team; we can check availability and confirm whether the required items or set can be supplied.'
     },
     {
       question: 'What material are the instruments made of?',
-      answer: 'Our instruments are made from German or Japanese surgical-grade stainless steel (SS 304 or SS 316) with lifetime rust-free guarantee.'
+      answer: 'Instrument material and grade vary by product. Check the listed specifications or ask us to confirm the exact material for the SKU.'
     }
   ]
 };

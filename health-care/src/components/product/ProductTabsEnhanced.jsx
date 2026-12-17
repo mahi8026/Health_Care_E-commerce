@@ -125,8 +125,8 @@ export default function ProductTabsEnhanced({ product }) {
             {/* Compliance Note */}
             <div className="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
               <p className="text-sm text-[var(--color-text-primary)]">
-                <strong className="text-blue-900">Note:</strong> All specifications are subject to manufacturer standards. 
-                Contact our team for detailed technical documentation and compliance certificates.
+                <strong className="text-blue-900">Note:</strong> Specifications are as listed and may be revised by the manufacturer.
+                Contact our team about available technical documentation for this SKU.
               </p>
             </div>
           </div>
@@ -145,17 +145,7 @@ export default function ProductTabsEnhanced({ product }) {
             ) : (
               <div className="space-y-4 text-[var(--color-text-primary)]">
                 <p>
-                  <strong>{product.name}</strong> is a premium medical equipment designed for professional healthcare use. 
-                  This product meets international quality standards and is certified for use in Bangladesh.
-                </p>
-                <p>
-                  Manufactured by {typeof product.brand === 'object' ? product.brand?.name : product.brand || 'leading manufacturer'}, 
-                  this device combines reliability, precision, and ease of use. Ideal for hospitals, clinics, diagnostic centers, 
-                  and medical laboratories.
-                </p>
-                <p>
-                  MediportBD supplies products with manufacturer warranty.
-                  Products from DGDA-registered importers and manufacturers. Registration details for specific products are available on request.
+                  A product description is not available for this listing yet. Contact our team with the product name or SKU for details and available documentation before ordering.
                 </p>
               </div>
             )}
@@ -188,9 +178,9 @@ export default function ProductTabsEnhanced({ product }) {
                       <FaTruck className="text-[var(--color-status-success)]" size={18} />
                     </div>
                     <div>
-                      <h4 className="font-semibold text-[var(--color-text-primary)] mb-1">Free Delivery</h4>
+                      <h4 className="font-semibold text-[var(--color-text-primary)] mb-1">Delivery options</h4>
                       <p className="text-sm text-[var(--color-text-primary)]">
-                        Free delivery within Dhaka for orders above ৳50,000. Nationwide shipping available with nominal charges.
+                        Delivery availability, charges and estimated timing depend on the product, order and destination. Confirm the delivery terms at checkout or in your quotation before ordering.
                       </p>
                     </div>
                   </div>
@@ -198,42 +188,44 @@ export default function ProductTabsEnhanced({ product }) {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="p-4 border border-[var(--color-border-primary)] rounded-lg">
-                    <h5 className="font-semibold text-[var(--color-text-primary)] mb-2">Dhaka Delivery</h5>
-                    <p className="text-sm text-[var(--color-text-secondary)] mb-2">2-3 business days</p>
-                    <p className="text-sm text-[var(--color-text-secondary)]">Free for orders &gt; ৳50,000</p>
+                    <h5 className="font-semibold text-[var(--color-text-primary)] mb-2">Delivery terms</h5>
+                    <p className="text-sm text-[var(--color-text-secondary)]">
+                      Availability, charges and timing depend on the product and destination.
+                    </p>
                   </div>
 
                   <div className="p-4 border border-[var(--color-border-primary)] rounded-lg">
-                    <h5 className="font-semibold text-[var(--color-text-primary)] mb-2">Outside Dhaka</h5>
-                    <p className="text-sm text-[var(--color-text-secondary)] mb-2">3-5 business days</p>
-                    <p className="text-sm text-[var(--color-text-secondary)]">Shipping charges apply</p>
+                    <h5 className="font-semibold text-[var(--color-text-primary)] mb-2">Order confirmation</h5>
+                    <p className="text-sm text-[var(--color-text-secondary)]">
+                      Confirm delivery details at checkout or in your written quotation before ordering.
+                    </p>
                   </div>
                 </div>
 
                 <div className="p-4 bg-[var(--color-status-warning-tint)] border border-[var(--color-status-warning-tint)] rounded-lg">
-                  <h5 className="font-semibold text-[var(--color-text-primary)] mb-2">Installation & Training</h5>
+                  <h5 className="font-semibold text-[var(--color-text-primary)] mb-2">Installation &amp; Training</h5>
                   <p className="text-sm text-[var(--color-text-primary)]">
-                    Contact our team for details.
+                    Availability depends on the product and location. Ask us about the specific model and have any included service confirmed in writing in your quotation.
                   </p>
                 </div>
               </div>
             </div>
 
             <div>
-              <h3 className="text-lg font-semibold text-[var(--color-text-primary)] mb-4">Return & Refund Policy</h3>
+              <h3 className="text-lg font-semibold text-[var(--color-text-primary)] mb-4">Return &amp; Refund Policy</h3>
               
               <div className="space-y-3 text-sm text-[var(--color-text-primary)]">
                 <p>
-                  <strong>7-Day Return:</strong> Return within 7 days if product is unused, in original packaging, 
-                  with all accessories and documentation.
+                  <strong>Return eligibility:</strong> Unopened, undamaged products may be eligible for return within 7 days of delivery.
+                  Opened reagents, sterile items and custom orders may not be returnable. Inspect your order on receipt and contact us before returning.
                 </p>
                 <p>
-                  <strong>Warranty Claims:</strong> All products come with manufacturer warranty. Defects covered under warranty 
-                  will be repaired or replaced free of charge.
+                  <strong>Warranty:</strong> Warranty coverage varies by product. Check the listing or confirm the warranty terms with our team before ordering;
+                  defects covered under the applicable warranty will be handled according to those terms.
                 </p>
                 <p>
-                  <strong>Refund Process:</strong> Refunds are processed within 7-10 business days after receiving the returned product. 
-                  Amount will be credited to original payment method.
+                  <strong>Refunds:</strong> Approved refunds are processed after the returned item is received and inspected.
+                  The refund is credited to the original payment method; timing depends on the payment provider.
                 </p>
               </div>
 
