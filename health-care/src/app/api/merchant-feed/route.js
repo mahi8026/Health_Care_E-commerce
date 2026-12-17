@@ -5,9 +5,12 @@
  *   GET /api/feeds/google-products.xml
  *
  * Proxying the backend feed keeps one XML producer and guarantees quote-only
- * products (price 0 / no price) are omitted instead of being published with a
- * misleading zero price. Previously this route fetched /products?limit=1000,
- * which the API rejects (max limit 100), so it always returned an empty feed.
+ * products (price 0 / no price) and listings without a mandatory image are
+ * omitted instead of being published with misleading/invalid attributes.
+ *
+ * Keep the server-side fetch uncached (`cache: 'no-store'`) and the edge cache
+ * short so a backend feed fix reaches Merchant Center within minutes rather
+ * than serving a stale snapshot from an earlier deployment/render.
  *
  * Feed URL: https://www.mediportbd.com/api/merchant-feed
  */
@@ -15,7 +18,6 @@
 import { NextResponse } from 'next/server';
 
 export const dynamic = 'force-dynamic';
-export const revalidate = 3600; // Cache for 1 hour
 
 function resolveBackendApiBase() {
   const backendOrigin = (process.env.BACKEND_URL || '').trim().replace(/\/+$/, '');
@@ -28,11 +30,14 @@ function resolveBackendApiBase() {
 }
 
 export async function GET() {
-  const feedUrl = `${resolveBackendApiBase()}/feeds/google-products.xml`;
+  const baseFeedUrl = `${resolveBackendApiBase()}/feeds/google-products.xml`;
 
   try {
+    // Cache-buster + no-store prevents both Next's fetch data cache and any
+    // intermediate cache from pinning an old backend feed snapshot.
+    const feedUrl = `${baseFeedUrl}${baseFeedUrl.includes('?') ? '&' : '?'}_ts=${Date.now()}`;
     const response = await fetch(feedUrl, {
-      next: { revalidate: 3600 },
+      cache: 'no-store',
       signal: AbortSignal.timeout(15000),
     });
 
@@ -45,7 +50,7 @@ export async function GET() {
       status: 200,
       headers: {
         'Content-Type': 'application/xml; charset=utf-8',
-        'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=7200',
+        'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=600',
       },
     });
   } catch (error) {
