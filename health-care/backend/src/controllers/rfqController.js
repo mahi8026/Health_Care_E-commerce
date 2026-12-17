@@ -3,6 +3,8 @@ const Lead = require('../models/Lead');
 const Product = require('../models/Product');
 const logger = require('../utils/logger');
 const { successResponse, errorResponse } = require('../utils/responseHelper');
+const { sendNewRfqAdminEmail } = require('../utils/emailService');
+const n8nWebhookService = require('../services/n8nWebhookService');
 
 const PHONE_PATTERN = /^[0-9+\-().\s]{6,20}$/;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -160,10 +162,13 @@ exports.createPublicRfq = async (req, res) => {
       ? rawAttribution.landing_page.trim().slice(0, 300)
       : undefined;
 
-    const itemLines = details.items.map(({ productId, qty }) => {
+    const notificationItems = details.items.map(({ productId, qty }) => {
       const product = productsById.get(String(productId));
-      return `${product.name}${product.sku ? ` (${product.sku})` : ''} × ${qty}`;
+      return { name: product.name, sku: product.sku || '', qty };
     });
+    const itemLines = notificationItems.map(
+      (item) => `${item.name}${item.sku ? ` (${item.sku})` : ''} × ${item.qty}`
+    );
     const noteParts = [];
     if (itemLines.length) {
       noteParts.push(`RFQ items: ${itemLines.join('; ')}`);
@@ -201,6 +206,62 @@ exports.createPublicRfq = async (req, res) => {
     });
 
     logger.info(`[publicRfq] created ${lead.lead_id} source=${source}`);
+
+    const notification = {
+      reference: lead.lead_id,
+      organization: contact.values.organization,
+      organizationType: contact.values.organization_type,
+      contactName: contact.values.contact_name,
+      phone: contact.values.phone,
+      email: contact.values.email || '',
+      district: contact.values.district,
+      division: contact.values.division,
+      source,
+      paymentTerms: details.paymentTerms || null,
+      items: notificationItems,
+      notes: details.notes || '',
+      landingPage: landingPage || '',
+      submittedAt: now,
+    };
+
+    // Admin/ops notifications are fire-and-forget: failures must never block
+    // or roll back the public RFQ response. Only the lead reference is logged.
+    try {
+      n8nWebhookService.emitEvent('rfq-created', {
+        leadId: String(lead._id || ''),
+        reference: notification.reference,
+        organization: notification.organization,
+        organizationType: notification.organizationType,
+        contactName: notification.contactName,
+        phone: notification.phone,
+        email: notification.email || null,
+        district: notification.district,
+        division: notification.division,
+        source: notification.source,
+        medium: attribution.utm_medium || null,
+        campaign: attribution.utm_campaign || null,
+        content: attribution.utm_content || null,
+        landingPage: notification.landingPage || null,
+        paymentTerms: notification.paymentTerms,
+        itemCount: notification.items.length,
+        items: notification.items,
+        notes: notification.notes || null,
+        status: lead.status,
+        rfqStatus: lead.rfq_status,
+        submittedAt: now.toISOString(),
+      });
+    } catch (n8nErr) {
+      logger.error(`[publicRfq] n8n notification error for ${lead.lead_id}: ${n8nErr.message}`);
+    }
+
+    try {
+      Promise.resolve(sendNewRfqAdminEmail(notification)).catch((emailErr) => {
+        logger.error(`[publicRfq] admin email error for ${lead.lead_id}: ${emailErr.message}`);
+      });
+    } catch (emailErr) {
+      logger.error(`[publicRfq] admin email error for ${lead.lead_id}: ${emailErr.message}`);
+    }
+
     return successResponse(res, { reference: lead.lead_id }, 'Request received', 201);
   } catch (error) {
     if (error && error.name === 'ValidationError') {
