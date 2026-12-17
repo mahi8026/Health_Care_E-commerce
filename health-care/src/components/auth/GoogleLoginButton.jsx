@@ -2,12 +2,15 @@
 
 import { useState } from 'react';
 import API_BASE from '@/constants/api';
+import { saveAuthReturnPath } from '@/utils/safeRedirect';
 
-export default function GoogleLoginButton({ fullWidth = false, className = '' }) {
+export default function GoogleLoginButton({ fullWidth = false, className = '', redirectTo } = {}) {
   const [loading, setLoading] = useState(false);
 
   const handleGoogleLogin = () => {
     setLoading(true);
+    // Remember a validated in-site return path (session-scoped, one-time).
+    saveAuthReturnPath(redirectTo);
     // Redirect to backend Google OAuth endpoint
     window.location.href = `${API_BASE}/auth/google`;
   };

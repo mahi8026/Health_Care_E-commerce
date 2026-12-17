@@ -4,17 +4,57 @@ import { createContext, useContext, useState, useEffect, useCallback, useMemo, u
 import GA4Tracker from '@/services/GA4Tracker';
 import { showToast } from '@/components/ui/Toast';
 import { API } from '@/constants/api';
+import {
+  GUEST_CART_STORAGE_KEY,
+  MAX_GUEST_QUANTITY_PER_LINE,
+  checkGuestCartEligibility,
+  clearGuestCart,
+  isGuestCartEnabled,
+  readGuestCart,
+  writeGuestCart,
+} from '@/utils/guestCart';
 
 import { CART_CONFIG } from '@/constants/config';
 
 const MAX_CART_ITEMS = CART_CONFIG.MAX_ITEMS;
+const AUTH_CART_STORAGE_KEY = 'Mediport_cart';
 const CartContext = createContext();
 
 const EMPTY_CART = [];
 
+function readStoredAuthCart() {
+  if (typeof window === 'undefined') return [];
+  try {
+    const raw = localStorage.getItem(AUTH_CART_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    // Keep the pre-P3 sanitisation for the authenticated cart.
+    return parsed.map((item) => ({
+      ...item,
+      brand: typeof item.brand === 'object' ? (item.brand?.name || '') : (item.brand || ''),
+      category: typeof item.category === 'object' ? (item.category?.name || '') : (item.category || ''),
+    }));
+  } catch {
+    return [];
+  }
+}
+
+function hasAuthToken() {
+  if (typeof window === 'undefined') return false;
+  try {
+    return !!localStorage.getItem('Mediport_token');
+  } catch {
+    return false;
+  }
+}
+
 // Debounced localStorage persistence — avoids a synchronous JSON.stringify
 // + write on every cart mutation (rapid quantity clicks, multi-add).
 const persistQueue = new Map();
+function clearScheduledPersist() {
+  persistQueue.clear();
+}
 function schedulePersist(key, value) {
   persistQueue.set(key, value);
   if (persistQueue.size === 1) {
@@ -34,17 +74,29 @@ function schedulePersist(key, value) {
 export function CartProvider({ children }) {
   const [cart, setCart] = useState([]);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [hydrated, setHydrated] = useState(false);
   // FIX-009: Use a ref instead of state so the guard is synchronously readable
   // across all closures — prevents double-sync on rapid login events.
   const syncPendingRef = useRef(false);
+  // P3: a guest cart is merged once per login session. The server merge is
+  // idempotent (max quantity), but this avoids duplicate sync requests.
+  const guestMergeDoneRef = useRef(false);
 
-  // Check if user is logged in on mount
+  // Hydrate once: detect auth + load the correct storage bucket. Waiting for
+  // this before persisting prevents an early render from writing an empty cart
+  // over the saved guest/auth cart.
   useEffect(() => {
-    const checkAuth = () => {
-      const token = typeof window !== 'undefined' ? localStorage.getItem('Mediport_token') : null;
-      setIsLoggedIn(!!token);
+    const hydrateCart = () => {
+      const loggedIn = hasAuthToken();
+      setIsLoggedIn(loggedIn);
+      setCart(
+        !loggedIn && isGuestCartEnabled()
+          ? readGuestCart()
+          : readStoredAuthCart()
+      );
+      setHydrated(true);
     };
-    checkAuth();
+    hydrateCart();
   }, []);
 
   // Update cart in backend if logged in
@@ -93,15 +145,15 @@ export function CartProvider({ children }) {
 
   // Sync cart to backend when user logs in
    
-  const syncCartToBackend = useCallback(async (retryCount = 0) => {
-    if (!isLoggedIn || syncPendingRef.current || cart.length === 0) return;
+  const syncCartToBackend = useCallback(async () => {
+    if (typeof window === 'undefined') return;
 
-    const MAX_RETRIES = 3;
-    const RETRY_DELAY = 1000; // Start with 1 second
+    const token = localStorage.getItem('Mediport_token');
+    if (!token || syncPendingRef.current || cart.length === 0) return;
 
     syncPendingRef.current = true;
+    const guestItemsBeforeMerge = cart;
     try {
-      const token = localStorage.getItem('Mediport_token');
       const response = await fetch(`${API}/cart/sync`, {
         method: 'POST',
         headers: {
@@ -116,7 +168,7 @@ export function CartProvider({ children }) {
       }
 
       const data = await response.json();
-      if (data.success && data.data) {
+      if (data.success && data.data && Array.isArray(data.data.items)) {
         // Update cart with merged result from backend — normalize populated fields
         const mergedCart = data.data.items.map(item => ({
           id: item.product._id,
@@ -133,14 +185,38 @@ export function CartProvider({ children }) {
           selectedSize: item.selectedSize || null,
         }));
         setCart(mergedCart);
+
+        if (isGuestCartEnabled()) {
+          const lineKey = (item) =>
+            `${item.id || item._id}::${item.selectedSize?.name || ''}`;
+          const beforeByKey = new Map(guestItemsBeforeMerge.map((item) => [lineKey(item), item]));
+          const mergedKeys = new Set(mergedCart.map(lineKey));
+          const removed = guestItemsBeforeMerge.filter((item) => !mergedKeys.has(lineKey(item)));
+          const priceChanged = mergedCart.some((item) => {
+            const before = beforeByKey.get(lineKey(item));
+            return before && Number(before.price) !== Number(item.price);
+          });
+
+          // The guest bucket is retired only after a confirmed reconciliation.
+          clearGuestCart();
+          guestMergeDoneRef.current = true;
+
+          if (removed.length > 0) {
+            showToast.warning(
+              `${removed.length} cart item${removed.length === 1 ? '' : 's'} removed because they are no longer available.`
+            );
+          } else if (priceChanged) {
+            showToast.info('Some cart prices were updated to current catalogue prices.');
+          }
+        }
       }
-      syncPendingRef.current = false;
     } catch (error) {
       if (process.env.NODE_ENV !== "production") console.error('Cart sync error:', error);
-      syncPendingRef.current = false;
       showToast.warning('Could not sync cart. Changes saved locally.');
+    } finally {
+      syncPendingRef.current = false;
     }
-  }, [isLoggedIn, cart]);
+  }, [cart]);
 
   // Listen for login event to trigger cart sync
   // syncCartToBackendRef keeps this listener stable so it is not torn
@@ -153,44 +229,62 @@ export function CartProvider({ children }) {
   useEffect(() => {
     const handleLogin = () => {
       setIsLoggedIn(true);
-      // Sync cart after a short delay to ensure token is set
+      if (isGuestCartEnabled() && guestMergeDoneRef.current) return;
+      // Sync cart after a short delay to ensure the token is stored
       setTimeout(() => {
         syncCartToBackendRef.current();
       }, 500);
     };
 
+    const handleLogout = () => {
+      // Account boundary: discard the previous account's cart and any
+      // unmerged guest cart so a shared browser cannot leak one into another.
+      guestMergeDoneRef.current = false;
+      syncPendingRef.current = false;
+      // Drop any debounced write queued before logout so it cannot re-create
+      // the previous account's cart after the session boundary.
+      clearScheduledPersist();
+      setIsLoggedIn(false);
+      setCart([]);
+      try {
+        localStorage.removeItem(AUTH_CART_STORAGE_KEY);
+        clearGuestCart();
+      } catch {
+        // ignore storage failures
+      }
+    };
+
     if (typeof window !== 'undefined') {
       window.addEventListener('user-logged-in', handleLogin);
-      return () => window.removeEventListener('user-logged-in', handleLogin);
+      window.addEventListener('user-logged-out', handleLogout);
+      return () => {
+        window.removeEventListener('user-logged-in', handleLogin);
+        window.removeEventListener('user-logged-out', handleLogout);
+      };
     }
   }, []);
 
-  // Load cart from localStorage on mount
+  // Persist to the correct bucket only after hydration. Guests use a separate
+  // key so an account cart can never bleed into another account on logout.
   useEffect(() => {
-    const loadCart = () => {
-      try {
-        const savedCart = localStorage.getItem('Mediport_cart');
-        if (savedCart) {
-          const parsed = JSON.parse(savedCart);
-          // Sanitize stale items that may have populated objects stored
-          const sanitized = parsed.map(item => ({
-            ...item,
-            brand: typeof item.brand === 'object' ? (item.brand?.name || '') : (item.brand || ''),
-            category: typeof item.category === 'object' ? (item.category?.name || '') : (item.category || ''),
-          }));
-          setCart(sanitized);
-        }
-      } catch {
-        // Ignore parse errors — start with empty cart
-      }
-    };
-    loadCart();
-  }, []);
+    if (!hydrated) return;
+    if (!isLoggedIn && isGuestCartEnabled()) {
+      writeGuestCart(cart);
+    } else {
+      schedulePersist(AUTH_CART_STORAGE_KEY, cart);
+    }
+  }, [cart, hydrated, isLoggedIn]);
 
-  // Persist cart to localStorage (debounced — rapid mutations coalesce)
+  // Keep guest carts in sync across tabs (same browser only, no PII).
   useEffect(() => {
-    schedulePersist('Mediport_cart', cart);
-  }, [cart]);
+    if (!isGuestCartEnabled()) return;
+    const handleStorage = (event) => {
+      if (event.key !== GUEST_CART_STORAGE_KEY || isLoggedIn) return;
+      setCart(readGuestCart());
+    };
+    window.addEventListener('storage', handleStorage);
+    return () => window.removeEventListener('storage', handleStorage);
+  }, [isLoggedIn]);
 
   const addToCart = useCallback((product, quantity = 1, options = {}) => {
     // Quote-only products (price 0 / missing) must never enter the cart at ৳0.
@@ -199,9 +293,12 @@ export function CartProvider({ children }) {
       return;
     }
 
-    // ── Auth gate: guests must log in before adding to cart ──────────────────
     const token = typeof window !== 'undefined' ? localStorage.getItem('Mediport_token') : null;
-    if (!token) {
+    const guestEnabled = isGuestCartEnabled();
+    const isGuest = !token && guestEnabled;
+
+    // P3 flag off (production default): preserve the existing login gate.
+    if (!token && !guestEnabled) {
       if (typeof window !== 'undefined') {
         window.dispatchEvent(new CustomEvent('require-login-for-cart', {
           detail: { productName: product?.name || '' }
@@ -209,9 +306,10 @@ export function CartProvider({ children }) {
       }
       return;
     }
-    // ────────────────────────────────────────────────────────────────────────
 
-    const safeQty = Math.max(1, quantity);
+    const safeQty = isGuest
+      ? Math.max(1, Math.floor(Number(quantity) || 1))
+      : Math.max(1, quantity);
     const productId = product.id || product._id;
     const { size } = options;
     
@@ -250,6 +348,19 @@ export function CartProvider({ children }) {
       return itemId === productId && !itemSize;
     });
 
+    if (isGuest) {
+      const eligibility = checkGuestCartEligibility(
+        product,
+        safeQty,
+        existingItem?.quantity || 0,
+        size
+      );
+      if (!eligibility.ok) {
+        showToast.warning(eligibility.message);
+        return;
+      }
+    }
+
     if (cart.length >= MAX_CART_ITEMS) {
       showToast.warning(`Cart is full! Maximum ${MAX_CART_ITEMS} items allowed.`);
       return;
@@ -281,7 +392,9 @@ export function CartProvider({ children }) {
     // twice (StrictMode double-invoke) — no duplicate analytics or sync calls.
     setCart(newCart);
     GA4Tracker.trackAddToCart(product, safeQty);
-    updateBackendCart('add', productId, safeQty, size);
+    if (token) {
+      updateBackendCart('add', productId, safeQty, size);
+    }
   }, [cart, updateBackendCart]);
 
   const removeFromCart = useCallback((productId) => {
@@ -302,10 +415,18 @@ export function CartProvider({ children }) {
   }, [cart, updateBackendCart]);
 
   const updateQuantity = useCallback((productId, quantity, options = {}) => {
+    const token = typeof window !== 'undefined' ? localStorage.getItem('Mediport_token') : null;
+    const isGuest = !token && isGuestCartEnabled();
     // Enforce minimum quantity of 1
-    const safeQty = Math.max(1, quantity);
+    const safeQty = isGuest
+      ? Math.max(1, Math.floor(Number(quantity) || 1))
+      : Math.max(1, quantity);
     if (quantity <= 0) {
       removeFromCart(productId);
+      return;
+    }
+    if (isGuest && safeQty > MAX_GUEST_QUANTITY_PER_LINE) {
+      showToast.warning(`Maximum ${MAX_GUEST_QUANTITY_PER_LINE} units per item.`);
       return;
     }
     const item = cart.find(i =>
@@ -326,7 +447,9 @@ export function CartProvider({ children }) {
         : i
     ));
     // F6 — forward the variant's size so the correct server row is updated.
-    updateBackendCart('update', productId, safeQty, options.size || item?.selectedSize || null);
+    if (token) {
+      updateBackendCart('update', productId, safeQty, options.size || item?.selectedSize || null);
+    }
   }, [cart, removeFromCart, updateBackendCart]);
 
   const clearCart = useCallback(() => {
@@ -352,6 +475,8 @@ export function CartProvider({ children }) {
 
   const value = useMemo(() => ({
     cart,
+    cartReady: hydrated,
+    guestCartEnabled: isGuestCartEnabled(),
     cartTotal,
     cartCount,
     addToCart,
@@ -361,7 +486,7 @@ export function CartProvider({ children }) {
     getCartTotal,
     getCartCount,
     syncCartToBackend
-  }), [cart, cartTotal, cartCount, addToCart, removeFromCart, updateQuantity, clearCart, getCartTotal, getCartCount, syncCartToBackend]);
+  }), [cart, hydrated, cartTotal, cartCount, addToCart, removeFromCart, updateQuantity, clearCart, getCartTotal, getCartCount, syncCartToBackend]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }

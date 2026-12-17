@@ -224,6 +224,7 @@ export default function CartSidebar({ isOpen, onClose }) {
                       <div className="flex items-center rounded-lg overflow-hidden"
                         style={{ border: '1px solid rgba(0,29,93,0.15)', background: 'rgba(255,255,255,0.8)' }}>
                         <button onClick={() => updateQuantity(id, item.quantity - 1)} disabled={item.quantity <= 1}
+                          aria-label={`Decrease quantity for ${item.name}`}
                           className="w-7 h-7 flex items-center justify-center text-base font-semibold text-[var(--color-text-secondary)] hover:bg-[var(--color-background-tertiary)] disabled:opacity-30 transition-colors touch-compact">−</button>
                         <span className="w-8 text-center text-xs font-semibold text-[var(--color-text-primary)]"
                           style={{ borderLeft: '1px solid rgba(0,29,93,0.1)', borderRight: '1px solid rgba(0,29,93,0.1)' }}>
@@ -231,6 +232,7 @@ export default function CartSidebar({ isOpen, onClose }) {
                         </span>
                         <button onClick={() => updateQuantity(id, item.quantity + 1)}
                           disabled={item.stock !== undefined && item.quantity >= item.stock}
+                          aria-label={`Increase quantity for ${item.name}`}
                           className="w-7 h-7 flex items-center justify-center text-base font-semibold text-[var(--color-text-secondary)] hover:bg-[var(--color-background-tertiary)] disabled:opacity-30 transition-colors touch-compact">+</button>
                       </div>
 
@@ -239,7 +241,7 @@ export default function CartSidebar({ isOpen, onClose }) {
                         style={{ color: 'var(--color-status-danger)', background: 'rgba(220,53,69,0.08)', border: '1px solid rgba(220,53,69,0.15)' }}
                         onMouseEnter={e => e.currentTarget.style.background = 'rgba(220,53,69,0.15)'}
                         onMouseLeave={e => e.currentTarget.style.background = 'rgba(220,53,69,0.08)'}
-                        aria-label="Remove item">
+                        aria-label={`Remove ${item.name} from cart`}>
                         <FaTimes size={11} />
                       </button>
                     </div>

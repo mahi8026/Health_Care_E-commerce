@@ -4,6 +4,7 @@ import { Suspense, useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { setToken, setRefreshToken } from '@/utils/api';
 import { API } from '@/constants/api';
+import { consumeAuthReturnPath } from '@/utils/safeRedirect';
 import Spinner from '@/components/ui/Spinner';
 
 /**
@@ -52,7 +53,8 @@ function GoogleCallbackContent() {
           }
 
           setStatus('success');
-          setTimeout(() => { window.location.href = '/'; }, 800);
+          const returnTo = consumeAuthReturnPath();
+          setTimeout(() => { window.location.href = returnTo; }, 800);
           return;
         }
 
@@ -70,7 +72,8 @@ function GoogleCallbackContent() {
           }
 
           setStatus('success');
-          setTimeout(() => { window.location.href = '/'; }, 800);
+          const returnTo = consumeAuthReturnPath();
+          setTimeout(() => { window.location.href = returnTo; }, 800);
           return;
         }
 
