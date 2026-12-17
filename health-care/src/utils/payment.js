@@ -93,11 +93,13 @@ export async function processCODPayment(orderId) {
   }
 }
 
-// TEMPORARY: payment methods open to customers. Mirrors the backend's
-// PAYMENT_METHODS_ENABLED default — edit both together when re-enabling.
-export const TEMPORARILY_ENABLED_PAYMENT_METHODS = ['cod', 'bank', 'credit'];
+// Customer-facing methods currently enabled in PaymentMethods.jsx. The
+// backend's PAYMENT_METHODS_ENABLED default also includes npsb; Rocket stays
+// disabled in the UI pending an owner decision. Keep these IDs canonical and
+// aligned with the backend (cod, bank_transfer, npsb, b2b_credit).
+export const TEMPORARILY_ENABLED_PAYMENT_METHODS = ['cod', 'bank_transfer', 'b2b_credit'];
 
-// Payment method labels
+// Payment method labels (canonical backend IDs).
 export const PAYMENT_METHODS = {
   cod: {
     id: 'cod',
@@ -120,22 +122,22 @@ export const PAYMENT_METHODS = {
     icon: '📱',
     color: '#F15D22'
   },
-  rocket: {
-    id: 'rocket',
+  npsb: {
+    id: 'npsb',
     label: 'Rocket',
     description: 'Pay with Rocket mobile wallet',
     icon: '🚀',
     color: '#8B3FE5'
   },
-  bank: {
-    id: 'bank',
+  bank_transfer: {
+    id: 'bank_transfer',
     label: 'Bank Transfer',
     description: 'Direct bank transfer (BEFTN/NPSB)',
     icon: '🏦',
     color: 'var(--color-status-info)'
   },
-  credit: {
-    id: 'credit',
+  b2b_credit: {
+    id: 'b2b_credit',
     label: 'B2B Credit',
     description: 'Use your B2B credit limit',
     icon: '💼',
