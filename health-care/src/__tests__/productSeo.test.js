@@ -11,7 +11,11 @@
 
 import { render } from '@testing-library/react';
 import { generateProductSchema, generateBreadcrumbSchema } from '@/utils/structuredData';
-import FAQSchema, { generateProductFAQs } from '@/components/seo/FAQSchema';
+import FAQSchema, {
+  generateProductFAQs,
+  COMMON_PRODUCT_FAQS,
+  CATEGORY_FAQS,
+} from '@/components/seo/FAQSchema';
 
 // Mock the SEO config
 jest.mock('@/config/seo', () => ({
@@ -424,7 +428,7 @@ describe('FAQSchema Component', () => {
     expect(script).not.toBeInTheDocument();
   });
 
-  it('includes the DGDA registration question from the common FAQs', () => {
+  it('includes the DGDA question with a claims-safe answer', () => {
     const product = { name: 'ECG Machine', price: 100000 };
     const faqs = generateProductFAQs(product);
 
@@ -433,12 +437,12 @@ describe('FAQSchema Component', () => {
 
     const dgda = schema.mainEntity.find((q) => q.name.includes('DGDA'));
     expect(dgda).toBeDefined();
-    // The answer reads "DGDA (Directorate General of Drug Administration)
-    // registered..." — DGDA appears in the question, "registered" in the answer.
-    expect(dgda.acceptedAnswer.text).toContain('registered');
+    expect(dgda.acceptedAnswer.text).toMatch(/var(?:y|ies) by product/i);
+    expect(dgda.acceptedAnswer.text).not.toMatch(/all (?:our )?products/i);
+    expect(dgda.acceptedAnswer.text).not.toMatch(/are DGDA.*registered/i);
   });
 
-  it('mentions the warranty period in the warranty answer', () => {
+  it('explains that warranty varies by product', () => {
     const product = { name: 'ECG Machine', price: 100000 };
     const faqs = generateProductFAQs(product);
 
@@ -448,6 +452,31 @@ describe('FAQSchema Component', () => {
     const warranty = schema.mainEntity.find((q) => q.name.toLowerCase().includes('warranty'));
     expect(warranty).toBeDefined();
     expect(warranty.acceptedAnswer.text).toContain('warranty');
+    expect(warranty.acceptedAnswer.text).toMatch(/varies by product/i);
+    expect(warranty.acceptedAnswer.text).not.toMatch(/1 to 3 years|1-2 years/i);
+  });
+
+  it('contains no blanket DGDA, warranty, delivery, EMI or surgical claims', () => {
+    const allFaqs = [...COMMON_PRODUCT_FAQS, ...Object.values(CATEGORY_FAQS).flat()];
+    const text = allFaqs.map((f) => `${f.question} ${f.answer}`).join('\n');
+
+    const banned = [
+      /all our products are DGDA/i,
+      /all products include manufacturer warranty/i,
+      /1 to 3 years/i,
+      /1-2 years/i,
+      /1-2 business days/i,
+      /3-5 business days/i,
+      /flexible EMI/i,
+      /Sat–Thu/i,
+      /lifetime rust-free/i,
+      /maintain stock of genuine spare parts/i,
+      /all our surgical instruments/i,
+      /all diagnostic equipment/i,
+    ];
+    for (const pattern of banned) {
+      expect(text).not.toMatch(pattern);
+    }
   });
 
   it('passes custom product FAQs through verbatim, ahead of the common ones', () => {
