@@ -83,6 +83,15 @@ async function sendEmail({ to, subject, html, attachments }) {
 }
 
 // ─── Layout helpers ───────────────────────────────────────────────────────────
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 function emailLayout(title, bodyHtml) {
   const { siteUrl, fromEmail } = getConfig();
   return `<!DOCTYPE html>
@@ -722,9 +731,105 @@ async function sendWhatsAppConversationAlert(conversation, user) {
   });
 }
 
+async function sendNewRfqAdminEmail(rfq = {}) {
+  const { adminEmail, siteUrl } = getConfig();
+  const reference = String(rfq.reference || '').trim() || 'New RFQ';
+  const organization = String(rfq.organization || 'Unknown organization').replace(/\s+/g, ' ').trim();
+  const organizationType = String(rfq.organizationType || '').replace(/_/g, ' ').trim();
+  const contactName = String(rfq.contactName || '').trim();
+  const phone = String(rfq.phone || '').trim();
+  const email = String(rfq.email || '').trim();
+  const district = String(rfq.district || '').trim();
+  const division = String(rfq.division || '').trim();
+  const source = String(rfq.source || '').trim();
+  const landingPage = String(rfq.landingPage || '').trim();
+  const notes = String(rfq.notes || '').trim();
+  const paymentTerms = Number(rfq.paymentTerms);
+  const items = Array.isArray(rfq.items) ? rfq.items : [];
+  const submittedAt = rfq.submittedAt ? new Date(rfq.submittedAt) : new Date();
+  const submittedLabel = Number.isNaN(submittedAt.getTime()) ? '' : submittedAt.toLocaleString('en-BD');
+
+  const detailRow = (label, valueHtml) => (valueHtml
+    ? `<tr>
+        <td style="padding:6px 0;font-size:12px;color:#6B7280;width:130px;vertical-align:top;">${escapeHtml(label)}</td>
+        <td style="padding:6px 0;font-size:13px;color:#111827;font-weight:500;">${valueHtml}</td>
+      </tr>`
+    : '');
+
+  const detailsRows = [
+    detailRow('Contact', contactName ? escapeHtml(contactName) : ''),
+    detailRow('Organization', `${escapeHtml(organization)}${organizationType ? ` <span style="color:#6B7280;font-weight:400;">(${escapeHtml(organizationType)})</span>` : ''}`),
+    detailRow('Phone', phone ? `<a href="tel:${escapeHtml(phone)}" style="color:#0E8A6E;text-decoration:none;">${escapeHtml(phone)}</a>` : ''),
+    detailRow('Email', email ? `<a href="mailto:${escapeHtml(email)}" style="color:#0E8A6E;text-decoration:none;">${escapeHtml(email)}</a>` : ''),
+    detailRow('Location', (district || division) ? escapeHtml([district, division].filter(Boolean).join(', ')) : ''),
+    detailRow('Source', source ? escapeHtml(source) : ''),
+    detailRow('Landing page', landingPage ? escapeHtml(landingPage) : ''),
+    detailRow('Payment terms', paymentTerms > 0 ? `${paymentTerms} days` : ''),
+  ].filter(Boolean).join('');
+
+  const itemsHtml = items.length > 0
+    ? `<table width="100%" cellpadding="0" cellspacing="0" style="margin:8px 0 4px;background:#F9FAFB;border-radius:8px;border:1px solid #E5E7EB;">
+        <tbody>
+          ${items.map((item) => `
+            <tr>
+              <td style="padding:10px 12px;font-size:13px;color:#111827;border-bottom:1px solid #E5E7EB;">
+                ${escapeHtml(item?.name || 'Product')}${item?.sku ? ` <span style="font-size:11px;color:#6B7280;font-family:monospace;">(${escapeHtml(item.sku)})</span>` : ''}
+              </td>
+              <td style="padding:10px 12px;font-size:13px;color:#111827;text-align:right;white-space:nowrap;border-bottom:1px solid #E5E7EB;">
+                &times;${Number(item?.qty) || 0}
+              </td>
+            </tr>`).join('')}
+        </tbody>
+      </table>`
+    : '<p style="margin:8px 0 4px;font-size:13px;color:#6B7280;">No product lines — free-text requirement.</p>';
+
+  const notesHtml = notes
+    ? escapeHtml(notes).replace(/\r?\n/g, '<br/>')
+    : '<span style="color:#9CA3AF;">No additional notes.</span>';
+
+  const leadUrl = `${siteUrl}/admin/leads`;
+
+  const body = `
+    <h2 style="margin:0 0 6px;font-size:22px;font-weight:700;color:#0B2545;">New guest RFQ received</h2>
+    <p style="margin:0 0 20px;font-size:14px;color:#6B7280;">
+      A guest submitted a quotation request on the website. Follow up using the contact details below.
+    </p>
+
+    <div style="background:#E6F4F0;border-radius:8px;padding:16px;margin-bottom:18px;">
+      <div style="font-size:11px;color:#6B7280;text-transform:uppercase;letter-spacing:0.5px;">Lead Reference</div>
+      <div style="font-size:20px;font-weight:800;color:#0B2545;font-family:monospace;">${escapeHtml(reference)}</div>
+      ${submittedLabel ? `<div style="font-size:12px;color:#6B7280;margin-top:4px;">Submitted: ${escapeHtml(submittedLabel)}</div>` : ''}
+    </div>
+
+    <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:18px;">
+      <tbody>${detailsRows}</tbody>
+    </table>
+
+    <h3 style="margin:0 0 6px;font-size:15px;font-weight:700;color:#0B2545;">Requested items</h3>
+    ${itemsHtml}
+
+    <h3 style="margin:18px 0 6px;font-size:15px;font-weight:700;color:#0B2545;">Requirement notes</h3>
+    <div style="background:#F9FAFB;border-radius:8px;padding:12px 14px;font-size:13px;color:#111827;line-height:1.6;word-break:break-word;">
+      ${notesHtml}
+    </div>
+
+    ${ctaButton('Open Leads in Admin', leadUrl)}
+
+    <p style="font-size:12px;color:#9CA3AF;text-align:center;margin:0;">
+      New leads appear under Admin → Leads with status “new”.
+    </p>`;
+
+  return sendEmail({
+    to:      adminEmail,
+    subject: `New guest RFQ — ${organization} (${reference})`.slice(0, 180),
+    html:    emailLayout('New Guest RFQ', body),
+  });
+}
+
 module.exports = {
   sendEmail,
   sendWhatsAppConversationAlert,
+  sendNewRfqAdminEmail,
   sendOrderConfirmation,
   sendPaymentReceipt,
   sendShippingNotification,

@@ -12,10 +12,18 @@ jest.mock('../../utils/logger', () => ({
   warn: jest.fn(),
   debug: jest.fn(),
 }));
+jest.mock('../../utils/emailService', () => ({
+  sendNewRfqAdminEmail: jest.fn(),
+}));
+jest.mock('../../services/n8nWebhookService', () => ({
+  emitEvent: jest.fn(),
+}));
 
 const Lead = require('../../models/Lead');
 const Product = require('../../models/Product');
 const logger = require('../../utils/logger');
+const { sendNewRfqAdminEmail } = require('../../utils/emailService');
+const n8nWebhookService = require('../../services/n8nWebhookService');
 const { createPublicRfq } = require('../rfqController');
 
 const PRODUCT_ID = '507f1f77bcf86cd799439011';
@@ -70,6 +78,8 @@ beforeEach(() => {
     ...doc,
     lead_id: 'LD-2026-0001',
   }));
+  sendNewRfqAdminEmail.mockResolvedValue({ success: true });
+  n8nWebhookService.emitEvent.mockImplementation(() => {});
   mockProducts();
 });
 
@@ -113,6 +123,68 @@ describe('public RFQ creation', () => {
     expect(JSON.stringify(payload)).not.toContain('01712345678');
     expect(JSON.stringify(payload)).not.toContain('requester@sunrise.example.com');
     expect(JSON.stringify(payload)).not.toContain('Synthetic Requester');
+  });
+
+  it('notifies admin email and n8n after creating a guest RFQ, with sanitized copy and no response PII', async () => {
+    const res = mockRes();
+    await createPublicRfq({ body: validPayload() }, res);
+
+    expect(res.status).toHaveBeenCalledWith(201);
+    expect(n8nWebhookService.emitEvent).toHaveBeenCalledTimes(1);
+    expect(n8nWebhookService.emitEvent).toHaveBeenCalledWith(
+      'rfq-created',
+      expect.objectContaining({
+        reference: 'LD-2026-0001',
+        organization: 'Sunrise Diagnostic Centre (synthetic)',
+        organizationType: 'diagnostic_centre',
+        contactName: 'Synthetic Requester',
+        phone: '01712345678',
+        email: 'requester@sunrise.example.com',
+        district: 'Dhaka',
+        division: 'Dhaka',
+        source: 'google_ads',
+        landingPage: '/quotes/request',
+        paymentTerms: 60,
+        itemCount: 1,
+        items: [{ name: 'ECG Machine', sku: 'ECG-001', qty: 2 }],
+      })
+    );
+    const n8nPayload = n8nWebhookService.emitEvent.mock.calls[0][1];
+    expect(n8nPayload.notes).not.toContain('<script>');
+
+    expect(sendNewRfqAdminEmail).toHaveBeenCalledTimes(1);
+    expect(sendNewRfqAdminEmail).toHaveBeenCalledWith(
+      expect.objectContaining({
+        reference: 'LD-2026-0001',
+        organization: 'Sunrise Diagnostic Centre (synthetic)',
+        contactName: 'Synthetic Requester',
+        phone: '01712345678',
+        email: 'requester@sunrise.example.com',
+        paymentTerms: 60,
+        items: [{ name: 'ECG Machine', sku: 'ECG-001', qty: 2 }],
+      })
+    );
+    expect(sendNewRfqAdminEmail.mock.calls[0][0].notes).not.toContain('<script>');
+    // Notification payload is internal only — the public response stays PII-free.
+    const responseBody = JSON.stringify(bodyOf(res));
+    expect(responseBody).not.toContain('01712345678');
+    expect(responseBody).not.toContain('requester@sunrise.example.com');
+  });
+
+  it('still returns 201 when notification providers throw or reject', async () => {
+    n8nWebhookService.emitEvent.mockImplementation(() => {
+      throw new Error('n8n down');
+    });
+    sendNewRfqAdminEmail.mockRejectedValueOnce(new Error('brevo down'));
+
+    const res = mockRes();
+    await createPublicRfq({ body: validPayload() }, res);
+    await new Promise((resolve) => setImmediate(resolve));
+
+    expect(res.status).toHaveBeenCalledWith(201);
+    expect(bodyOf(res).data).toEqual({ reference: 'LD-2026-0001' });
+    expect(logger.error).toHaveBeenCalledWith(expect.stringContaining('n8n notification error'));
+    expect(logger.error).toHaveBeenCalledWith(expect.stringContaining('admin email error'));
   });
 
   it('accepts free-text requirements without product lines and defaults source to organic', async () => {
