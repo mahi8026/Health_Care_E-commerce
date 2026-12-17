@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { generateProductAltText } from '@/utils/bangladeshSEO';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { useCart } from '@/context/CartContext';
 import { useAuth } from '@/context/AuthContext';
+import GA4Tracker from '@/services/GA4Tracker';
 import { useWishlist } from '@/context/WishlistContext';
 import { useT } from '@/hooks/useT';
 import { showToast } from '@/components/ui/Toast';
@@ -21,6 +22,14 @@ export default function CartPage({ onCheckout, onContinueShopping }) {
   const [removingId, setRemovingId] = useState(null);
   const [savingId, setSavingId] = useState(null);
   const [showClearConfirm, setShowClearConfirm] = useState(false);
+
+  // GA4 view_cart — once per cart-page visit, after persisted cart hydration.
+  const viewCartTrackedRef = useRef(false);
+  useEffect(() => {
+    if (viewCartTrackedRef.current || cart.length === 0) return;
+    viewCartTrackedRef.current = true;
+    GA4Tracker.trackViewCart(cart);
+  }, [cart]);
 
   const subtotal = getCartTotal();
   // B2B discount only shown if admin has explicitly enabled it for this user

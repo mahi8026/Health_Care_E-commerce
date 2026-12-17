@@ -48,6 +48,12 @@ export const DELIVERY_ZONE_INFO = {
   },
 };
 
+/** ETA shown on the confirmation must match the zone card shown at checkout. */
+export function getDeliveryEta(district = '') {
+  const zone = getDeliveryZone(district);
+  return DELIVERY_ZONE_INFO[zone].eta;
+}
+
 export default function DeliveryOptions({ district = '' }) {
   const zone = getDeliveryZone(district);
   const info = DELIVERY_ZONE_INFO[zone];

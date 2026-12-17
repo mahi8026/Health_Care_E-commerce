@@ -1,18 +1,7 @@
 import { useState } from 'react';
 import { useAuth } from '@/context/AuthContext';
 import Input from '@/components/ui/Input';
-
-const DIVISION_DISTRICTS = {
-  'Dhaka':      ['Dhaka', 'Faridpur', 'Gazipur', 'Gopalganj', 'Kishoreganj', 'Madaripur', 'Manikganj', 'Munshiganj', 'Narayanganj', 'Narsingdi', 'Rajbari', 'Shariatpur', 'Tangail'],
-  'Chattogram': ['Bandarban', 'Brahmanbaria', 'Chandpur', 'Chattogram', "Cox's Bazar", 'Cumilla', 'Feni', 'Khagrachhari', 'Lakshmipur', 'Noakhali', 'Rangamati'],
-  'Rajshahi':   ['Bogura', 'Chapai Nawabganj', 'Joypurhat', 'Naogaon', 'Natore', 'Pabna', 'Rajshahi', 'Sirajganj'],
-  'Khulna':     ['Bagerhat', 'Chuadanga', 'Jessore', 'Jhenaidah', 'Khulna', 'Kushtia', 'Magura', 'Meherpur', 'Narail', 'Satkhira'],
-  'Barishal':   ['Barguna', 'Barishal', 'Bhola', 'Jhalokati', 'Patuakhali', 'Pirojpur'],
-  'Sylhet':     ['Habiganj', 'Moulvibazar', 'Sunamganj', 'Sylhet'],
-  'Rangpur':    ['Dinajpur', 'Gaibandha', 'Kurigram', 'Lalmonirhat', 'Nilphamari', 'Panchagarh', 'Rangpur', 'Thakurgaon'],
-  'Mymensingh': ['Jamalpur', 'Mymensingh', 'Netrokona', 'Sherpur'],
-};
-const DIVISIONS = Object.keys(DIVISION_DISTRICTS);
+import { DIVISION_DISTRICTS, DIVISIONS, getDivisionForDistrict } from '@/utils/bdLocations';
 
 const PHONE_REGEX = /^(\+880|880|0)?1[3-9]\d{8}$/;
 const POSTCODE_REGEX = /^\d{4}$/;
@@ -77,15 +66,11 @@ export default function DeliveryAddress({ value, onChange, savedAddress }) {
     const saved = savedAddress || user?.addresses?.[0];
     if (!saved) return;
     const savedDistrict = saved.district || saved.city || 'Dhaka';
-    // FIX-008: Derive the division from the saved district so the division
-    // dropdown stays in sync. Previously division was omitted, leaving it
-    // stuck on 'Dhaka' even when the saved district belongs to another division
-    // — causing the district dropdown to show the wrong options.
-    const savedDivision = Object.entries(DIVISION_DISTRICTS).find(
-      ([, districts]) => districts.includes(savedDistrict)
-    )?.[0] || 'Dhaka';
+    // Derive the division from the saved district so the dropdowns stay in sync.
+    const savedDivision = getDivisionForDistrict(savedDistrict);
     onChange?.({
       fullName: saved.name || user?.name || '',
+      email: formData.email || '',
       phone: saved.phone || user?.phone || '',
       street: saved.street || saved.address || '',
       division: savedDivision,

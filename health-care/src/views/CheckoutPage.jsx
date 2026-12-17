@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback, useMemo } from 'react';
+import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useCart } from '@/context/CartContext';
@@ -11,7 +11,7 @@ import GA4Tracker from '@/services/GA4Tracker';
 import { calculateCartItemPrice, isEligibleForB2BPricing } from '@/utils/pricing';
 import CheckoutSteps from '@/components/checkout/CheckoutSteps';
 import DeliveryAddress from '@/components/checkout/DeliveryAddress';
-import DeliveryOptions from '@/components/checkout/DeliveryOptions';
+import DeliveryOptions, { getDeliveryEta } from '@/components/checkout/DeliveryOptions';
 import PaymentMethods from '@/components/checkout/PaymentMethods';
 import OrderSummary, { getDeliveryFee } from '@/components/checkout/OrderSummary';
 import OrderConfirmation from '@/components/checkout/OrderConfirmation';
@@ -20,6 +20,7 @@ import Spinner, { ButtonLoader } from '@/components/ui/Spinner';
 import { FaArrowLeft } from 'react-icons/fa';
 import CheckoutAuthGate from '@/components/checkout/CheckoutAuthGate';
 import { trackGuestCartForEmail } from '@/utils/guestCartTracking';
+import { getDivisionForDistrict } from '@/utils/bdLocations';
 
 export default function CheckoutPage({ onBackToCart }) {
   const router = useRouter();
@@ -44,8 +45,10 @@ export default function CheckoutPage({ onBackToCart }) {
   
   const [deliveryAddress, setDeliveryAddress] = useState({
     fullName: '',
+    email: '',
     phone: '',
     street: '',
+    division: 'Dhaka',
     district: 'Dhaka',
     thana: '',
     postcode: '',
@@ -63,8 +66,11 @@ export default function CheckoutPage({ onBackToCart }) {
     try {
       const saved = sessionStorage.getItem('Mediport_checkout_address');
       if (saved) {
+        const parsed = JSON.parse(saved);
+        if (!parsed.division) parsed.division = getDivisionForDistrict(parsed.district);
+        // Merge so fields added after the session snapshot keep their defaults.
         // eslint-disable-next-line react-hooks/set-state-in-effect
-        setDeliveryAddress(JSON.parse(saved));
+        setDeliveryAddress((prev) => ({ ...prev, ...parsed }));
         sessionStorage.removeItem('Mediport_checkout_address');
       }
     } catch {
@@ -75,27 +81,35 @@ export default function CheckoutPage({ onBackToCart }) {
   // Pre-fill delivery address from user profile
   useEffect(() => {
     if (user) {
+      const saved = user.addresses?.[0];
+      const savedDistrict = saved?.district || saved?.city || 'Dhaka';
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setDeliveryAddress(prev => ({
         ...prev,
         fullName: prev.fullName || user.name || '',
         phone: prev.phone || user.phone || '',
-        ...(user.addresses?.[0] && {
-          street: prev.street || user.addresses[0].street || '',
-          district: prev.district !== 'Dhaka' ? prev.district : (user.addresses[0].district || 'Dhaka'),
-          thana: prev.thana || user.addresses[0].thana || '',
-          postcode: prev.postcode || user.addresses[0].postcode || '',
+        ...(saved && {
+          street: prev.street || saved.street || saved.address || '',
+          division: prev.division && prev.division !== 'Dhaka'
+            ? prev.division
+            : getDivisionForDistrict(savedDistrict),
+          district: prev.district !== 'Dhaka' ? prev.district : savedDistrict,
+          thana: prev.thana || saved.thana || saved.area || '',
+          postcode: prev.postcode || saved.postcode || saved.postalCode || '',
         }),
       }));
     }
   }, [user]);
 
+  // Fire begin_checkout once, after the persisted cart has hydrated. The
+  // previous mount-only effect ran while the cart was still empty, so checkout
+  // starts were never recorded even when the page was reached with items.
+  const beginCheckoutTrackedRef = useRef(false);
   useEffect(() => {
-    if (cart.length > 0) {
-      GA4Tracker.trackBeginCheckout(cart, getCartTotal());
-    }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+    if (beginCheckoutTrackedRef.current || cart.length === 0) return;
+    beginCheckoutTrackedRef.current = true;
+    GA4Tracker.trackBeginCheckout(cart, getCartTotal());
+  }, [cart, getCartTotal]);
 
   const deliveryFee = useMemo(
     () => getDeliveryFee(deliveryAddress?.district || ''),
@@ -496,7 +510,11 @@ export default function CheckoutPage({ onBackToCart }) {
                 selected={selectedPayment}
                 onSelect={(method) => {
                   setSelectedPayment(method);
-                  GA4Tracker.trackPaymentMethodSelected(method);
+                  GA4Tracker.trackPaymentMethodSelected(method, {
+                    value: orderTotal,
+                    items: cart,
+                    shippingTier: selectedDelivery,
+                  });
                   setCurrentStep(3);
                 }}
                 orderTotal={orderTotal}
@@ -536,7 +554,7 @@ export default function CheckoutPage({ onBackToCart }) {
             <OrderConfirmation
               orderId={orderId || 'ORD-XXXX'}
               mongoId={createdOrderId}
-              estimatedDelivery="2–5 business days"
+              estimatedDelivery={getDeliveryEta(deliveryAddress?.district || '')}
               paymentMethod={selectedPayment}
               guestEmail={deliveryAddress?.email || ''}
             />

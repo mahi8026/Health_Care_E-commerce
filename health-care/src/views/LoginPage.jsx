@@ -9,6 +9,7 @@ import { useAuth } from '@/context/AuthContext';
 import { useRecaptcha } from '@/hooks/useRecaptcha';
 import GoogleLoginButton from '@/components/auth/GoogleLoginButton';
 import { ButtonLoader, LoadingOverlay } from '@/components/ui/Spinner';
+import { buildAuthPath, safeRedirectPath } from '@/utils/safeRedirect';
 
 export default function LoginPage({ onSwitchToRegister, onSuccess }) {
   const [email, setEmail] = useState('');
@@ -24,6 +25,8 @@ export default function LoginPage({ onSwitchToRegister, onSuccess }) {
   const { executeRecaptcha } = useRecaptcha(recaptchaSiteKey);
   const router = useRouter();
   const searchParams = useSearchParams();
+  const redirectTo = safeRedirectPath(searchParams?.get('redirect'), '/');
+  const checkoutReason = searchParams?.get('reason') === 'checkout';
 
   // Check for OAuth errors in URL
   useEffect(() => {
@@ -43,18 +46,13 @@ export default function LoginPage({ onSwitchToRegister, onSuccess }) {
   // Redirect if already logged in
   useEffect(() => {
     if (user) {
-      const redirect = searchParams?.get('redirect');
-      if (user.role === 'admin') router.push('/admin');
-      else if (redirect) router.push(redirect);
-      else router.push('/');
+      router.replace(user.role === 'admin' ? '/admin' : redirectTo);
     }
-  }, [user, router, searchParams]);
+  }, [user, router, redirectTo]);
 
   const getRedirectPath = (userData) => {
-    const redirect = searchParams?.get('redirect');
     if (userData?.role === 'admin') return '/admin';
-    if (redirect) return redirect;
-    return '/';
+    return redirectTo;
   };
 
   const validateField = (name, value) => {
@@ -124,7 +122,12 @@ export default function LoginPage({ onSwitchToRegister, onSuccess }) {
     if (onSwitchToRegister) {
       onSwitchToRegister();
     } else {
-      router.push('/register');
+      router.push(
+        buildAuthPath('/register', {
+          redirect: redirectTo,
+          reason: checkoutReason ? 'checkout' : undefined,
+        })
+      );
     }
   };
 
@@ -168,6 +171,15 @@ export default function LoginPage({ onSwitchToRegister, onSuccess }) {
           </div>
 
           {/* Error — aria-live ensures screen readers announce login failures */}
+          {checkoutReason && (
+            <div
+              role="status"
+              className="mb-4 px-3 py-2.5 bg-brand-teal-tint border border-brand-teal/30 rounded-xl text-xs text-[var(--color-brand-teal)] font-medium"
+            >
+              Sign in to complete your order. Your cart is saved on this device.
+            </div>
+          )}
+
           <div role="alert" aria-live="polite" aria-atomic="true">
             {error && (
               <div className="mb-4 flex items-start gap-2 p-3 bg-red-50 border border-red-200 rounded-xl text-red-700 text-sm">
@@ -291,7 +303,7 @@ export default function LoginPage({ onSwitchToRegister, onSuccess }) {
           </div>
 
           {/* Google */}
-          <GoogleLoginButton fullWidth />
+          <GoogleLoginButton fullWidth redirectTo={redirectTo} />
 
           {/* Dev quick login */}
           {process.env.NODE_ENV === 'development' && process.env.NEXT_PUBLIC_DEV_LOGIN_EMAIL && (

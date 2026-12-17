@@ -62,6 +62,9 @@ export function AuthProvider({ children }) {
           // Token is invalid — clear it so user gets a clean login
           removeToken();
           setUser(null);
+          if (typeof window !== 'undefined') {
+            window.dispatchEvent(new CustomEvent('user-logged-out'));
+          }
         }
         // For 5xx / network issues: keep the token, let the user retry naturally
       } catch {
@@ -136,10 +139,12 @@ export function AuthProvider({ children }) {
     GA4Tracker.clearUserId();
     setUser(null);
     removeToken();
-    // Clear cart from localStorage on logout
+    // Clear cart from localStorage on logout and notify the cart store so it
+    // discards the previous account's in-memory cart too (P3 account safety).
     if (typeof window !== 'undefined') {
       localStorage.removeItem('Mediport_cart');
       localStorage.removeItem('Mediport_wishlist');
+      window.dispatchEvent(new CustomEvent('user-logged-out'));
     }
   }, []);
 
