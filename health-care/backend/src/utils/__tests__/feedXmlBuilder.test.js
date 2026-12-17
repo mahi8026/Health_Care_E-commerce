@@ -65,4 +65,24 @@ describe('feedXmlBuilder quote-only filtering', () => {
     expect(xml).not.toContain('<item>');
     expect(xml).not.toContain('<g:price>');
   });
+
+  it('omits priced products that have no image (Google requires image_link)', () => {
+    const noImage = { ...pricedProduct, _id: 'no-img', sku: 'SKU-NO-IMAGE', images: [] };
+    expect(buildProductXml(noImage, 'https://www.mediportbd.com')).toBe('');
+
+    const xml = buildGoogleFeedXml([pricedProduct, noImage], 'https://www.mediportbd.com');
+    expect(xml.match(/<item>/g)).toHaveLength(1);
+    expect(xml).not.toContain('SKU-NO-IMAGE');
+  });
+
+  it('supports legacy string image URLs when building image_link', () => {
+    const legacyImage = {
+      ...pricedProduct,
+      _id: 'legacy-img',
+      sku: 'SKU-LEGACY-IMAGE',
+      images: ['https://cdn.example.com/legacy.webp'],
+    };
+    const xml = buildProductXml(legacyImage, 'https://www.mediportbd.com');
+    expect(xml).toContain('<g:image_link>https://cdn.example.com/legacy.webp</g:image_link>');
+  });
 });

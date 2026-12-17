@@ -54,6 +54,23 @@ function validGtin(product) {
   return /^(8|12|13|14)$/.test(String(raw.length)) ? raw : null;
 }
 
+function primaryImageUrl(product) {
+  const images = Array.isArray(product && product.images) ? product.images : [];
+  const primary = images.find((img) => img && img.isPrimary) || images[0];
+  if (!primary) {
+    return null;
+  }
+  if (typeof primary === 'string') {
+    const url = primary.trim();
+    return url || null;
+  }
+  if (typeof primary === 'object' && typeof primary.url === 'string') {
+    const url = primary.url.trim();
+    return url || null;
+  }
+  return null;
+}
+
 function buildProductXml(product, baseUrl) {
   if (!product) {
     return '';
@@ -62,10 +79,13 @@ function buildProductXml(product, baseUrl) {
   if (price === null) {
     return '';
   }
+  const imageUrl = primaryImageUrl(product);
+  // Google Merchant Center requires image_link; omit listings without an image.
+  if (!imageUrl) {
+    return '';
+  }
 
   const slug = product.slug || product._id;
-  const images = Array.isArray(product.images) ? product.images : [];
-  const primaryImage = images.find((img) => img && img.isPrimary) || images[0];
   const brandName = (product.brand && product.brand.name) || 'MediportBD';
   const categoryName = (product.category && product.category.name) || '';
   const gtin = validGtin(product);
@@ -75,9 +95,7 @@ function buildProductXml(product, baseUrl) {
   lines.push(`<g:title>${escapeXml(truncate(product.name, 150))}</g:title>`);
   lines.push(`<g:description>${escapeXml(truncate(stripHtml(product.description), 5000))}</g:description>`);
   lines.push(`<g:link>${escapeXml(`${baseUrl}/products/${slug}`)}</g:link>`);
-  if (primaryImage && primaryImage.url) {
-    lines.push(`<g:image_link>${escapeXml(primaryImage.url)}</g:image_link>`);
-  }
+  lines.push(`<g:image_link>${escapeXml(imageUrl)}</g:image_link>`);
   lines.push(`<g:availability>${googleAvailability(product)}</g:availability>`);
   lines.push(`<g:price>${formatBdt(price)}</g:price>`);
   lines.push('<g:condition>new</g:condition>');
@@ -118,6 +136,7 @@ module.exports = {
   formatBdt,
   googleAvailability,
   validGtin,
+  primaryImageUrl,
   toPositivePrice,
   buildProductXml,
   buildGoogleFeedXml,
