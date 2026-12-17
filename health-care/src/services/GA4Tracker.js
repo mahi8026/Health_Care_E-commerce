@@ -79,6 +79,46 @@ class GA4Tracker {
   }
 
   /**
+   * Normalize a category (populated object or string) for GA4 payloads.
+   * Product APIs sometimes return { name } objects; sending the object would
+   * record "[object Object]" as the item category.
+   */
+  static _categoryName(category) {
+    if (category && typeof category === 'object') return category.name || '';
+    return category || '';
+  }
+
+  /**
+   * Normalize cart line items into GA4 item objects.
+   *
+   * Call sites pass two shapes:
+   *  - { product, quantity } (context/cart consumers)
+   *  - flat cart items ({ id, name, category, price, quantity }) (cart and
+   *    checkout pages).
+   * The previous begin_checkout implementation assumed only the nested shape,
+   * so the real checkout cart threw inside the tracker callback and the event
+   * was silently dropped. This helper keeps analytics independent of UI shape.
+   */
+  static _toGa4Items(cart) {
+    const list = Array.isArray(cart?.items) ? cart.items : Array.isArray(cart) ? cart : [];
+
+    return list
+      .map((item) => {
+        const product = item?.product || item || {};
+        const rawId = product._id || product.id || product.sku;
+        const quantity = Number(item?.quantity);
+        return {
+          item_id: rawId ? String(rawId) : '',
+          item_name: product.name || '',
+          item_category: this._categoryName(product.category),
+          price: Number(product.price) || 0,
+          quantity: quantity > 0 ? quantity : 1,
+        };
+      })
+      .filter((item) => item.item_id);
+  }
+
+  /**
    * Track page view event
    * @param {string} path - Page path (e.g., /products)
    * @param {string} title - Page title
@@ -116,7 +156,7 @@ class GA4Tracker {
         items: [{
           item_id: product._id || product.id,
           item_name: product.name,
-          item_category: product.category,
+          item_category: this._categoryName(product.category),
           price: product.price
         }],
         session_id: this.sessionId
@@ -150,7 +190,7 @@ class GA4Tracker {
         items: [{
           item_id: product._id || product.id,
           item_name: product.name,
-          item_category: product.category,
+          item_category: this._categoryName(product.category),
           price: product.price,
           quantity: quantity
         }],
@@ -186,7 +226,7 @@ class GA4Tracker {
         items: [{
           item_id: product._id || product.id,
           item_name: product.name,
-          item_category: product.category,
+          item_category: this._categoryName(product.category),
           price: product.price,
           quantity: quantity
         }],
@@ -214,17 +254,16 @@ class GA4Tracker {
     const p = this._whenReady();
     if (!p) return;
 
+    const items = this._toGa4Items(cart);
+    const checkoutValue =
+      Number(value) || items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+    const checkoutItems = Array.isArray(cart?.items) ? cart.items : Array.isArray(cart) ? cart : [];
+
     p.then((ReactGA) => {
       ReactGA.event('begin_checkout', {
         currency: 'BDT',
-        value: value,
-        items: cart.map(item => ({
-          item_id: item.product._id || item.product.id,
-          item_name: item.product.name,
-          item_category: item.product.category,
-          price: item.product.price,
-          quantity: item.quantity
-        })),
+        value: checkoutValue,
+        items,
         session_id: this.sessionId
       });
     }).catch((error) => {
@@ -232,11 +271,34 @@ class GA4Tracker {
     });
 
     // Mirror to Meta Pixel.
-    const checkoutItems = cart?.items || cart || [];
     MetaPixelTracker.trackInitiateCheckout({
       contentIds: MetaPixelTracker.toContentIds(checkoutItems),
-      value,
-      numItems: checkoutItems.reduce((sum, item) => sum + (item.quantity || 1), 0),
+      value: checkoutValue,
+      numItems: items.reduce((sum, item) => sum + item.quantity, 0),
+    });
+  }
+
+  /**
+   * Track cart page view event (GA4 standard ecommerce).
+   * Fired once per cart-page visit after the persisted cart has hydrated.
+   * @param {Array} cart - Flat or nested cart items
+   */
+  static trackViewCart(cart) {
+    const p = this._whenReady();
+    if (!p) return;
+
+    const items = this._toGa4Items(cart);
+    const value = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+    p.then((ReactGA) => {
+      ReactGA.event('view_cart', {
+        currency: 'BDT',
+        value,
+        items,
+        session_id: this.sessionId
+      });
+    }).catch((error) => {
+      if (process.env.NODE_ENV !== 'production') console.error('GA4 View Cart Error:', error);
     });
   }
 
@@ -355,13 +417,25 @@ class GA4Tracker {
    * @param {string} method - Payment method (e.g., card, cash, bkash)
    * Requirements: 3.4
    */
-  static trackPaymentMethodSelected(method) {
+  static trackPaymentMethodSelected(method, context = {}) {
     const p = this._whenReady();
     if (!p) return;
+
+    const items = this._toGa4Items(context.items);
+    const value =
+      Number(context.value) || items.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
     p.then((ReactGA) => {
       ReactGA.event('payment_method_selected', {
         payment_method: method,
+        session_id: this.sessionId
+      });
+      ReactGA.event('add_payment_info', {
+        currency: 'BDT',
+        value,
+        items,
+        payment_type: method,
+        ...(context.shippingTier ? { shipping_tier: String(context.shippingTier) } : {}),
         session_id: this.sessionId
       });
     }).catch((error) => {
